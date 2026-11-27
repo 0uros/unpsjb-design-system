@@ -39,6 +39,9 @@
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="i-volume-2" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+    <symbol id="i-volume-1" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/></symbol>
+    <symbol id="i-volume-x" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
   </svg>
 
   <a class="saltar" href="#contenido">Ir al contenido</a>
@@ -95,16 +98,27 @@
           <div class="buscador"><svg class="icono" aria-hidden="true"><use href="#i-search"/></svg><input class="input" type="search" placeholder="Ej.: biblioteca" aria-label="Buscar cámara"></div>
           <p class="visor__ayuda" id="visor-ayuda">Tocá un recuadro para moverlo.</p>
           <ul class="camaras-lista" aria-label="Cámaras">
-            <li><button type="button" class="camaras-lista__camara" data-camara="01" aria-current="true"><svg class="icono" aria-hidden="true"><use href="#i-video"/></svg><span>01 · Acceso principal</span><span class="solo-lector">, en vivo</span><span class="solo-lector camaras-lista__en-muro">, en el muro</span></button><button type="button" class="boton boton--icono camaras-lista__ojo" aria-label="Quitar Acceso principal del muro"><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></button></li>
+            <li><button type="button" class="camaras-lista__camara" data-camara="01" aria-current="true"><svg class="icono" aria-hidden="true"><use href="#i-video"/></svg><span>01 · Acceso principal</span><svg class="icono camaras-lista__sonando" aria-hidden="true" hidden><use href="#i-volume-2"/></svg><span class="solo-lector">, en vivo</span><span class="solo-lector camaras-lista__sonando-lector" hidden>, sonando</span><span class="solo-lector camaras-lista__en-muro">, en el muro</span></button><button type="button" class="boton boton--icono camaras-lista__ojo" aria-label="Quitar Acceso principal del muro"><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></button></li>
             <li><button type="button" class="camaras-lista__camara" data-camara="02"><svg class="icono" aria-hidden="true"><use href="#i-disc"/></svg><span>02 · Pasillo de aulas</span><span class="solo-lector">, grabando</span><span class="solo-lector camaras-lista__en-muro">, en el muro</span></button><button type="button" class="boton boton--icono camaras-lista__ojo" aria-label="Quitar Pasillo de aulas del muro"><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></button></li>
-            <li><button type="button" class="camaras-lista__camara" data-camara="03"><svg class="icono" aria-hidden="true"><use href="#i-video"/></svg><span>03 · Laboratorio de Informática 1</span><span class="solo-lector">, en vivo</span><span class="solo-lector camaras-lista__en-muro">, en el muro</span></button><button type="button" class="boton boton--icono camaras-lista__ojo" aria-label="Quitar Laboratorio de Informática 1 del muro"><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></button></li>
+            <li><button type="button" class="camaras-lista__camara" data-camara="03"><svg class="icono" aria-hidden="true"><use href="#i-video"/></svg><span>03 · Laboratorio de Informática 1</span><svg class="icono camaras-lista__sonando" aria-hidden="true" hidden><use href="#i-volume-2"/></svg><span class="solo-lector">, en vivo</span><span class="solo-lector camaras-lista__sonando-lector" hidden>, sonando</span><span class="solo-lector camaras-lista__en-muro">, en el muro</span></button><button type="button" class="boton boton--icono camaras-lista__ojo" aria-label="Quitar Laboratorio de Informática 1 del muro"><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></button></li>
             <li><button type="button" class="camaras-lista__camara camaras-lista__sin-senal" data-camara="04"><svg class="icono" aria-hidden="true"><use href="#i-video-off"/></svg><span>04 · Estacionamiento</span><span class="solo-lector">, sin señal</span><span class="solo-lector camaras-lista__en-muro">, en el muro</span></button><button type="button" class="boton boton--icono camaras-lista__ojo" aria-label="Quitar Estacionamiento del muro"><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></button></li>
             <li><button type="button" class="camaras-lista__camara" data-camara="05"><svg class="icono" aria-hidden="true"><use href="#i-video"/></svg><span>05 · Biblioteca</span><span class="solo-lector">, en vivo</span><span class="solo-lector camaras-lista__en-muro">, en el muro</span></button><button type="button" class="boton boton--icono camaras-lista__ojo" aria-label="Quitar Biblioteca del muro"><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></button></li>
             <li><button type="button" class="camaras-lista__camara" data-camara="06"><svg class="icono" aria-hidden="true"><use href="#i-disc"/></svg><span>06 · Sala de red</span><span class="solo-lector">, grabando</span><span class="solo-lector camaras-lista__en-muro">, en el muro</span></button><button type="button" class="boton boton--icono camaras-lista__ojo" aria-label="Quitar Sala de red del muro"><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></button></li>
-            <li><button type="button" class="camaras-lista__camara" data-camara="07"><svg class="icono" aria-hidden="true"><use href="#i-video"/></svg><span>07 · Auditorio</span><span class="solo-lector">, en vivo</span><span class="solo-lector camaras-lista__en-muro">, en el muro</span></button><button type="button" class="boton boton--icono camaras-lista__ojo" aria-label="Quitar Auditorio del muro"><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></button></li>
-            <li><button type="button" class="camaras-lista__camara" data-camara="08"><svg class="icono" aria-hidden="true"><use href="#i-video"/></svg><span>08 · Patio</span><span class="solo-lector">, en vivo</span><span class="solo-lector camaras-lista__en-muro">, en el muro</span></button><button type="button" class="boton boton--icono camaras-lista__ojo" aria-label="Quitar Patio del muro"><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></button></li>
+            <li><button type="button" class="camaras-lista__camara" data-camara="07"><svg class="icono" aria-hidden="true"><use href="#i-video"/></svg><span>07 · Auditorio</span><svg class="icono camaras-lista__sonando" aria-hidden="true" hidden><use href="#i-volume-2"/></svg><span class="solo-lector">, en vivo</span><span class="solo-lector camaras-lista__sonando-lector" hidden>, sonando</span><span class="solo-lector camaras-lista__en-muro">, en el muro</span></button><button type="button" class="boton boton--icono camaras-lista__ojo" aria-label="Quitar Auditorio del muro"><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></button></li>
+            <li><button type="button" class="camaras-lista__camara" data-camara="08"><svg class="icono" aria-hidden="true"><use href="#i-video"/></svg><span>08 · Patio</span><svg class="icono camaras-lista__sonando" aria-hidden="true" hidden><use href="#i-volume-2"/></svg><span class="solo-lector">, en vivo</span><span class="solo-lector camaras-lista__sonando-lector" hidden>, sonando</span><span class="solo-lector camaras-lista__en-muro">, en el muro</span></button><button type="button" class="boton boton--icono camaras-lista__ojo" aria-label="Quitar Patio del muro"><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></button></li>
             <li><button type="button" class="camaras-lista__camara" data-camara="09"><svg class="icono" aria-hidden="true"><use href="#i-disc"/></svg><span>09 · Depósito</span><span class="solo-lector">, grabando</span><span class="solo-lector camaras-lista__en-muro">, en el muro</span></button><button type="button" class="boton boton--icono camaras-lista__ojo" aria-label="Quitar Depósito del muro"><svg class="icono" aria-hidden="true"><use href="#i-eye"/></svg><svg class="icono" aria-hidden="true"><use href="#i-eye-off"/></svg></button></li>
           </ul>
+          <div class="visor__audio">
+            <div class="visor__audio-modo">
+              <span class="visor__audio-texto" aria-hidden="true">Audio</span>
+              <fieldset class="segmentado">
+                <legend class="solo-lector">Audio en el muro</legend>
+                <label><input type="radio" name="audio" value="una" checked> Una a la vez</label>
+                <label><input type="radio" name="audio" value="mezclar"> Mezclar</label>
+              </fieldset>
+            </div>
+            <button class="boton boton--secundario visor__silenciar" type="button" id="silenciar-todo" disabled><svg class="icono" aria-hidden="true"><use href="#i-volume-x"/></svg><span>Silenciar todo</span></button>
+          </div>
           <label class="interruptor visor__llenar"><input type="checkbox" role="switch" id="llenar"><span>Llenar el cuadro<small>Recorta los bordes</small></span></label>
         </div>
       </aside>
@@ -118,6 +132,10 @@
             <button type="button" class="camara__nombre" aria-pressed="false" aria-describedby="visor-ayuda">01 · Acceso principal</button>
             <span class="insignia insignia--exito"><svg class="icono" aria-hidden="true"><use href="#i-video"/></svg><span class="camara__estado">En vivo</span></span>
             <span class="camara__acciones">
+              <span class="camara__audio">
+                <button class="boton boton--icono camara__silenciar" type="button" aria-label="Activar sonido de Acceso principal"><svg class="icono" aria-hidden="true"><use href="#i-volume-x"/></svg><span class="camara__sonando">Sonando</span></button>
+                <input class="camara__volumen" type="range" min="0" max="100" step="1" value="80" aria-label="Volumen de Acceso principal" aria-valuetext="80 %">
+              </span>
               <button class="boton boton--icono camara__ampliar camara__ampliar--izquierda" type="button" aria-label="Ampliar Acceso principal a la izquierda"><svg class="icono" aria-hidden="true"><use href="#i-arrow-up-left"/></svg></button>
               <button class="boton boton--icono camara__ampliar camara__ampliar--derecha" type="button" aria-label="Ampliar Acceso principal a la derecha"><svg class="icono" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
               <button class="boton boton--icono camara__ampliar" type="button" aria-label="Ampliar Acceso principal"><svg class="icono" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
@@ -146,6 +164,10 @@
             <button type="button" class="camara__nombre" aria-pressed="false" aria-describedby="visor-ayuda">03 · Laboratorio de Informática 1</button>
             <span class="insignia insignia--exito"><svg class="icono" aria-hidden="true"><use href="#i-video"/></svg><span class="camara__estado">En vivo</span></span>
             <span class="camara__acciones">
+              <span class="camara__audio">
+                <button class="boton boton--icono camara__silenciar" type="button" aria-label="Activar sonido de Laboratorio de Informática 1"><svg class="icono" aria-hidden="true"><use href="#i-volume-x"/></svg><span class="camara__sonando">Sonando</span></button>
+                <input class="camara__volumen" type="range" min="0" max="100" step="1" value="60" aria-label="Volumen de Laboratorio de Informática 1" aria-valuetext="60 %">
+              </span>
               <button class="boton boton--icono camara__ampliar camara__ampliar--izquierda" type="button" aria-label="Ampliar Laboratorio de Informática 1 a la izquierda"><svg class="icono" aria-hidden="true"><use href="#i-arrow-up-left"/></svg></button>
               <button class="boton boton--icono camara__ampliar camara__ampliar--derecha" type="button" aria-label="Ampliar Laboratorio de Informática 1 a la derecha"><svg class="icono" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
               <button class="boton boton--icono camara__ampliar" type="button" aria-label="Ampliar Laboratorio de Informática 1"><svg class="icono" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
@@ -202,6 +224,10 @@
             <button type="button" class="camara__nombre" aria-pressed="false" aria-describedby="visor-ayuda">07 · Auditorio</button>
             <span class="insignia insignia--exito"><svg class="icono" aria-hidden="true"><use href="#i-video"/></svg><span class="camara__estado">En vivo</span></span>
             <span class="camara__acciones">
+              <span class="camara__audio">
+                <button class="boton boton--icono camara__silenciar" type="button" aria-label="Activar sonido de Auditorio"><svg class="icono" aria-hidden="true"><use href="#i-volume-x"/></svg><span class="camara__sonando">Sonando</span></button>
+                <input class="camara__volumen" type="range" min="0" max="100" step="1" value="80" aria-label="Volumen de Auditorio" aria-valuetext="80 %">
+              </span>
               <button class="boton boton--icono camara__ampliar camara__ampliar--izquierda" type="button" aria-label="Ampliar Auditorio a la izquierda"><svg class="icono" aria-hidden="true"><use href="#i-arrow-up-left"/></svg></button>
               <button class="boton boton--icono camara__ampliar camara__ampliar--derecha" type="button" aria-label="Ampliar Auditorio a la derecha"><svg class="icono" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
               <button class="boton boton--icono camara__ampliar" type="button" aria-label="Ampliar Auditorio"><svg class="icono" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
@@ -216,6 +242,10 @@
             <button type="button" class="camara__nombre" aria-pressed="false" aria-describedby="visor-ayuda">08 · Patio</button>
             <span class="insignia insignia--exito"><svg class="icono" aria-hidden="true"><use href="#i-video"/></svg><span class="camara__estado">En vivo</span></span>
             <span class="camara__acciones">
+              <span class="camara__audio">
+                <button class="boton boton--icono camara__silenciar" type="button" aria-label="Activar sonido de Patio"><svg class="icono" aria-hidden="true"><use href="#i-volume-x"/></svg><span class="camara__sonando">Sonando</span></button>
+                <input class="camara__volumen" type="range" min="0" max="100" step="1" value="80" aria-label="Volumen de Patio" aria-valuetext="80 %">
+              </span>
               <button class="boton boton--icono camara__ampliar camara__ampliar--izquierda" type="button" aria-label="Ampliar Patio a la izquierda"><svg class="icono" aria-hidden="true"><use href="#i-arrow-up-left"/></svg></button>
               <button class="boton boton--icono camara__ampliar camara__ampliar--derecha" type="button" aria-label="Ampliar Patio a la derecha"><svg class="icono" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
               <button class="boton boton--icono camara__ampliar" type="button" aria-label="Ampliar Patio"><svg class="icono" aria-hidden="true"><use href="#i-maximize-2"/></svg></button>
@@ -282,7 +312,7 @@
         <dl class="resumen" style="max-width:880px">
           <div><dt>Usalo cuando</dt><dd>Hay que mirar varias cámaras a la vez o revisar una grabación.</dd></div>
           <div><dt>No lo uses cuando</dt><dd>Es un video suelto dentro de una página (una charla grabada): alcanza la etiqueta de video con sus controles.</dd></div>
-          <div><dt>Accesibilidad</dt><dd>El estado de cada cámara va con ícono y texto (en celdas chicas queda el ícono, distinto en cada estado, y el texto sigue para el lector de pantalla). El nombre va sobre una barra oscura, que se lee igual con cualquier imagen. Nada parpadea. La línea de tiempo se maneja con botones, con un campo de hora o con las flechas: no hace falta arrastrar. El visor respeta el tema elegido; solo el fondo del video es negro.</dd></div>
+          <div><dt>Accesibilidad</dt><dd>El estado de cada cámara va con ícono y texto (en celdas chicas queda el ícono, distinto en cada estado, y el texto sigue para el lector de pantalla). El nombre va sobre una barra oscura, que se lee igual con cualquier imagen. El sonido arranca apagado; las cámaras con micrófono llevan botón con estado y control de volumen con porcentaje para el lector de pantalla, y cuando una suena se distingue por la pastilla blanca con ícono y texto ("Sonando"), sin depender del color ni parpadear. La línea de tiempo se maneja con botones, con un campo de hora o con las flechas: no hace falta arrastrar. El visor respeta el tema elegido; solo el fondo del video es negro.</dd></div>
         </dl>
       </div>
     </details>
@@ -299,7 +329,7 @@
             <label><input type="radio" name="tema" value="oscuro"> Oscuro</label>
           </fieldset>
         </div>
-        <span>v0.4.5</span>
+        <span>v0.4.6</span>
       </div>
     </footer>
   </main>
@@ -340,7 +370,90 @@
     const vacante = () => document.getElementById('vacante').content.firstElementChild.cloneNode(true);
     const boton = lugar => lugar.querySelector('.camara__nombre, .camara__vacia');     // el botón que elige ese lugar
     const nombre = camara => camara.querySelector('.camara__nombre').textContent;
+    const nombreCorto = camara => nombre(camara).replace(/^\d+ · /, '');
     const enCompleta = () => { const e = document.fullscreenElement; return e && e !== html ? e : null; };   // la cámara en pantalla completa
+
+    // Audio: todo arranca en silencio. Solo las cámaras con .camara__audio (01, 03, 07 y 08 en esta
+    // muestra) tienen micrófono. Modo "Una a la vez" (por defecto) o "Mezclar", y "Silenciar todo".
+    const sonando = new Set();
+    const ultimoVolumen = {};
+    const modosAudio = [...document.querySelectorAll('input[name="audio"]')];
+    const silenciarTodo = document.getElementById('silenciar-todo');
+    const volumenesGuardados = (() => { try { return JSON.parse(leer('unpsjb-visor-volumenes') || '{}') || {}; } catch (e) { return {}; } })();
+    let modoAudio = leer('unpsjb-visor-audio-modo') === 'mezclar' ? 'mezclar' : 'una';
+    modosAudio.forEach(r => { r.checked = r.value === modoAudio; });
+
+    const iconoVolumen = v => v >= 50 ? '#i-volume-2' : '#i-volume-1';
+    const pintarAudio = id => {
+      const camara = TODAS[id], b = camara.querySelector('.camara__silenciar'), v = camara.querySelector('.camara__volumen');
+      if (!b || !v) return;
+      const activa = sonando.has(id), corto = nombreCorto(camara), val = Number(v.value);
+      camara.classList.toggle('camara--sonando', activa);
+      b.setAttribute('aria-label', activa ? 'Silenciar ' + corto + ' (sonando)' : 'Activar sonido de ' + corto);
+      b.querySelector('use').setAttribute('href', activa ? iconoVolumen(val) : '#i-volume-x');
+      v.setAttribute('aria-valuetext', val + ' %');
+      const renglon = document.querySelector('.camaras-lista__camara[data-camara="' + id + '"]');
+      const icoLista = renglon?.querySelector('.camaras-lista__sonando');
+      const txtLista = renglon?.querySelector('.camaras-lista__sonando-lector');
+      if (icoLista) { icoLista.toggleAttribute('hidden', !activa); icoLista.querySelector('use').setAttribute('href', iconoVolumen(val)); }
+      if (txtLista) txtLista.hidden = !activa;
+      silenciarTodo.disabled = sonando.size === 0;
+    };
+    const ponerSonido = (id, activar, anunciar = true) => {
+      const camara = TODAS[id], v = camara?.querySelector('.camara__volumen');
+      if (!v) return;
+      if (activar) {
+        if (modoAudio === 'una') {
+          for (const otra of [...sonando]) { if (otra !== id) { sonando.delete(otra); pintarAudio(otra); } }
+        }
+        if (Number(v.value) === 0) v.value = ultimoVolumen[id] || 80;
+        sonando.delete(id);
+        sonando.add(id);
+      } else {
+        if (!sonando.delete(id)) return;
+      }
+      pintarAudio(id);
+      if (anunciar) aviso.textContent = activar ? 'Sonando ' + nombre(camara) + ' (' + v.value + ' %).' : nombre(camara) + ' en silencio.';
+    };
+
+    Object.entries(TODAS).forEach(([id, camara]) => {
+      const b = camara.querySelector('.camara__silenciar'), v = camara.querySelector('.camara__volumen');
+      if (!b || !v) return;
+      const guardadoVol = Number(volumenesGuardados[id]);
+      if (Number.isFinite(guardadoVol) && guardadoVol > 0 && guardadoVol <= 100) v.value = Math.round(guardadoVol);
+      ultimoVolumen[id] = Number(v.value) || 80;
+      pintarAudio(id);
+      b.addEventListener('click', () => ponerSonido(id, !sonando.has(id)));
+      v.addEventListener('input', () => {
+        const val = Number(v.value);
+        if (val > 0) {
+          ultimoVolumen[id] = val;
+          volumenesGuardados[id] = val;
+          guardar('unpsjb-visor-volumenes', JSON.stringify(volumenesGuardados));
+          if (!sonando.has(id)) { ponerSonido(id, true, false); } else { pintarAudio(id); }
+        } else {
+          ponerSonido(id, false, false);
+          v.setAttribute('aria-valuetext', '0 %');
+        }
+      });
+    });
+    modosAudio.forEach(r => r.addEventListener('change', () => {
+      if (!r.checked) return;
+      modoAudio = r.value === 'mezclar' ? 'mezclar' : 'una';
+      guardar('unpsjb-visor-audio-modo', modoAudio);
+      if (modoAudio === 'una' && sonando.size > 1) {
+        const queda = [...sonando].at(-1);
+        for (const id of [...sonando]) { if (id !== queda) { sonando.delete(id); pintarAudio(id); } }
+        aviso.textContent = 'Una a la vez: sigue sonando ' + nombre(TODAS[queda]) + '.';
+      }
+    }));
+    silenciarTodo.addEventListener('click', () => {
+      if (!sonando.size) return;
+      const teniaFoco = document.activeElement === silenciarTodo;
+      for (const id of [...sonando]) { sonando.delete(id); pintarAudio(id); }
+      aviso.textContent = 'Se silenció todo.';
+      if (teniaFoco) document.querySelector('input[name="audio"]:checked')?.focus();
+    });
 
     // Elegir un lugar para cambiarlo (null: ninguno)
     let elegido = null;
@@ -354,8 +467,12 @@
 
     // Después de cambiar la vista o los lugares: qué se ve, y la lista al día
     const pintar = () => {
-      const n = Number(muro.dataset.camaras), orden = lugares();
+      const n = Number(muro.dataset.camaras), orden = lugares(), completa = enCompleta();
       orden.forEach((l, i) => { l.hidden = i >= n; });
+      for (const id of [...sonando]) {
+        const lugar = orden.indexOf(TODAS[id]);
+        if ((lugar < 0 || lugar >= n) && completa !== TODAS[id]) ponerSonido(id, false, false);
+      }
       document.querySelectorAll('.camaras-lista__camara').forEach(b => {
         const lugar = orden.indexOf(TODAS[b.dataset.camara]), seVe = lugar > -1 && lugar < n;
         if (lugar === 0) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');

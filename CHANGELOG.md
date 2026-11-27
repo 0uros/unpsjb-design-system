@@ -17,10 +17,21 @@
 | Módulos de documentos, gráficos de líneas, mesa de ayuda y cartelera | — | **0.4.3** |
 | Módulo de planos | — | **0.4.4** |
 | Visor de cámaras rehecho, piezas del estudio de referencia y carpetas reordenadas | — | **0.4.5** |
+| Control de audio en el visor de cámaras | — | **0.4.6** |
 
 Las entradas anteriores a la 0.3.2 nombran las clases y variables como se llamaban entonces (en inglés y español mezclados). La equivalencia está en `RENOMBRES.md`.
 
 Los nombres de archivo con `-v1`, `-v2` y `-v3.0` no cambiaron: nombran borradores. En `BITACORA.md` y `FEEDBACK-NOTEBOOK.md`, lo escrito antes de esa fecha conserva los números viejos.
+
+## 0.4.6 · 2026-11-27
+
+Control de audio en el módulo del visor de cámaras (`unpsjb-video.css`, `muestra-video.html`, `DESIGN.md` 16.B). Sube el último número: es un agregado sobre un módulo y lo demás no cambia (`unpsjb.css` y `muestra.html` solo actualizan su número).
+
+### Nuevo
+
+- **Control de audio por cámara** en su barra (`.camara__audio`, dentro de `.camara__acciones`): botón silenciar/activar (`.camara__silenciar`, íconos Lucide `volume-2`, `volume-1` y `volume-x`, `aria-label` con el estado) y deslizador de volumen `input type="range"` de 0 a 100 (`.camara__volumen`, con `aria-valuetext` en porcentaje, como `"60 %"`). El deslizador se muestra al activar el sonido y al pasar el mouse o enfocar con `Tab`; en recuadros muy angostos (menos de 240 px, como dos columnas en el celular) baja a una franja de ancho completo debajo de la barra para poder usarse con el dedo. Las cámaras sin micrófono no llevan control.
+- **Indicador de cámara sonando** (`.camara--sonando`): sin depender solo del color ni parpadear, el botón pasa a una pastilla blanca invertida (`--color-video-tinta-invertida`) con el ícono de ondas y el texto "Sonando" (`.camara__sonando`; en celdas de 420 px o menos queda el ícono sobre la pastilla blanca y el texto sigue para el lector de pantalla), la barra suma un filete inferior y la lista lateral marca el renglón con el ícono de parlante (`.camaras-lista__sonando`) y `, sonando` para el lector de pantalla.
+- **Ajuste general del muro** al pie de `.visor__lista` (`.visor__audio`): selector segmentado **"Audio: Una a la vez | Mezclar"** (`.visor__audio-modo`) y botón **"Silenciar todo"** (`.visor__silenciar`, deshabilitado cuando nada suena).
 
 ## 0.4.5 · 2026-10-15 · oficial
 

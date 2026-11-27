@@ -5,7 +5,7 @@ description: "Design.md para generar páginas para la universidad"
 
 ---
 name: UNPSJB · Señalética
-version: 0.4.5
+version: 0.4.6
 colors:
   # Institucionales (no se modifican)
   primario: "#004992"
@@ -148,7 +148,7 @@ motion:
 
 # Sistema de Diseño Digital UNPSJB
 
-**Delegación Trelew · 2026 · versión 0.4.5 "Señalética"**
+**Delegación Trelew · 2026 · versión 0.4.6 "Señalética"**
 
 > **Versión oficial desde el 1 de octubre de 2026.** Reemplaza a la 0.2.1 (el borrador "v2"), que quedó en `archivo/` (`DESIGN-v2.md`, `unpsjb-v2.css` y `muestra-v2.html`; fuera de git, la etiqueta es `v0.2.1`). Qué cambió en cada versión y cómo migrar: `CHANGELOG.md`. Para comparar: `archivo/comparar-v3.html` (0.2.1 y la actual) y `archivo/comparar-v3.1.html` (antes y después de las correcciones de la 0.3.1). Lo nuevo de la 0.4 está marcado "(nuevo en 0.4)" y listado al principio de `muestra.html`. El primer número es 0 porque todavía no se publicó en el servidor (sección 14.C).
 
@@ -1121,7 +1121,7 @@ Un sistema de diseño sin dueño se desarma: cada herramienta agrega "solo un co
 | **MENOR** (1.**1**.0) | Se agrega algo; lo anterior sigue funcionando igual. | Un componente nuevo, un token nuevo. |
 | **MAYOR** (**2**.0.0) | Hay que tocar el HTML de las herramientas para actualizar. | Una clase que cambia de nombre o de estructura. |
 
-**Hoy el primer número es 0** (esta es la 0.4.5), y eso quiere decir "todavía no se publicó: puede cambiar sin aviso".
+**Hoy el primer número es 0** (esta es la 0.4.6), y eso quiere decir "todavía no se publicó: puede cambiar sin aviso".
 
 - **Mientras sea 0:** el número del medio sube con cada borrador de diseño (0.1 el primero, 0.2 "Señalética", 0.3 el de dos niveles, 0.4 el que suma componentes, gráficos y páginas públicas), aunque obligue a tocar el HTML. El último sube con arreglos y agregados chicos.
 - **La 1.0.0** es la primera que se publique en el servidor de recursos y use una herramienta real. Desde ahí rige la tabla de arriba, porque recién entonces alguien depende de que nada se rompa.
@@ -1260,7 +1260,7 @@ Son piezas grandes que no van en `unpsjb.css` sino en hojas aparte, para que no 
 | Módulo | Hoja | Ejemplo | Peso | Reglas |
 |---|---|---|---|---|
 | Agenda de aulas | `unpsjb-agenda.css` | `muestra-agenda.html` | 19 KB | 16.A |
-| Visor de cámaras (rehecho en 0.4.5) | `unpsjb-video.css` | `muestra-video.html` | 28 KB | 16.B |
+| Visor de cámaras (rehecho en 0.4.5; audio en 0.4.6) | `unpsjb-video.css` | `muestra-video.html` | 32 KB | 16.B |
 | Gráficos: líneas (0.4.3); barras, columnas y torta (0.4.5) | `unpsjb-graficos.css` + `unpsjb-graficos.js` | `muestra-graficos.html` | 8 KB + 29 KB | 15.E a 15.G |
 | Documentos e impresión (0.4.3) | `unpsjb-documentos.css` | `muestra-documentos.html` | 16 KB | 18 |
 | Mesa de ayuda (0.4.3) | `unpsjb-mesa-ayuda.css` | `muestra-mesa-ayuda.html` | 8 KB | 19 |
@@ -1300,7 +1300,7 @@ Rehecho el 6 de octubre de 2026 (0.4.5), a partir de un visor comercial que se t
 
 - **Lo primero es el tamaño de las cámaras.** Todo lo demás se acomoda a eso: nada le saca alto al muro. No hay encabezado de pantalla ni barra de herramientas arriba, y el nombre de cada cámara va encima de la imagen, no debajo.
 - **El video va siempre sobre negro** (`#000`), en claro y en oscuro. El resto de la pantalla respeta el tema elegido: el visor **no** fuerza el modo oscuro. Los únicos colores propios del módulo son los del video: el negro, y lo que se escribe encima de la imagen.
-- **Panel lateral** (`.visor__lateral`, 280px, con fondo `panel`): arriba el título de la pantalla (el `h1`, "Cámaras en vivo") y el botón que lo pliega; debajo el segmentado de vistas, el botón de pantalla completa, el buscador, la lista de cámaras y el interruptor "Llenar el cuadro". Es la única excepción al encabezado de pantalla (6.D): acá el título vive en el panel.
+- **Panel lateral** (`.visor__lateral`, 280px, con fondo `panel`): arriba el título de la pantalla (el `h1`, "Cámaras en vivo") y el botón que lo pliega; debajo el segmentado de vistas, el botón de pantalla completa, el buscador, la lista de cámaras, el ajuste de audio y el interruptor "Llenar el cuadro". Es la única excepción al encabezado de pantalla (6.D): acá el título vive en el panel.
 - **El panel se pliega a un riel** de 46px (`data-lista="plegada"` en `.visor`) con los mismos controles en columna: desplegar, 1 · 4 · 5 · 6 · 9 y pantalla completa. El muro gana el ancho de la lista. Se recuerda entre visitas. Con menos de 1024px el panel va arriba del muro, "plegada" esconde solo la lista, y arranca plegada para que al entrar se vean las cámaras.
 - **Muro** (`.muro`) con cinco vistas, elegidas con el segmentado. Las cámaras se muestran en el orden en que están; las primeras son las grandes:
 
@@ -1344,6 +1344,12 @@ Rehecho el 6 de octubre de 2026 (0.4.5), a partir de un visor comercial que se t
 | Sin señal | `video-off` | Ícono rojo y "Sin señal", y en lugar del video una celda `capa` que dice "Sin señal" y qué hacer: "Cámara 04 desconectada. Avisá a Soporte Informático." |
 
 - **Celdas chicas:** con menos de 340px de ancho, el estado y "Quitar" quedan solo con su ícono (el del estado es distinto en cada estado); con menos de 300px, "Sin señal" y el lugar vacío quedan sin la explicación. Los textos siguen estando para el lector de pantalla. Por eso el texto del estado va en `<span class="camara__estado">`.
+- **Audio (nuevo en 0.4.6):** todo reproductor arranca en silencio; el sonido solo se enciende cuando la persona lo pide, y nunca se guarda entre visitas qué cámara estaba sonando.
+  - **Control por cámara** (`.camara__audio`, dentro de `.camara__acciones`, **solo** en las cámaras que tienen micrófono; las demás no llevan control):
+    1. Botón silenciar/activar (`.camara__silenciar`), con los íconos Lucide `volume-x` (en silencio), `volume-1` (1 a 49 %) y `volume-2` (50 a 100 %), y `aria-label` con el estado ("Activar sonido de Patio" / "Silenciar Patio (sonando)").
+    2. Deslizador de volumen (`input.camara__volumen`, `type="range"` de 0 a 100, con `aria-valuetext="60 %"`). Se muestra al lado del botón mientras la cámara suena y al pasar el mouse o llegar con `Tab`; en recuadros de 240px o menos (como dos columnas en el celular) baja a una franja oscura de ancho completo debajo de la barra, para poder usarlo con el dedo. En pantalla completa de una cámara sigue disponible junto a "Salir de pantalla completa".
+  - **Qué cámara está sonando** (`.camara--sonando`), sin depender solo del color ni parpadear: el botón pasa a una **pastilla blanca** (`--color-video-tinta-invertida` sobre `--color-video-texto`, 15,8:1) con el ícono de ondas y la palabra **"Sonando"** (`.camara__sonando`), el deslizador queda a la vista, la barra suma un filete inferior en `--color-video-info` y en la lista lateral aparece el parlante (`.camaras-lista__sonando`) con `, sonando` para el lector de pantalla. Con 420px o menos de ancho el texto "Sonando" queda solo para el lector de pantalla y se conserva la pastilla blanca con el ícono.
+  - **Ajuste general del muro** (`.visor__audio`, al pie de `.visor__lista`, arriba de "Llenar el cuadro"): un segmentado **"Audio: Una a la vez | Mezclar"** (`.visor__audio-modo`; "Una a la vez" por defecto: encender una cámara silencia la anterior; "Mezclar": suenan juntas) y el botón secundario **"Silenciar todo"** (`.visor__silenciar`, deshabilitado mientras ninguna suena). Si una cámara que suena sale del muro o queda oculta, se silencia sola.
 - Sin puntos que laten ni tramas: el movimiento solo responde a una acción (5.E).
 - **Pantalla completa de la página** (no confundir con la de una cámara): botón secundario del panel, con el ícono `maximize` ("Pantalla completa") y `minimize` ("Salir de pantalla completa"). Pone **la página** en pantalla completa y esconde la cabecera, el banner de fase y el menú inferior. Se sale con el mismo botón o con `Esc`. Se muestra solo si el navegador lo permite (en iPhone no existe para páginas).
 - **Lista de cámaras** (`.camaras-lista`), dentro del panel y con su propio scroll si es larga. Cada renglón tiene el botón de la cámara (`.camaras-lista__camara`), con el ícono de su estado, y el ojo de las que se están viendo; el estado va también en texto para el lector de pantalla. La elegida lleva una marca `primario-texto` (no naranja: no es la navegación principal).
