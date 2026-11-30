@@ -11,6 +11,7 @@
   <link rel="preload" href="../sistema/fonts/Montserrat-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../sistema/assets/favicon-unpsjb.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../sistema/unpsjb.css">
+  <script src="../sistema/unpsjb-copiar.js" defer></script>
   <!-- Estilos propios de esta página. Llevan el prefijo .ext-<herramienta>, como pide
        DESIGN.md (14.E) para todo lo que no viene de unpsjb.css. -->
   <style>
@@ -108,6 +109,16 @@
       <h1>Agenda de eventos</h1>
       <button class="boton boton--primario" type="button"><svg class="icono" aria-hidden="true"><use href="#i-plus"/></svg>Crear evento</button>
     </div>
+
+    <details class="acordeon ext-muestra-novedades" style="margin-bottom:var(--espacio-4)">
+      <summary>Qué hay de nuevo en la 0.4.11</summary>
+      <div class="acordeon__cuerpo">
+        <ul>
+          <li><a href="#copiar">Botón de copiar y campo con copiar</a></li>
+          <li>Etiqueta con el nombre en los botones de ícono, con el mouse o el teclado</li>
+        </ul>
+      </div>
+    </details>
 
     <details class="acordeon ext-muestra-novedades" style="margin-bottom:var(--espacio-4)">
       <summary>Qué hay de nuevo en la 0.4.10</summary>
@@ -390,6 +401,42 @@
   &lt;input class=&quot;input&quot; id=&quot;cbu&quot; aria-describedby=&quot;globo-cbu cbu-error&quot;&gt;
   &lt;span class=&quot;campo-error&quot; id=&quot;cbu-error&quot;&gt;&lt;/span&gt;
   &lt;span class=&quot;globo&quot; id=&quot;globo-cbu&quot; role=&quot;tooltip&quot; hidden&gt;22 dígitos…&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </details>
+
+    <h2 id="copiar">Botón de copiar</h2>
+    <p>El botón de solo ícono va en bloques de código y textos largos; el campo con copiar, en datos cortos. La etiqueta aparece con el mouse o el teclado.</p>
+    <div class="panel">
+      <div class="campo">
+        <div class="copiable">
+          <pre class="ext-muestra-codigo" tabindex="0" role="region" aria-label="Comandos de ejemplo"><code id="copiar-comando">git pull
+git status</code></pre>
+          <button class="boton boton--icono boton--copiar" type="button" data-copiar="#copiar-comando" aria-label="Copiar comandos" data-etiqueta="Copiar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+        </div>
+      </div>
+      <div class="campo">
+        <label class="label" for="copiar-tramite">Número de trámite</label>
+        <div class="campo-copiar">
+          <input class="input" id="copiar-tramite" value="TW-2026-00418" readonly>
+          <button class="boton boton--icono boton--copiar" type="button" data-copiar="#copiar-tramite" aria-label="Copiar número de trámite" data-etiqueta="Copiar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <details class="acordeon ext-muestra-ficha">
+      <summary>Cuándo usarlo y cuándo no: botón de copiar</summary>
+      <div class="acordeon__cuerpo">
+        <dl class="resumen">
+          <div><dt>Usalo cuando</dt><dd><ul><li>La persona va a pegar el dato en otro lado: un comando, un CBU, un número de trámite.</li><li>Campo con copiar: datos cortos. Botón en la esquina: varias líneas.</li></ul></dd></div>
+          <div><dt>No lo uses cuando</dt><dd><ul><li>Va en una fila de acciones con texto: ahí es un botón tranquilo "Copiar".</li><li>El dato casi nunca se copia: se puede seleccionar a mano.</li></ul></dd></div>
+          <div><dt>Accesibilidad</dt><dd><ul><li><code>aria-label</code> con lo que se copia; <code>data-etiqueta="Copiar"</code> para lo que se ve.</li><li>El toast se anuncia con <code>role="status"</code>.</li><li>El campo lleva <code>readonly</code>, no <code>disabled</code>.</li></ul></dd></div>
+        </dl>
+        <pre class="ext-muestra-codigo" tabindex="0" role="region" aria-label="Código de ejemplo: botón de copiar"><code>&lt;label class=&quot;label&quot; for=&quot;tramite&quot;&gt;Número de trámite&lt;/label&gt;
+&lt;div class=&quot;campo-copiar&quot;&gt;
+  &lt;input class=&quot;input&quot; id=&quot;tramite&quot; value=&quot;TW-2026-00418&quot; readonly&gt;
+  &lt;button class=&quot;boton boton--icono boton--copiar&quot; type=&quot;button&quot; data-copiar=&quot;#tramite&quot;
+    aria-label=&quot;Copiar número de trámite&quot; data-etiqueta=&quot;Copiar&quot;&gt;&lt;svg class=&quot;icono&quot;&gt;…&lt;/svg&gt;&lt;/button&gt;
 &lt;/div&gt;</code></pre>
       </div>
     </details>
@@ -1218,7 +1265,7 @@ Emoji 16: 🫩 🫆 🪾 🫜 🪉 · Emoji 17: 🫪 🫯 🫈 🧑‍🩰</text
         </div>
         <button class="boton boton--tranquilo boton--compacto" type="button" id="abrir-reporte"><svg class="icono icono--chico" aria-hidden="true"><use href="#i-message-warning"/></svg>Reportar un problema</button>
         <button class="boton boton--tranquilo boton--compacto" type="button"><svg class="icono icono--chico" aria-hidden="true"><use href="#i-key"/></svg>Clave de IA</button>
-        <span>v0.4.10</span>
+        <span>v0.4.11</span>
       </div>
     </footer>
   </main>

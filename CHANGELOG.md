@@ -22,12 +22,28 @@
 | Interfaz nueva del módulo de planos: panel para buscar y elegir, controles sobre el plano | — | **0.4.8** |
 | Piezas de páginas públicas (SIDE) y página de difusión de una carrera | — | **0.4.9** |
 | Piezas de la carga masiva de transferencias | — | **0.4.10** |
+| Botón de copiar y etiqueta de los botones de ícono | — | **0.4.11** |
 
 Las entradas anteriores a la 0.3.2 nombran las clases y variables como se llamaban entonces (en inglés y español mezclados). La equivalencia está en `RENOMBRES.md`.
 
 Los nombres de archivo con `-v1`, `-v2` y `-v3.0` no cambiaron: nombran borradores. En `BITACORA.md` y `FEEDBACK-NOTEBOOK.md`, lo escrito antes de esa fecha conserva los números viejos.
 
-## 0.4.10 · 2026-11-18 · oficial
+## 0.4.11 · 2026-11-30 · oficial
+
+El botón de copiar, elegido entre tres variantes en el sitio de vistas. Ninguna herramienta tiene que cambiar su HTML.
+
+### Nuevo
+
+- **Botón de copiar** (`.boton--copiar`, `.copiable`, 7.S): solo ícono, 44×44px, con el ícono en tilde y un toast al copiar.
+- **Campo con copiar** (`.campo-copiar`, 7.S): campo de solo lectura con el mismo botón pegado, para CBU, legajos y números de trámite.
+- **Etiqueta de los botones de ícono** (`.globo--etiqueta`, `data-etiqueta`, 7.A): el nombre de la acción al dejar el mouse quieto o llegar con el teclado. En celular no aparece.
+- **`unpsjb-copiar.js`:** hace andar las tres cosas. Alcanza con cargarlo con `defer`. Con él, todo `.boton--icono` muestra su `aria-label`; se apaga con `data-etiqueta=""`.
+
+### Cambiado
+
+- **La tabla de "lo que no se agrega"** (7.P) suma la segunda excepción al tooltip: la etiqueta de los botones de ícono. También 7.R y la tabla de la sección 13.
+
+## 0.4.10 · 2026-11-18 · anterior
 
 Las piezas que nacieron en la herramienta de **carga masiva de transferencias** y pasan al sistema. Es una versión que agrega y ordena: ninguna herramienta tiene que cambiar su HTML, salvo la de transferencias, que puede borrar sus `.ext-` y usar estas clases (al final, cómo migrar).
 

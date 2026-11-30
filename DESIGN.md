@@ -1,6 +1,6 @@
 ---
 name: UNPSJB · Señalética
-version: 0.4.10
+version: 0.4.11
 colors:
   # Institucionales (no se modifican)
   primario: "#004992"
@@ -170,7 +170,7 @@ layers:
 
 # Sistema de Diseño Digital UNPSJB
 
-**Delegación Trelew · 2026 · versión 0.4.10 "Señalética"**
+**Delegación Trelew · 2026 · versión 0.4.11 "Señalética"**
 
 Qué cambió en cada versión: `CHANGELOG.md`.
 
@@ -666,6 +666,11 @@ Todos los componentes definen estos estados: normal, hover, foco, presionado, de
 - **Deshabilitado:** opacidad 45% y cursor `not-allowed`. Si no es obvio por qué está deshabilitado, se explica al lado.
 - **Cargando:** el botón mantiene su ancho, muestra un indicador giratorio en lugar del ícono y cambia el texto ("Guardando…"). Se bloquea para evitar doble envío.
 - Sin flechas `→` agregadas al texto.
+- **Botón de solo ícono** (`.boton--icono`): 44×44px, siempre con `aria-label`. Va cuando el ícono se reconoce solo (cerrar, copiar, cuenta) y no hay lugar para el texto.
+- **Etiqueta de los botones de ícono:** al dejar el mouse quieto encima (unos 800ms) y al llegar con el teclado, aparece el nombre de la acción en un globo chico (`.globo--etiqueta`, lo pone `unpsjb-copiar.js`). Es la segunda excepción a "el tooltip no va" (7.P).
+  - Dice **solo el nombre de la acción**, de una a tres palabras ("Copiar"): `data-etiqueta` o, si no está, el `aria-label`, que empieza con las mismas palabras. Nunca una explicación.
+  - Va **arriba del botón** (abajo si no hay lugar) y se cierra con `Esc`, al salir y al usar el botón. No tapa el dato de al lado.
+  - **En celular no aparece.** Por eso nada puede depender de ella: si el ícono no se entiende sin la etiqueta, el botón lleva texto.
 
 ### B. Campos de formulario
 
@@ -804,7 +809,7 @@ Para no volver a discutirlo cada vez:
 | Selector de fecha propio | El del navegador es más accesible, más liviano y no hay que mantenerlo. | `input type="date"` |
 | Línea de tiempo de un trámite | Ya lo cubren otras piezas. | Indicador de pasos y lista de resumen. (El historial de mensajes de una solicitud es otra cosa: sección 19) |
 | Centro de notificaciones | Necesita servidor y base de datos: no es un tema de la hoja de estilos. | Avisos y toasts |
-| Tooltip | En celular no existe "pasar el mouse", y tapa contenido. La excepción es el globo de ayuda (7.R), solo en formularios densos. | Texto de ayuda fijo debajo del campo; en un formulario denso, globo de ayuda (7.R). En los gráficos, la lectura fija de arriba (15.E) |
+| Tooltip | En celular no existe "pasar el mouse", y tapa contenido. Hay dos excepciones: el globo de ayuda (7.R), solo en formularios densos, y la etiqueta de los botones de ícono (7.A). | Texto de ayuda fijo debajo del campo; en un formulario denso, globo de ayuda (7.R). En los gráficos, la lectura fija de arriba (15.E) |
 | Torta con más de 3 partes, gráficos 3D, dos ejes | Se leen mal (sección 15). | Barras, o una tabla |
 | Carrusel de fotos o de noticias | Pesa mucho y lo que importa queda en una de varias vueltas que casi nadie espera. | Una sola noticia destacada y, debajo, una lista |
 | Ventana que se abre sola al entrar | Tapa todo en el celular y atrapa el foco antes de que la persona haya visto la página. | Un aviso (8.A) arriba del contenido |
@@ -833,7 +838,7 @@ Sirve para tres cosas:
 
 ### R. Globo de ayuda
 
-La excepción a "el tooltip no va" (7.P). Sirve para **formularios densos**: muchos campos y poco lugar para un texto fijo debajo de cada uno (una carga masiva, una planilla de datos). Fuera de ese caso, la ayuda va fija debajo del campo (7.B).
+Una de las dos excepciones a "el tooltip no va" (7.P); la otra es la etiqueta de los botones de ícono (7.A). Sirve para **formularios densos**: muchos campos y poco lugar para un texto fijo debajo de cada uno (una carga masiva, una planilla de datos). Fuera de ese caso, la ayuda va fija debajo del campo (7.B).
 
 - **Cómo se abre:** desde un botón `(?)` al lado del label (`.boton-ayuda`), escrito en `primario-texto` como texto: nunca el acento naranja, que no llega a 3:1 sobre el panel, y sin borde ni círculo. El botón visible mide 24px —no agranda la fila del label— y su área táctil llega a 44px con un pseudo-elemento (`.boton-ayuda::after`; sección 9). Lleva nombre accesible ("Ayuda: CBU") y `aria-controls` con el `id` del globo.
 - **Cuándo aparece:** con mouse, después de una demora corta (unos 800ms) quieto sobre el botón; con teclado, apenas se enfoca. Un toque o un clic lo deja fijo y otro clic lo cierra; `Esc` y un clic afuera también lo cierran. Se coloca arriba del botón y, si no hay lugar, abajo: nunca tapa el campo que explica.
@@ -841,6 +846,21 @@ La excepción a "el tooltip no va" (7.P). Sirve para **formularios densos**: muc
 - **Accesibilidad:** `role="tooltip"`, `aria-expanded` en el botón y el campo unido al globo con `aria-describedby` (`aria-describedby="globo-cbu cbu-error"`). Se puede leer con el mouse encima y se cierra con `Esc` (WCAG 1.4.13).
 - **Nunca es el único lugar de una información crítica.** Los errores van en `.campo-error`; lo que hace falta para completar el campo, en el label o en una ayuda fija. Si la explicación es larga o hay que consultarla mientras se completa, va un texto visible o un acordeón (7.M), no un globo.
 - **No va:** en una pantalla con lugar para el texto fijo, en la ayuda general de la herramienta (va un acordeón o un panel) ni para explicar una acción que el botón ya dice.
+
+### S. Botón de copiar
+
+Copia un dato al portapapeles con un toque. Necesita `unpsjb-copiar.js`, que copia, muestra el toast y pone la etiqueta.
+
+| Variante | Cómo es | Cuándo |
+|---|---|---|
+| **Botón de copiar** (`.boton--copiar`, dentro de `.copiable`) | Solo ícono (`copy`, 44×44px) en `primario-texto`, arriba a la derecha del bloque. **Es la de siempre.** | Comandos, bloques de código, textos de varias líneas. |
+| **Campo con copiar** (`.campo-copiar`) | Campo de solo lectura en `capa`, cifras tabulares, con el mismo botón de ícono pegado a la derecha. | Un dato corto que la persona lee, dicta o pega en otro lado: CBU, legajo, número de trámite. No para varias líneas. |
+
+- **Al copiar:** el ícono pasa a `check` en `exito-texto` por 2 segundos y sale el toast "Copiado al portapapeles" (8.B). Si no se pudo copiar, se selecciona el dato y un toast de advertencia lo dice: nunca "Copiado" sin haber copiado.
+- **Etiqueta "Copiar"** al pasar el mouse o llegar con el teclado (7.A). En celular alcanzan el ícono y el toast.
+- **Nombre accesible con lo que se copia:** `aria-label="Copiar número de trámite"` y `data-etiqueta="Copiar"`.
+- El campo lleva su label visible (7.B) y `readonly`, no `disabled`: se puede enfocar y seleccionar.
+- **Con texto** ("Copiar", botón tranquilo) solo cuando va en una fila con otras acciones de texto, como en las respuestas de IA (11.B).
 
 ## 8. Estados del sistema
 
@@ -925,7 +945,7 @@ Para trámites largos (solicitudes, reservas con muchos datos). Si entra en una 
 
 Después de un trámite que genera algo (una solicitud, una inscripción, una reserva):
 
-- **Comprobante** (`.comprobante`): panel con el ícono `circle-check` en `exito`, título que dice qué pasó ("Solicitud enviada"), y el **número de trámite** grande, en cifras tabulares, fácil de copiar.
+- **Comprobante** (`.comprobante`): panel con el ícono `circle-check` en `exito`, título que dice qué pasó ("Solicitud enviada"), y el **número de trámite** grande, en cifras tabulares, fácil de copiar (un clic lo selecciona entero; si hay que pegarlo en otro lado, campo con copiar, 7.S).
 - Qué pasa ahora ("Soporte Informático la revisa en 48 horas hábiles; te avisamos por correo").
 - Acciones: "Descargar comprobante (PDF)" e "Imprimir". El comprobante sale bien en papel sin preparar nada (sección 6.G).
 
@@ -1180,7 +1200,7 @@ Las palabras son parte del diseño.
 | Una sola foto de apertura, con la capa al 55%. En el portal, sin tapar toda la ventana; en una página de difusión, la primera pantalla entera (17.E). | Texto blanco sobre una foto sin capa, o dos fotos a la vista a la vez (una cortada debajo de la otra). |
 | Marca de agua solo en una franja pública o en el pie oscuro, al 8% como máximo. | Marca de agua detrás de formularios, tablas, herramientas o documentos. |
 | Fotos de hasta 200 KB y páginas de hasta 1 MB. | Subir la foto como sale de la cámara, o un video que arranca solo. |
-| Globo de ayuda solo en formularios densos, desde un `(?)` junto al label. | Tooltips en el resto de las pantallas, o un globo como único lugar de un dato crítico. |
+| Globo de ayuda solo en formularios densos, desde un `(?)` junto al label, y etiqueta con el nombre en los botones de ícono. | Cualquier otro tooltip, o un globo como único lugar de un dato crítico. |
 | Usar el acordeón para lo secundario. | Esconder campos obligatorios o avisos importantes. |
 | En gráficos, los colores de serie, en orden, y el valor escrito. | Pintar series con el semáforo o con las categorías. |
 | Dar siempre la tabla de un gráfico. | Tortas de muchas partes, 3D o dos ejes. |

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   unpsjb.css — Sistema de Diseño Digital UNPSJB · v0.4.10
+   unpsjb.css — Sistema de Diseño Digital UNPSJB · v0.4.11
    Dirección "Señalética". Delegación Trelew · 2026
    Versión oficial. Fuente de verdad: DESIGN.md. Cambios: CHANGELOG.md.
    Los nombres del código van en español (regla y excepciones: DESIGN.md, 2.A).
@@ -959,6 +959,40 @@ img, svg { max-width: 100%; }
   border-radius: var(--radio-control);
   box-shadow: var(--sombra-flotante);
 }
+/* Etiqueta de los botones de ícono (7.A): la pone unpsjb-copiar.js */
+.globo--etiqueta { max-width: min(24ch, calc(100vw - 16px)); }
+
+/* Botón de copiar (nuevo en 0.4.11; DESIGN.md, 7.S). Necesita unpsjb-copiar.js.
+   <div class="copiable"><pre tabindex="0"><code id="cmd">…</code></pre>
+     <button class="boton boton--icono boton--copiar" type="button" data-copiar="#cmd"
+       aria-label="Copiar comando" data-etiqueta="Copiar"><svg class="icono">…</svg></button></div>
+   Un dato corto: <div class="campo-copiar"><input class="input" id="tramite" readonly>
+     <button class="boton boton--icono boton--copiar" …></button></div> */
+.boton--copiar { flex-shrink: 0; color: var(--color-primario-texto); }
+.boton--copiar:hover { color: var(--color-primario-texto); }
+.boton--copiar[data-copiado] .icono { color: var(--color-exito-texto); }
+.copiable { position: relative; }
+/* El contenido ocupa todo el marco, para que el botón quede sobre su esquina */
+.copiable > :not(.boton--copiar) { max-width: none; margin: 0; padding-right: calc(var(--alto-control) + var(--espacio-3)); }
+.copiable > .boton--copiar { position: absolute; top: var(--espacio-1); right: var(--espacio-1); background: var(--color-capa); }
+.copiable > .boton--copiar:hover { background: var(--color-tinte); }
+.campo-copiar { display: flex; max-width: 100%; }
+.campo-copiar > .input {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  background: var(--color-capa);
+  font-variant-numeric: tabular-nums;
+  border-right: 0;
+  border-radius: var(--radio-control) 0 0 var(--radio-control);
+}
+.campo-copiar > .boton--copiar {
+  background: var(--color-panel);
+  border-color: var(--color-linea-control);
+  border-radius: 0 var(--radio-control) var(--radio-control) 0;
+}
+.campo-copiar > .boton--copiar:hover { background: var(--color-tinte); }
+.campo-copiar > :focus-visible { position: relative; z-index: var(--capa-contenido); }
 
 .casilla { display: flex; align-items: center; gap: var(--espacio-2); min-height: var(--alto-control); cursor: pointer; }
 .casilla input { width: 20px; height: 20px; margin: 0; accent-color: var(--color-primario-texto); }
@@ -2330,6 +2364,7 @@ a.accesos__nombre:focus-visible { box-shadow: none; }
   .migas, .paginacion, .boton, .aviso__accion, .panel-ia__acciones, .filtros, .chips,
   .selector-tema, .pasos, .revision__cabecera a, .no-imprimir,
   .boton-ayuda, .globo { display: none !important; }
+  .campo-copiar > .input { border-right: 1px solid var(--color-linea-control); border-radius: var(--radio-control); }
   /* Lo que en pantalla se pega, en papel se imprime entero */
   .grilla--lateral-fija > :first-child { position: static; max-height: none; overflow: visible; }
   .solo-impresion { display: block; }

@@ -1245,3 +1245,12 @@ Sin número de sesión. Sale del análisis de la 0.4.9: el documento tenía 1.85
 
 Pendientes:
 - [ ] Subir la carpeta `skill/design-md-unpsjb/` como skill en claude.ai (estaba en la 0.3.1).
+
+## 2026-11-30 — 0.4.11: botón de copiar y etiqueta de los botones de ícono
+
+Sin número de sesión. El usuario eligió entre tres variantes en el sitio de vistas: la B (solo ícono y toast), con "Copiar" al mantener el mouse encima; la C (campo con botón) "en ciertos casos", con el aspecto de la B.
+
+- **La etiqueta choca con 7.P** ("el tooltip no va"). El usuario aprobó la excepción, para todos los botones de ícono: solo el nombre de la acción, también con teclado, y sin nada que dependa de ella en celular.
+- **La etiqueta la pone un script,** no CSS: en CSS no se cierra con `Esc` y la recortan los contenedores con scroll. La demora es la del globo de ayuda (800ms).
+- **`unpsjb-copiar.js` es nuevo:** la muestra traía sus scripts en la página, pero copiar, el respaldo, el toast y la etiqueta no conviene repetirlos en cada herramienta.
+- Probado en el navegador: mouse, teclado, `Esc`, clic repetido, copia que falla, dentro de un modal y a 360px. Falta probarlo con lector de pantalla y en un celular real.
