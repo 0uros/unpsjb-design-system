@@ -1,6 +1,6 @@
 # Registro de cambios · Sistema de Diseño UNPSJB
 
-`DESIGN.md` y `unpsjb.css` llevan el mismo número de versión (`MAYOR.MENOR.ARREGLO`). Cada versión se ordena en: **Nuevo**, **Cambiado**, **Obsoleto** (sigue funcionando, se quita en la próxima versión mayor), **Eliminado** y **Corregido**. Ver `DESIGN.md`, sección 14.
+`DESIGN.md` y `unpsjb.css` llevan el mismo número de versión (`MAYOR.MENOR.ARREGLO`). Cada versión se ordena en: **Nuevo**, **Cambiado**, **Obsoleto** (sigue funcionando, se quita en la próxima versión mayor), **Eliminado** y **Corregido**. Ver `diseno/14-gobernanza.md`, sección 14.C.
 
 **Sobre los números.** El primer número es **0** porque el sistema todavía no se publicó en el servidor ni lo usa ninguna herramienta: hasta ahora hubo borradores de diseño, no versiones publicadas. La **1.0.0** va a ser la primera que se publique. El 1 de octubre de 2026 se renumeró todo el registro para que diga eso:
 
@@ -17,23 +17,203 @@
 | Módulos de documentos, gráficos de líneas, mesa de ayuda y cartelera | — | **0.4.3** |
 | Módulo de planos | — | **0.4.4** |
 | Visor de cámaras rehecho, piezas del estudio de referencia y carpetas reordenadas | — | **0.4.5** |
-| Control de audio en el visor de cámaras | — | **0.4.6** |
+| Rediseño del módulo de planos y modo edición en el módulo | — | **0.4.6** |
+| Revisión de diseño por niveles, errores en tres partes y nombre accesible | — | **0.4.7** |
+| Interfaz nueva del módulo de planos: panel para buscar y elegir, controles sobre el plano | — | **0.4.8** |
+| Piezas de páginas públicas (SIDE) y página de difusión de una carrera | — | **0.4.9** |
+| Piezas de la carga masiva de transferencias | — | **0.4.10** |
+| Botón de copiar y etiqueta de los botones de ícono | — | **0.4.11** |
+| Control de audio en el visor de cámaras | — | **0.4.12** |
 
 Las entradas anteriores a la 0.3.2 nombran las clases y variables como se llamaban entonces (en inglés y español mezclados). La equivalencia está en `RENOMBRES.md`.
 
 Los nombres de archivo con `-v1`, `-v2` y `-v3.0` no cambiaron: nombran borradores. En `BITACORA.md` y `FEEDBACK-NOTEBOOK.md`, lo escrito antes de esa fecha conserva los números viejos.
 
-## 0.4.6 · 2026-11-27
+## 0.4.12 · 2026-11-30
 
-Control de audio en el módulo del visor de cámaras (`unpsjb-video.css`, `muestra-video.html`, `DESIGN.md` 16.B). Sube el último número: es un agregado sobre un módulo y lo demás no cambia (`unpsjb.css` y `muestra.html` solo actualizan su número).
+Control de audio en el módulo del visor de cámaras (`unpsjb-video.css`, `muestra-video.html`, `diseno/16-agenda-y-camaras.md` 16.B). Es un agregado sobre un módulo: lo demás no cambia. Las herramientas sin cámaras con audio no tienen que tocar nada.
 
 ### Nuevo
 
-- **Control de audio por cámara** en su barra (`.camara__audio`, dentro de `.camara__acciones`): botón silenciar/activar (`.camara__silenciar`, íconos Lucide `volume-2`, `volume-1` y `volume-x`, `aria-label` con el estado) y deslizador de volumen `input type="range"` de 0 a 100 (`.camara__volumen`, con `aria-valuetext` en porcentaje, como `"60 %"`). El deslizador se muestra al activar el sonido y al pasar el mouse o enfocar con `Tab`; en recuadros muy angostos (menos de 240 px, como dos columnas en el celular) baja a una franja de ancho completo debajo de la barra para poder usarse con el dedo. Las cámaras sin micrófono no llevan control.
-- **Indicador de cámara sonando** (`.camara--sonando`): sin depender solo del color ni parpadear, el botón pasa a una pastilla blanca invertida (`--color-video-tinta-invertida`) con el ícono de ondas y el texto "Sonando" (`.camara__sonando`; en celdas de 420 px o menos queda el ícono sobre la pastilla blanca y el texto sigue para el lector de pantalla), la barra suma un filete inferior y la lista lateral marca el renglón con el ícono de parlante (`.camaras-lista__sonando`) y `, sonando` para el lector de pantalla.
-- **Ajuste general del muro** al pie de `.visor__lista` (`.visor__audio`): selector segmentado **"Audio: Una a la vez | Mezclar"** (`.visor__audio-modo`) y botón **"Silenciar todo"** (`.visor__silenciar`, deshabilitado cuando nada suena).
+- **Control de audio por cámara** (`.camara__audio`), solo en las que tienen micrófono: botón (`.camara__silenciar`) y deslizador de volumen (`.camara__volumen`). Todo arranca en silencio. En recuadros de 240px o menos el botón sale de la barra y mide 44×44px.
+- **Cámara sonando** (`.camara--sonando`): pastilla blanca con "Sonando", filete en la barra y parlante en la lista (`.camaras-lista__sonando`), sin depender del color ni parpadear.
+- **Ajuste general del muro** (`.visor__audio`): "Una a la vez | Mezclar" (`.visor__audio-modo`) y "Silenciar todo" (`.visor__silenciar`).
 
-## 0.4.5 · 2026-10-15 · oficial
+### Cambiado
+
+- El recuadro elegido se reconoce por el `aria-pressed` de `.camara__nombre` o `.camara__vacia`, no por el de cualquier botón de la cámara.
+
+## 0.4.11 · 2026-11-30 · oficial
+
+El botón de copiar, elegido entre tres variantes en el sitio de vistas. Ninguna herramienta tiene que cambiar su HTML.
+
+### Nuevo
+
+- **Botón de copiar** (`.boton--copiar`, `.copiable`, 7.S): solo ícono, 44×44px, con el ícono en tilde y un toast al copiar.
+- **Campo con copiar** (`.campo-copiar`, 7.S): campo de solo lectura con el mismo botón pegado, para CBU, legajos y números de trámite.
+- **Etiqueta de los botones de ícono** (`.globo--etiqueta`, `data-etiqueta`, 7.A): el nombre de la acción al dejar el mouse quieto o llegar con el teclado. En celular no aparece.
+- **`unpsjb-copiar.js`:** hace andar las tres cosas. Alcanza con cargarlo con `defer`. Con él, todo `.boton--icono` muestra su `aria-label`; se apaga con `data-etiqueta=""`.
+
+### Cambiado
+
+- **La tabla de "lo que no se agrega"** (7.P) suma la segunda excepción al tooltip: la etiqueta de los botones de ícono. También 7.R y la tabla de la sección 13.
+
+## 0.4.10 · 2026-11-18 · anterior
+
+Las piezas que nacieron en la herramienta de **carga masiva de transferencias** y pasan al sistema. Es una versión que agrega y ordena: ninguna herramienta tiene que cambiar su HTML, salvo la de transferencias, que puede borrar sus `.ext-` y usar estas clases (al final, cómo migrar).
+
+### Nuevo
+
+- **Globo de ayuda** (`.globo`, `.boton-ayuda`, 7.R): la excepción al tooltip, solo para **formularios densos** (muchos campos y poco lugar para un texto fijo). Se abre desde un "(?)" junto al label, escrito en `primario-texto` como texto: nunca el naranja de acento. Con mouse aparece tras una demora corta (~800ms); con teclado, al enfocar el botón; un toque o un clic lo deja fijo y `Esc` o un clic afuera lo cierran. El campo lo referencia con `aria-describedby` y nunca es el único lugar de un dato crítico: los errores van en `.campo-error`.
+- **Cifra destacada** (rol `cifra`, token `--texto-cifra`, 4.B): 28px / 700 / 1.25 en Atkinson, con cifras tabulares. Es el total de una tabla o el monto que se mira primero; no reemplaza a los títulos. `comprobante__numero` pasa a usar el mismo token.
+- **Total en la cabecera de la tabla** (`.tabla-cabecera`, `.tabla-cabecera__acciones`, `.cifra-destacada`, `.subtotales`, 7.D): barra sobre la tabla con el título, el total en `cifra` (28px) y los subtotales por concepto a la izquierda, y las acciones a la derecha. Reemplaza al total al pie, para verlo antes de leer las filas. En pantallas angostas la barra se apila y los subtotales pasan a una columna.
+- **Número identificador con énfasis** (`.numero-enfasis`, `.numero-enfasis--dos-lineas`, `.numero-enfasis__grupo`, 4.C y 7.D): para CBU, CUIT, legajos y números de trámite. Cifras tabulares y la letra del sistema, **nunca monoespaciada**, con los grupos que conviene retener en 700. Dentro de un dato o un texto corrido, el 700 no se usa para destacar cualquier número; esta es la excepción acotada para retener grupos de dígitos.
+- **Grilla lateral fija** (`.grilla--lateral-fija`, 6.E): como `.grilla--lateral`, con una columna de 300 a 380px que se queda quieta (`position: sticky`) mientras se recorre el contenido de al lado. Debajo de 1024px, una sola columna.
+- **Escala de capas** (`--capa-foto`, `--capa-detras`, `--capa-contenido`, `--capa-resalte`, `--capa-controles`, `--capa-fija`, `--capa-menu`, `--capa-globo`, `--capa-aviso`, `--capa-modal`, `--capa-saltar`, 5.D): los `z-index` del sistema en tokens, documentados de abajo hacia arriba. El globo va sobre los menús y debajo de avisos y modales; el "Ir al contenido" queda arriba de todo, como estaba.
+
+### Cambiado
+
+- **Los `z-index` numéricos pasan a tokens** en `unpsjb.css`, `unpsjb-agenda.css` y `unpsjb-planos.css`, **sin cambiar el orden de apilado**: se anotaron los valores actuales (−2, −1, 1, 2, 3, 20, 30, 50 y 100) y cada componente conserva el suyo. Dos componentes que compartían valor comparten token.
+- **La tabla de "lo que no se agrega"** (7.P) ya no dice que el tooltip no va sin excepción: remite al globo de ayuda (7.R), que sigue prohibido fuera de un formulario denso.
+- **Base:** `html` reserva siempre el lugar de la barra de desplazamiento (`scrollbar-gutter: stable`), para que el contenido no salte cuando un globo o un acordeón alargan la página (6.E).
+- **La ayuda de un campo** (7.B) puede ir en un globo cuando el formulario es denso; el resto de los casos sigue con el texto fijo debajo.
+
+### Corregido
+
+- **El canal de la barra de desplazamiento tiene el fondo de la página** (`html`, 6.E): con `scrollbar-gutter: stable`, una página corta dejaba una franja de otro color en el lugar reservado. `html` lleva `background: var(--color-fondo)`, el mismo token que el `body` (y su versión oscura).
+- **La columna de la grilla lateral fija se mide según la cabecera que hay** (`.grilla--lateral-fija`, 6.E): el `top` y el `max-height` usaban `--alto-cabecera`, que suma la sub-barra `.secciones`; en una página sin ella la columna quedaba 48px más abajo. Ahora usan una variable local que toma solo la banda cuando no hay `.secciones` (`--alto-cabecera` no cambia porque también lo usa el visor de video). Con 600px de alto o menos, cuando la cabecera y la banda dejan de ser fijas, la columna ya no se pega ni se recorta.
+- **Tamaño de toque del "(?)" del globo de ayuda** (`.boton-ayuda`, 7.R y 9): el botón visible sigue en 24px para no agrandar la fila del label, pero el área táctil llega a 44px con un pseudo-elemento.
+- **Al imprimir** (6.G): se ocultan `.boton-ayuda` y `.globo`, y la columna de `.grilla--lateral-fija` se imprime entera (`position: static`, sin `max-height` ni scroll).
+- **Un globo de ayuda fijado con un clic ya no se cierra al salir del botón** (7.R): el `blur` solo oculta cuando el globo no está fijo. Se sigue cerrando con otro clic, con `Esc` o con un clic afuera (otro "(?)" incluido).
+- **Una hoja apaisada y numerada a la vez** (`.hoja--apaisada.hoja--numerada`, 18): la numeración no salía porque la regla `@page` apaisada no la traía y una regla `@page` no hereda de otra. Ahora tiene su propia regla, apaisada, con márgenes de 15 mm y "Página x de y".
+- **Un `.campo-error` vacío ya no ocupa lugar** (`.campo-error:empty`, 7.B): el campo no deja un hueco debajo mientras no hay error.
+- **Redacción del total en la cabecera** (7.D) y del 700 en los identificadores (4.C): el total y los subtotales van a la izquierda y las acciones a la derecha; y el 700 no es "solo para labels y títulos", sino que dentro de un dato o un texto corrido no se usa para destacar cualquier número.
+
+### Cómo migra la carga masiva de transferencias
+
+- `.ext-globo` → `.globo`; `.ext-ayuda-boton` → `.boton-ayuda` (el resto del comportamiento queda igual).
+- `.ext-barra-tabla` → `.tabla-cabecera` (la columna izquierda, sin clase; la derecha, `.tabla-cabecera__acciones`), `.ext-total-principal` → `.cifra-destacada` y `.ext-subtotales` → `.subtotales` (la misma estructura de `dl` con `div`).
+- `.ext-cbu-visual` + `.ext-cbu-enfasis` → `.numero-enfasis` (con `<b>` o `.numero-enfasis__grupo` para los grupos) y `.numero-enfasis--dos-lineas` si va en dos líneas. Se puede borrar su fuente monoespaciada: el sistema no la usa.
+- `.ext-layout-principal` → `.grilla grilla--lateral-fija`.
+- Se borran de su hoja `.campo-error:empty`, `html { scrollbar-gutter: stable; }` y los `z-index` de `.ext-globo` y `.ext-variantes__panel`: ya están en el sistema.
+
+## 0.4.9 · 2026-11-06 · anterior
+
+Las piezas de las páginas públicas, a partir del sitio de la SIDE, y la página de difusión de una carrera (PR #6). La muestra de difusión es un concepto: la carrera, las fechas y las fotos son de ejemplo, y falta juzgarla con fotos reales.
+
+Piezas para las páginas públicas que salen del estudio del sitio de la SIDE (`notas/REFERENCIAS-SIDE.md`), y la propuesta de páginas de difusión del 14/10 (rama `difusion`) armada con esas piezas. No cambia nada de las herramientas.
+
+### Nuevo
+
+- **Foto de apertura** (`.apertura`, `.apertura__foto`, `.apertura__texto`, 17.E): una sola foto con el título encima y una capa negra al 55% (`--color-velo-foto`).
+- **Rol de texto `apertura`** (`--texto-apertura`, 4.B): 40px / 800 / 1.25; 32px en celular. Solo para el título de la foto de apertura.
+- **Franjas** (`.franja`, `--panel`, `--capa`, `--oscura`): secciones a todo el ancho que alternan el fondo. La oscura usa `--color-oscuro` y, adentro, los tokens del modo oscuro.
+- **Título con filete** (`.titulo-filete`): una línea azul de 2px debajo del título.
+- **Marca de agua** (`.marca-agua`, `--marca-agua-opacidad`): el escudo de un solo color detrás de una franja, al 6% (tope: 8%). Asset nuevo `marca-agua-unpsjb.svg`, que genera `herramientas/logo/generar.sh`.
+- **Presentación** (`.presentacion`, `.presentacion__destacado`): quién es la Sede, con el escudo grande al lado.
+- **Mitad foto, mitad texto** (`.mitades`, `.mitades--invertida`, `.mitades__foto`, `.mitades__texto`).
+- **Entradas con foto** (`.entradas--foto`) y **novedades con foto** (`ul.novedades`, `.novedades__titulo`). Cada tarjeta es un solo enlace.
+- **Pie oscuro** (`.pie--oscuro`, `.pie__interior`, `.pie__frase`, 6.C): el pie público a todo el ancho, con una frase, el menú repetido, las redes con su nombre y "Subir".
+- Tokens `--color-oscuro`, `--color-borde-oscuro`, `--color-velo-foto` y `--marca-agua-opacidad`.
+- **Etapas con fecha** (`.etapas`, `.etapas__fecha`, 17.E): "cómo se entra", de dos a seis pasos numerados con su fecha. No es `.pasos` (8.F).
+- **Aparecer al entrar** (`.aparece`, `unpsjb-aparece.js`, 17.E): una franja aparece una vez al llegar a la pantalla, en 240ms. Solo en páginas públicas; la apertura nunca. Sin script, sin `IntersectionObserver` o con "reducir movimiento", todo se ve quieto.
+- **Orden de una página de difusión** (17.E): apertura, qué vas a hacer, en números, cómo se entra, franja oscura y preguntas frecuentes. Muestra nueva: `muestra-difusion.html` (una carrera), enlazada desde `muestra.html`.
+- **Apertura a pantalla completa** (`.apertura--pantalla`, 17.E): ocupa la primera pantalla, con el texto al medio, cuando la franja que sigue también lleva foto. La usa la página de difusión.
+- **Plazo junto al botón de la apertura** (`.apertura__accion`, `.apertura__plazo`, 17.E): "Inscripción hasta el 18 de diciembre", con el ícono `calendar`, en la misma fila que el botón.
+- **Fotos de ejemplo** para las muestras (`muestras/fotos-ejemplo/`), dibujadas por `herramientas/fotos-ejemplo/generar.py`.
+
+### Cambiado
+
+- **Movimiento** (5.E): la única animación de entrada permitida es `.aparece`, y solo en páginas públicas.
+- **La capa de la foto de apertura se aclara a la derecha** desde 1024px (17.E): al 55% hasta donde llega el texto y al 15% en el otro extremo. El texto sigue en 4,7:1 sobre una foto toda blanca. En pantallas más angostas, pareja como antes.
+- **Fondos limpios** (3.G): en las páginas públicas se permiten la foto de apertura con capa y la marca de agua, con condiciones. En las herramientas sigue todo igual.
+- **Portal de la Delegación** (17.C): la foto de apertura pasa de prohibida a opcional, y las entradas y las novedades pueden llevar foto.
+- **Portada de `muestra-portal.html`:** rehecha en franjas, con todas las piezas nuevas. Las demás pantallas no cambian. `<main>` ya no lleva `.contenedor`: lo lleva cada pantalla.
+
+## 0.4.8 · 2026-11-06 · anterior
+
+La interfaz nueva del módulo de planos (PR #3). El usuario la comparó con la de antes, con los datos reales de la sede, y la aprobó el 6/11. Una herramienta que use el módulo no tiene que cambiar nada: el módulo arma la pantalla solo.
+
+### Cambiado
+
+- **La pantalla de planos** (21.B): un panel a la izquierda (buscador, filtros "Aulas y espacios" y "Antenas", resumen de la planta y lista) y el plano a la derecha con sus controles encima: las plantas arriba a la izquierda, acercar y "Ver todo" abajo a la derecha, y la ayuda ("?") arriba a la derecha. Se va la barra de arriba (`.plano__barra`) y la nota fija de debajo del plano.
+- **La ficha de lo elegido reemplaza a la lista en el panel,** con "Volver a la lista" (o `Esc`). Ya no es un panel fijo a la derecha.
+- **La lista son grupos de botones,** no tablas: aulas y espacios, antenas, puntos de referencia y antenas sin ubicar, cada grupo con cuántos son.
+- **El buscador busca en todo el edificio** y dice en qué planta está cada resultado.
+- **Con el plano entero, los controles no tapan el edificio:** en un lienzo de 600px o más se deja lugar a los costados.
+
+### Corregido
+
+- **En papel, el plano salía recortado y sin los rótulos de las aulas** (guardaba el recorte de la pantalla), y con una hoja angosta la lista no salía. Ahora va el plano entero, primero, y después la lista.
+- Con los datos reales, el resumen decía "0 antenas · 17 sin ubicar": ahora dice "17 antenas sin ubicar".
+
+## 0.4.7 · 2026-11-03 · anterior
+
+Sale de mirar las skills de diseño para agentes de IA que circulaban en un top de diez repositorios: se tomaron tres ideas de una de ellas (design-taste), solo como texto. No cambia el CSS ni ninguna pieza.
+
+### Nuevo
+
+- **Revisión de diseño de una pantalla** (14.G): capturas a 390, 768 y 1280px en claro y oscuro, con datos como los reales; una lectura de cinco segundos; el recorrido contra la sección 13, y cada hallazgo con su nivel (bloquea, importante, detalle, gusto) y cuándo se arregla. Una fila nueva en la sección 13.
+- **Un punto más en "Antes de publicar"** (sección 9, lector de pantalla): lo que se lee incluye lo que se ve (WCAG 2.5.3) y ningún botón ni enlace queda sin nombre.
+
+### Cambiado
+
+- **Errores en tres partes** (sección 12): qué pasó, por qué (si ayuda a arreglarlo) y qué hacer. Antes la regla pedía dos; el porqué ya estaba en los ejemplos de 8.A y 8.J.
+
+## 0.4.6 · 2026-11-03 · anterior
+
+El módulo de planos rediseñado con los datos reales de la sede y el modo edición dentro del módulo (PR #1, rama `planos`). Tiene dos partes, cada una con su registro. Al cambiar a esta versión, una herramienta que use el modo edición tiene que renombrar las clases `.ext-planos-*` (ver "El modo edición pasa al módulo").
+
+### Rediseño del plano y del modo edición (desde el 8/10)
+
+Sale de una revisión de diseño hecha con los datos reales de la sede: en una planta con 31 espacios, 12 rótulos quedaban reducidos a un ícono sin nombre, y lo que más resaltaba era lo que no tenía dato. Cambia cómo se ve el módulo; el HTML de la página no cambia.
+
+#### Cambiado
+
+- **Las aulas pesan según lo que tienen para decir.** "Sin dato" y lo que no se reserva pasan a un borde fino en neutro, sin relleno (antes, borde y relleno azules). Libre y ocupada conservan su color, con algo más de relleno. `DESIGN.md`, 21.D.
+- **El azul queda solo para lo elegido.** Ningún estado lo usa.
+- **Los rótulos:** libre es una caja hueca con borde verde; ocupada, una caja llena; sin dato, el nombre solo, sin caja ni ícono y sin repetir "Sin dato" en cada aula.
+- **El nombre es lo último que se pierde.** `--corto` muestra el ícono y el nombre breve ("17"); `--chico`, el nombre breve solo. Antes `--chico` dejaba el ícono solo.
+- **Las referencias** de las aulas muestran un recorte de la zona (`.plano__muestra`) en lugar del ícono suelto.
+- **La barra del modo edición es una tira pegada al plano** (de 420 a 94px de alto en escritorio), y en edición el panel muestra el formulario sin repetir la ficha (de 1.460 a 780px con una antena elegida).
+- El tipo de equipo se elige en una fila de tres opciones.
+
+#### Nuevo
+
+- `"corto"` en los datos de un aula: el nombre que se muestra cuando se ve chica. Se carga también desde el modo edición.
+- `.plano-rotulo--de-pie`: en un local angosto y alto, el nombre va de pie.
+- `.plano-rotulo__breve`, `.plano__muestra`, `.plano--editando`.
+
+#### Eliminado
+
+- `.plano-editor__cabecera`, `__titulo`, `__grupos`, `__subtitulo`, `__linea` y `.plano-form__equipo-ayuda`.
+- En el rótulo, el ícono `square` de "sin dato" y `door-closed` de lo que no se reserva.
+
+#### Corregido
+
+- **El panel "Datos de lo elegido" pasa de `<aside>` a `<section>`**, con el mismo `aria-label`. Como `<aside>` quedaba adentro del `<main>` de la página, y un complementario no puede ir adentro de otra región (axe, `landmark-complementary-is-top-level`). Se ve igual: el estilo va por `.plano__detalle`.
+- **Los títulos de la lista pasan de `<h3>` a `<h2>`**, el mismo nivel que el título del panel. En el celular la lista se abre primero y quedaba un `<h3>` después del `<h1>` (axe, `heading-order`). Se ven igual: el tamaño lo da `.plano__subtitulo`.
+
+### El modo edición pasa al módulo (8/10)
+
+El modo edición que tenía la herramienta de planos de la sede pasa al módulo, para que el diseño se trabaje en un solo lugar. La herramienta lo trae del sistema como el resto del módulo.
+
+#### Nuevo
+
+- **`unpsjb-planos-editor.js`** (23 KB; 7 KB comprimido), opcional: con `?editar` arma la barra de edición arriba del plano (`.plano-editor`) y el formulario de lo elegido en el panel de detalle (`.plano-form`). Agregar antenas, ubicar las que no tienen lugar, marcar aulas (rectángulo o forma irregular), reubicar, borrar, borrador en el navegador y descarga de `planos.json`. `DESIGN.md`, 21.G.
+- `unpsjb-planos.css` suma la pieza 7, "Modo edición" (pasa de 11 a 17 KB).
+- `plano.listo`: vale `true` cuando el plano ya cargó, para el código que llega después del evento `plano:listo`.
+- `muestra-planos.html`: botón "Editar antenas y aulas", el modo edición, y datos de ejemplo que cubren los casos que tiene una herramienta real: antenas sin ubicar, espacios que no se reservan, uno sin ubicación, uno por revisar y uno de forma irregular. Usa el contenedor ancho, como la herramienta.
+
+#### Cambiado
+
+- Las clases del modo edición dejan el prefijo de la herramienta: `.ext-planos-editor` → `.plano-editor`, `.ext-planos-form` → `.plano-form`, `.ext-planos-equipo` → `.plano-form__equipo`, `.ext-planos-borrador` → `.plano-borrador`, `.ext-planos--marcando` → `.plano--marcando`.
+
+#### Corregido
+
+- El modo edición no arrancaba cuando los datos venían dentro de la página (`data-plano="#…"`): el plano terminaba de cargar antes de que el editor escuchara `plano:listo`.
+
+## 0.4.5 · 2026-10-15 · anterior
 
 Junta lo hecho después de la 0.4.4: el visor de cámaras rehecho, las piezas que salen del estudio de los sitios de la UNC y la UBA, los ajustes a la vista pública de la cartelera, los documentos y los gráficos, y el reordenamiento de las carpetas. Sube el último número porque el primero todavía es 0 (sección 14), aunque el visor obliga a rehacer el HTML de la pantalla "En vivo".
 
@@ -371,6 +551,13 @@ Cambia el HTML del header (ver "Cómo migrar"): después de la 1.0.0, un cambio 
 ## 0.2.1 · 2026-09-29 · anterior
 
 Dirección "Señalética": banda azul como único bloque de color, naranja "estás acá", neutros teñidos del azul, Montserrat + Atkinson Hyperlegible Next, radios de 4 y 8px, avisos como placa de estado, logo de la Sede Trelew con gaviota plana y emojis Twemoji como fuente de color. Detalle en `BITACORA.md`, sesiones 3 y siguientes.
+
+### Cambiado
+
+- **Tipografía del texto:** Atkinson Hyperlegible Next reemplaza a Inter para texto y datos. Montserrat queda para los títulos.
+- **Borde de los controles:** los campos pasan a un borde de 3.4:1 (`linea-control`); antes usaban el de las tarjetas (1.2:1) y no cumplían WCAG 1.4.11. `linea` queda para separar.
+- **Radios:** 4px en controles y 8px en contenedores; se elimina el de 16px.
+- **Encabezado de las tablas:** fondo `capa` con una línea inferior azul de 2px, en lugar del relleno azul completo.
 
 ## 0.1.0 · 2026-09-29
 

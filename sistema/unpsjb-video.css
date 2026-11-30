@@ -1,5 +1,5 @@
 /* ==========================================================================
-   unpsjb-video.css — Módulo de video (visor de cámaras) · v0.4.6
+   unpsjb-video.css — Módulo de video (visor de cámaras) · v0.4.12
    Sistema de Diseño Digital UNPSJB. Reglas: DESIGN.md, sección 16.B.
 
    Se carga DESPUÉS de unpsjb.css y usa sus tokens. Los únicos colores propios
@@ -457,12 +457,26 @@ button.camara__nombre:focus-visible { box-shadow: inset var(--anillo-foco); }
   .camara__video--sin-senal { gap: var(--espacio-1); padding-inline: var(--espacio-2); }
   .camara__video--sin-senal .icono { width: 24px; height: 24px; }
 }
-/* En recuadros muy angostos (por ejemplo dos columnas en el celular), el deslizador
-   baja a una franja de ancho completo debajo de la barra para poder usarlo con el dedo. */
+/* En recuadros muy angostos (por ejemplo dos columnas en el celular) el control no
+   entra en la barra: el botón baja a la derecha, debajo de ella, con 44x44px para el
+   dedo, y el deslizador ocupa el resto de esa franja. */
 @container camara (max-width: 240px) {
   @media (hover: hover) {
     .camara:not(.camara--sonando) .camara__audio:not(:focus-within):hover .camara__volumen { display: none; }
   }
+  .camara .camara__barra .boton.camara__silenciar {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    background: var(--color-video-barra);
+  }
+  .camara--sonando .camara__barra .boton.camara__silenciar { background: var(--color-video-texto); }
+  .camara .camara__barra .boton.camara__silenciar .icono { width: 20px; height: 20px; }
   .camara:is(.camara--sonando, :has(.camara__audio:focus-within)) .camara__barra::after {
     content: "";
     position: absolute;
@@ -470,17 +484,18 @@ button.camara__nombre:focus-visible { box-shadow: inset var(--anillo-foco); }
     left: 0;
     right: 0;
     z-index: 1;
-    height: 36px;
+    height: 44px;
     background: var(--color-video-barra);
   }
   .camara__volumen {
     position: absolute;
     top: 100%;
     left: var(--espacio-2);
-    right: var(--espacio-2);
+    right: calc(44px + var(--espacio-2));
     z-index: 2;
     width: auto;
-    height: 36px;
+    min-width: 0;
+    height: 44px;
   }
 }
 @media (forced-colors: active) {

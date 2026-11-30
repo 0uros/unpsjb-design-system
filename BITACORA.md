@@ -926,6 +926,115 @@ Pendientes, en orden:
 - [ ] Documentar lo que vino de `ajustes-0.4.4` en `DESIGN.md` y `CHANGELOG.md`, probar los gráficos nuevos y unificar el número de versión (hoy "0.4.4" nombra solo al módulo de planos).
 - [ ] De ahí en adelante, una rama por función.
 
+## 2026-10-08 — Planos: el modo edición pasa al módulo, y la muestra queda a la par de la herramienta
+
+Pedido del usuario: el repositorio da solo el sistema de diseño y las implementaciones van aparte; las muestras son referencia y prototipo. Con eso, la muestra de planos tenía que mostrar lo mismo que la herramienta de la sede (`planos-universidad`), que estaba más avanzada, para seguir trabajando el diseño acá. Rama `planos`, que sale de `en-curso`.
+
+Qué faltaba en la muestra: todo el modo edición (vivía en la herramienta, en `editor.js` y en estilos `.ext-planos-` dentro de su `index.html`), el contenedor ancho y los casos que solo aparecían con los datos reales.
+
+- **El modo edición es ahora parte del módulo:** `sistema/unpsjb-planos-editor.js` y la pieza 7 de `unpsjb-planos.css`, con las clases renombradas a `.plano-editor` y `.plano-form`. Regla nueva: 21.G. Se eligió esto en lugar de copiarlo a la muestra para no tener dos copias que se separen: la herramienta lo trae del sistema.
+- **`muestra-planos.html`** tiene el botón, la barra y datos de ejemplo que cubren antenas sin ubicar, espacios que no se reservan, uno sin ubicación, uno por revisar y uno de forma irregular. Todo inventado; las IP son del rango reservado para ejemplos (`192.0.2.0/24`).
+- **Apareció un error al probar:** con los datos dentro de la página el plano termina de cargar antes de que el editor empiece a escuchar, y la barra quedaba sin funcionar. En la herramienta no pasaba porque los datos llegan por la red. Arreglo: `plano.listo`.
+- **En `planos-universidad`** (repositorio local aparte, sin remoto): se borró `editor.js` y los estilos propios, y `herramientas/traer-sistema.sh` trae también el editor.
+
+Verificado en Chrome sin ventana, sin errores de consola ni de red: la muestra y la herramienta, en vista y en edición, a 1366 px y a 400 px. En edición, con el teclado: agregar una antena, ubicar una pendiente y marcar un aula; con el mouse, entrar y salir de "forma irregular". No se probó: arrastrar ni marcar con clics reales sobre el plano, lector de pantalla, axe, Firefox ni Safari.
+
+Pendientes del módulo de planos:
+- [ ] Mover arrastrando, corregir una forma esquina por esquina y deshacer.
+- [ ] Pasar axe a la muestra en modo edición.
+- [ ] Los textos de la barra nombran `planos.json` y la carpeta `datos`: hacerlos configurables si otra herramienta usa otros nombres.
+- [ ] El ícono de aplicación de la herramienta sigue con la franja naranja (decidir sobre 10.B).
+
+## 2026-10-08 — Planos: revisión de diseño y primera pasada (rótulos, color de las zonas, modo edición)
+
+El usuario dio la funcionalidad por buena y pidió trabajar el diseño ("muy mejorable"). Se hizo una crítica mirando la muestra y, sobre todo, la herramienta con los datos reales: ahí aparecen los problemas. Puntaje: 25 de 40. El informe quedó en `.impeccable/critique/`. El usuario eligió empezar por el plano, hacer los tres problemas graves y que "sin dato" quede casi invisible.
+
+Qué se encontró y qué se hizo:
+
+- **El plano no se leía con datos reales.** En Nivel 1, 12 de 31 rótulos eran un cuadradito sin nombre (y el cuadrado de "sin dato" parece una casilla para tildar). Ahora el nombre es lo último que se pierde: "17" por "Aula 17", y nunca el ícono solo. Medido después: los 31 rótulos tienen texto; 12 entran enteros.
+- **El color estaba al revés.** "Sin dato" es casi todo el plano y llevaba el azul de "elegido". Ahora es un borde fino en neutro, sin relleno, y el azul es solo para lo elegido.
+- **El modo edición sacaba el plano de la vista.** La barra pasó de 420 a 94px y el panel dejó de mostrar cada dato dos veces.
+
+Decisiones:
+- **En el paso más chico del rótulo el estado no lleva ícono:** se ve por la caja (hueca, llena o sin caja), que es una diferencia de forma y no solo de color. El estado con texto está en el nombre del botón, el panel y la lista.
+- **Los nombres largos se cortan con puntos suspensivos** ("Faculta…") cuando no hay forma breve. La salida es cargarles `"corto"` (campo nuevo en el modo edición), no inventar una sigla.
+- **Los nombres de pie** aparecieron al probar: los cuatro laboratorios chicos de Nivel 1 miden 25px de ancho.
+
+Verificado en Chrome sin ventana, sin errores: muestra y herramienta, vista y edición, claro y oscuro, 1366 y 390 px. Dos rondas, como máximo. No se pasó axe ni se midió el contraste de la caja de "ocupada" con una herramienta (a mano: blanco sobre `tinta-2`, cerca de 7:1 en claro).
+
+Lo que quedó sin hacer de la crítica:
+- [ ] **Barra del plano** (P2): acercar, alejar y "ver todo" dentro del plano; capas en las referencias. En celular sigue ocupando cuatro renglones.
+- [ ] **Panel de detalle en vista** (P2): con nada elegido, mostrar el resumen de la planta.
+- [ ] En celular, con el plano entero, los rótulos chicos se enciman: decidir si se ocultan los que no entran hasta acercar.
+- [ ] Los textos chicos del dibujo de AutoCAD ("CIRCULACIÓN", cotas) compiten con los rótulos: sacarlos en el conversor de la herramienta.
+- [ ] El título repetido en la banda y en el `h1`; las columnas casi vacías de la lista; las antenas sin ubicar no figuran fuera de edición.
+- [ ] En la herramienta de la sede, el dibujo de Nivel 1 corta la fila de aulas de arriba (es del SVG, no del módulo), y faltan los nombres cortos de las oficinas.
+
+## 2026-10-08 — Planos: el plano en modo claro pasa a ser un mapa (piso y locales)
+
+Pedido del usuario: "el mapa en modo claro se ve raro, no me gustan los colores"; sugirió buscar referencias. Rama `planos-claro`, que sale de `planos`.
+
+Qué pasaba, mirando la herramienta con los datos reales: en oscuro el plano funciona como cianotipo (líneas claras sobre fondo profundo); en claro era el dibujo de AutoCAD tal cual, en pizarra sobre blanco. Aulas, pasillos y exterior eran el mismo blanco, los muros dobles pesaban más que las aulas, y "ocupada" en gris oscuro parecía deshabilitada.
+
+Referencias que se miraron: el estilo de mapas de interiores de Mappedin (locales rellenos en un tono claro, muros finos, casi sin color; el color queda para lo que se busca) y los planos de las herramientas de reserva (Robin, Joan, Humly, Flowscape, Teem: verde para libre; rojo o gris para ocupado).
+
+- **Piso y locales en dos tonos** (`--plano-suelo`, `--plano-local`, que salen de `capa`/`panel` en claro y `fondo`/`capa` en oscuro). Toda zona se rellena: tapa el ruido del dibujo que tiene debajo.
+- **El dibujo de AutoCAD se apaga:** muros en `linea-control`, lo demás al 45 %.
+- **Libre es lo que se busca:** caja llena en verde. Ocupada pasa a caja hueca en neutro. Sigue valiendo "se distinguen sin color" (llena y hueca), al revés que antes.
+- Reglas tocadas: 21.A, 21.B (lienzo) y 21.D.
+
+Verificado en Chrome sin ventana: herramienta real (las tres plantas en claro, Planta baja y Nivel 1 en oscuro, un aula elegida, a 1366 px) y la muestra en claro y oscuro. No se miró el plano en celular (a 390 px abre la lista), ni se pasó axe, ni se probó impresión ni alto contraste.
+
+Sin decidir (se le mostraron al usuario capturas de las dos):
+- [ ] **Ocupada en rojo,** como todas las herramientas de reserva. Hoy lo prohíbe 21.D.
+- [ ] **Color por tipo de local** (laboratorio, oficina, biblioteca, sala) con los tonos de categoría, y el estado solo en el rótulo. Pide `data-tipo` en la zona y referencias de tipo.
+
+## 2026-10-09 — Planos: borde con contraste, rótulos en locales irregulares y detalle al acercar
+
+El usuario armó un cuaderno con fuentes sobre cartografía de interiores (31 fuentes; entre ellas Chen y Clarke, "Indoor cartography", la guía de mapas accesibles del estado de Minnesota y WCAG 2.2). De consultarlo salieron tres cambios, que aprobó. Rama `planos-claro`.
+
+- **El borde de los locales no llegaba a 3:1 contra el piso** (2.9:1): lo había dejado así el cambio del 8/10, al pasar el lienzo de blanco a `capa`. Ahora es `--plano-borde`. Medido en el navegador: 3.57:1 contra el piso y 4.16:1 contra el local en claro; 5.75:1 y 4.49:1 en oscuro.
+- **El rótulo ya no usa el medio de la caja del local.** En una L o una U caía afuera. Se probó primero el polo de inaccesibilidad tal cual (es lo que hace Polylabel), pero en una L elige la esquina, con 35 de ancho, y no el brazo, con 100: por eso gana el punto más ancho entre los que están bien adentro. En un rectángulo no cambia nada. Sin librería.
+- **El detalle del dibujo aparece desde el doble de acercamiento.** En la vista general quedan los muros.
+
+Verificado: seis formas de prueba (rectángulo, rectángulo largo, L, U, trapecio y un polígono sin área); la herramienta real en las tres plantas, claro y oscuro, a 1366 px, vista general y acercada. **Con los datos reales ninguno de los 59 rótulos cambió de lugar ni de ancho disponible:** en todos los locales ubicados el medio ya servía. El caso irregular solo se probó con formas inventadas. No se miró el plano en celular ni se pasó axe.
+
+Lo que el cuaderno no respalda ni desmiente: rojo o gris para "ocupada" (no hay estudios; solo que no vaya solo en el color). Lo que apoya, como guía de diseño: color por tipo de local, hasta 6 u 8 categorías con su nombre.
+
+Pendiente, con respaldo de estudios con usuarios:
+- [ ] **Puntos de referencia** (escaleras, ascensores, baños, entradas) como capa propia, con pictograma y nombre. Hay que poder marcarlos en el modo edición.
+- [ ] En el dibujo de Trelew las escaleras y los sanitarios están en la clase de los muros: por eso siguen en la vista general. Revisar en el conversor qué va a cada clase.
+
+## 2026-10-09 — Planos: color por tipo de local y puntos de referencia
+
+El usuario comparó la herramienta de antes con la rama y aprobó seguir: se unió `planos-claro` a `planos` y se trajo a `planos-universidad`. Después, en `planos-claro`, estos dos cambios (sin unir todavía: los mira antes).
+
+- **Color por tipo de local.** Biblioteca, laboratorio y sala llevan un tinte de su categoría; aulas y oficinas, no. Se descartó dar color a las oficinas: en Nivel 2 son 8 de 13 locales y la planta entera quedaba teñida. Se descartó también que el tipo reemplazara al estado en el relleno (la opción que se le había mostrado el 8/10): se perdía el verde de las aulas libres, que es lo que se busca. Quedó "el estado manda sobre el tipo".
+- **Puntos de referencia** (`"lugares"`): escaleras, ascensores, baños y entradas, como botones cuadrados en neutro, con el nombre al acercar. Entran en las referencias, en la lista y en el modo edición. Regla nueva: 21.H.
+- El dibujo de los baños se rehízo: con dos figuras detalladas no se leía a 16px.
+
+Verificado en Chrome sin ventana, sin errores: la muestra en vista y en edición (agregar un punto con el teclado, cambiarle el tipo y el nombre, borrador guardado), claro y oscuro; la herramienta real con los tipos en Planta baja y Nivel 1. No se probó: marcar un punto con un clic real sobre el plano, reubicar, borrar, el archivo descargado, celular, lector de pantalla ni axe. **La herramienta real todavía no tiene ningún punto de referencia cargado.**
+
+Pendientes:
+- [ ] Marcar los puntos de referencia de la sede en el modo edición.
+- [ ] Cargar `"corto"` a las oficinas ("Faculta…" tres veces en Nivel 1).
+- [ ] Controles de acercar y referencias dentro del lienzo; resumen de la planta en el panel vacío; búsqueda.
+
+## 2026-10-14 — Skills de diseño para agentes: qué se toma y qué no
+
+Sin número de sesión. Rama `textos-y-revision`, salida de `en-curso`.
+
+El usuario pasó un tweet con diez repositorios "que convierten a Claude Code en diseñador de interfaces" y preguntó si valía la pena instalarlos. No se instaló ninguno:
+
+- **Siete son librerías de efectos** para React o Tailwind (WebGL, shaders, animación de cursor, texto que se escribe solo, animaciones de entrada). Van contra 5.E (el movimiento solo responde a la persona), 3.G (fondos limpios), el principio 3 (liviano) y 7.P/sección 13 (nada de texto que corre).
+- **Better Design** trae 31 temas copiados de marcas (Stripe, Linear…): el sistema ya tiene identidad propia.
+- **Superdesign** necesita cuenta y manda el código a su servicio.
+- **design-taste** tiene reglas buenas, pero repite lo que ya hacen las skills instaladas (impeccable, ui-ux-pro-max) y, en accesibilidad, este documento ya va más lejos.
+
+Lo que sí se tomó, como texto (ver `CHANGELOG.md`): la revisión de diseño por niveles (14.G), errores en tres partes (12) y lo que se lee incluye lo que se ve (9). Mucho de lo que se pensaba sumar ya estaba: los estados vacíos de 8.D ya siguen el esquema de tres partes de design-taste, y la sección 12 ya pedía errores con qué pasó y cómo se arregla.
+
+Verificado: `skill/design-md-unpsjb/SKILL.md` sigue siendo una copia exacta de `DESIGN.md` debajo de su encabezado. No se tocó CSS ni muestras.
+
 ## 2026-10-15 — Se arma la 0.4.5, sin unir a `main`
 
 Sin número de sesión. No se tocó ninguna pieza: número de versión y registro.
@@ -950,3 +1059,198 @@ Pendientes, en orden:
 ## 2026-10-15 — Se publica la 0.4.5
 
 A pedido del usuario: "es suficiente para esta versión que se pospuso mucho". `main` avanza hasta `version-0.4.5`, con las etiquetas `v0.4.5` y `v0.4.3` (que no se había etiquetado). La 0.4.4 no tiene etiqueta propia: salió dentro de la 0.4.5. En `CHANGELOG.md`, la 0.4.5 pasa a oficial y la 0.4.3 y la 0.4.4 a anteriores.
+
+## 2026-10-21 — Estudio de referencia: National Design Studio, retire.opm.gov y beUI
+
+Sin número de sesión. Pedido del usuario: ¿vale la pena sumar ndstudio.gov y beui.dev? ¿Se habían tenido en cuenta las métricas del National Design Studio?
+
+### Qué se hizo
+- Se verificó que no estaban en ningún lado: ni en el repositorio ni en los dos cuadernos (sistema de diseño, 99 fuentes; planos, 59).
+- Se midieron con `referencias/medir.js` tres páginas públicas de **retire.opm.gov** (ORA, el trámite de jubilación que hizo el National Design Studio) y dos de **ndstudio.gov**. `medir.js` ahora acepta una lista de sitios (`opm,nds`) y conserva lo que ya había en `medidas.json`.
+- Se sumaron 6 fuentes al cuaderno del sistema de diseño (105 en total) y se le hizo una consulta, la "Pregunta 9".
+- Todo quedó en `REFERENCIAS-NDS-OPM.md`. **No se cambió nada del diseño.**
+
+### Qué salió
+- El National Design Studio **no publica métricas de diseño**: publica metas de resultado (horas perdidas, "90 clics pasan a 9", de meses a días, casos "instantáneos").
+- Sirve: medir cada trámite antes y después de rediseñarlo (pasos, campos, datos que se piden de nuevo, minutos, días) y el patrón "mostrar y verificar" de ORA, que extiende 8.F a los datos del trámite.
+- No sirve el aspecto: una foto con degradado, una serif de exhibición, una fuente paga y una portada de 24 MB (18 de video). ORA desborda a lo ancho en celular y usa texto con transparencia que no llega al contraste.
+- beUI se descarta: React 19, Tailwind 4 y Motion, con animaciones que contradicen 5.E.
+- El cuaderno propuso metas fijas (50 % menos campos, menos de 10 clics, 30 días). Están marcadas **[Dudoso]**: no están en las fuentes.
+
+### Cómo se verificó
+- Chrome sin ventana a 1280, 390 y 320px, con **axe 4.10.2** y recorrido con Tab, igual que UNC y UBA. ORA pide iniciar sesión para la solicitud: solo se midieron páginas públicas.
+- Las notas del National Design Studio se leyeron enteras: los números de la nota salen de ahí, no del cuaderno.
+
+### Archivos
+- Nuevo: `REFERENCIAS-NDS-OPM.md`.
+- Tocados: `referencias/medir.js`, `referencias/medidas.json`, `FEEDBACK-NOTEBOOK.md` (enlace y aviso de las fuentes nuevas), `.gitignore` y `BITACORA.md`. Las capturas (`referencias/opm/`, `referencias/nds/`, 5 MB) quedan fuera de git.
+
+### Pendientes
+- [ ] Que el usuario decida si la acción 1 (medir el trámite antes y después) entra en `DESIGN.md`, secciones 9 y 14.
+- [ ] Que decida si la acción 2 ("mostrar y verificar" con datos de SIU) se escribe ya o se espera a tener una herramienta que lea SIU.
+
+## 2026-11-03 — Planos: los dos avisos de axe del PR #1
+
+Sin número de sesión. Es uno de los pendientes del PR #1 (rama `planos`).
+
+- **axe en `muestra-planos.html` y `muestra-planos.html?editar`**, a 1366 y 390 px, claro y oscuro (8 casos), con Chrome sin ventana. Antes había dos fallas: `landmark-complementary-is-top-level` en todos los casos y `heading-order` a 390 px.
+- **Se arreglan en el módulo** (`unpsjb-planos.js`), así que alcanzan a toda herramienta que lo use: el panel de detalle pasa de `<aside>` a `<section>` con el mismo nombre, y los títulos de la lista pasan de `<h3>` a `<h2>`. Ninguno cambia cómo se ve.
+- Queda 0 fallas en los 8 casos y sin errores en la consola. Sigue un aviso (`color-contrast`, "incomplete") en los `<kbd>` con "+" y "−": axe no mide caracteres que no son letras. `kbd` no tiene estilo propio y hereda el color del párrafo, que pasa. No hace falta cambiar nada.
+- Las herramientas que copian `sistema/` (los planos de la sede) toman el arreglo la próxima vez que traigan el sistema.
+
+Pendientes del PR #1:
+- [x] Los dos avisos de axe de `muestra-planos.html`.
+- [x] Revisar a ojo en claro y oscuro (el usuario: "lo veo bien").
+- [x] Decidir el número de versión antes de unir: 0.4.6.
+
+## 2026-11-03 — Se arma la 0.4.6 (PR #1, planos)
+
+Sin número de sesión. El usuario revisó la muestra de planos en claro, en oscuro, en el celular y en modo edición, y la aprobó.
+
+- **Numeración (decisión del usuario):** se sigue en 0.4.x hasta la 0.4.20. Entra en la regla de `DESIGN.md` 14.C: mientras el primer número sea 0, el del medio sube solo con un borrador de diseño nuevo. Por defecto, cada PR que cambia `sistema/` lleva un número: este es la 0.4.6 y el PR #2 (`textos-y-revision`) va a ser la 0.4.7.
+- `DESIGN.md`, `unpsjb.css`, `unpsjb-video.css`, `unpsjb-graficos.js` y las cuatro muestras con el número dicen 0.4.6. En `CHANGELOG.md`, las dos entradas "En curso" de planos pasan a ser la 0.4.6, y la 0.4.5 queda como anterior.
+- `skill/design-md-unpsjb/SKILL.md` se regeneró desde `DESIGN.md`: le faltaban las reglas del plano de esta rama (21.A, 21.B, 21.D y 21.H).
+- La rama `planos` se une a `main`. `planos-interfaz-nueva` (PR #3) sale de `planos`: sigue como borrador.
+
+## 2026-11-03 — Se arma la 0.4.7 (revisión de diseño, sin la difusión)
+
+Sin número de sesión. Al preparar el PR #2 (`textos-y-revision`) apareció que su propuesta de páginas de difusión (17.E, sin aprobar, del 14/10) choca con lo que el usuario decidió hoy para las páginas públicas en la rama `portada-publica`, que también es una 17.E: la difusión dice que la foto nunca va detrás del texto, y la portada pone el título sobre la foto, con la capa al 55 %.
+
+- **Decisión del usuario:** separar. La 0.4.7 lleva solo la revisión de diseño del 14/10 (14.G, errores en tres partes, lo que se lee incluye lo que se ve), que estaba lista.
+- **La difusión pasa a la rama `difusion`**, tal cual (propuesta 17.E, `muestra-difusion.html`, `unpsjb-difusion.css` y las 5 excepciones del detector). Después se junta con `portada-publica` en una sola 17.E, tomando lo de `portada-publica` cuando choquen.
+- La rama nueva `revision-de-diseno` sale de `main` (0.4.6) con el commit de la revisión. Al traerlo chocaron `BITACORA.md` y `CHANGELOG.md`: quedaron todas las entradas en orden de fecha.
+- `DESIGN.md`, `unpsjb.css`, `unpsjb-video.css`, `unpsjb-graficos.js` y las cuatro muestras con el número dicen 0.4.7; lo que decía "sin número todavía" dice 0.4.7. La skill se regeneró desde `DESIGN.md`.
+- No se tocó CSS ni muestras más allá del número.
+
+## 2026-11-03 — Piezas de páginas públicas a partir del sitio de la SIDE
+
+A pedido del usuario. Le gustaron la portada y la página de carreras de side.gob.ar para el diseño de una universidad. Se estudiaron (`notas/REFERENCIAS-SIDE.md`) y se pasaron al sistema en la rama `portada-publica`, que sale de `main` (0.4.5). Sin número de versión.
+
+### Decisiones del usuario
+- **Levantar "sin foto de apertura" y "sin marcas de agua".** Al buscar de dónde venían, ninguna tenía una medición detrás: la primera salió del estudio de la UNC y la UBA, que había medido el peso y el carrusel, no una sola foto; la segunda venía del primer borrador. Quedan permitidas con condiciones y solo en páginas públicas.
+- **Sumar el pie oscuro.**
+- **Rehacer la portada de `muestra-portal.html`** con la estructura de la SIDE. Entran también las entradas y las novedades con foto. El usuario no dijo que no, y van con los mismos topes de peso.
+
+### Qué se hizo
+- `unpsjb.css`: apertura, franjas, título con filete, marca de agua, presentación, mitades, entradas y novedades con foto, pie oscuro, y cuatro tokens. Unas 260 líneas.
+- **La franja oscura y el pie oscuro usan adentro los tokens del modo oscuro.** Así los botones, los enlaces, el foco y el selector de tema funcionan sin reglas aparte.
+- **La marca de agua es una máscara** (`mask-image`) con el color del texto, no una imagen. Toma el tema sola. El asset sale de `herramientas/logo/armar.py`, al que se le sumó la forma `marca-agua`: el óvalo con la gaviota calada. Se volvió a correr `generar.sh`, y los otros cinco logos salieron iguales byte por byte.
+- **No hay fotos propias para las muestras.** Las únicas de la Sede son de las cámaras, que son datos reales. Se dibujan paisajes de meseta con `herramientas/fotos-ejemplo/generar.py` (Pillow), de 1 a 6 KB. La de apertura tiene el cielo casi blanco a propósito, para probar el peor caso.
+- `DESIGN.md`: 2.C, 3.G, 4.B, 6.C, 7.C, 10.A, 13, 17.B, 17.C y la sección nueva 17.E. La skill se regeneró desde `DESIGN.md`.
+
+### Cómo se verificó
+- **axe 4.10.2** (WCAG 2.0, 2.1 y 2.2 A/AA y buenas prácticas): sin fallas en las cinco pantallas de `muestra-portal.html`, a 1366×768, 390×844 y 320×640, en claro y en oscuro (30 casos). Sin scroll horizontal en ninguno.
+- **axe no puede medir el texto sobre la foto ni sobre la marca de agua** (6 elementos "sin decidir"). Se midió aparte: se sacó una captura sin el texto y se buscó el píxel más claro. Blanco sobre la foto de apertura: 5,31:1 (en teoría, 4,74:1 sobre una foto toda blanca). `tinta-2` sobre la franja oscura con la marca: 6,66:1 en claro y 5,03:1 en oscuro.
+- **Capturas** revisadas en Chrome a 1568 px y a 390 px, en claro y en oscuro.
+- Sin probar: lector de pantalla, celular real, Firefox y Safari, impresión.
+
+### Lo que apareció
+- En el celular, la línea del pie oscuro quedaba corta: con el pie en columna, el bloque no ocupaba todo el ancho. Se corrigió con `align-self: stretch`. El pie público de antes tiene lo mismo y no se tocó.
+- El logo completo no sirve para la presentación en modo oscuro: tiene el texto en gris oscuro. Va el óvalo solo.
+- `.pie p { margin: 0 }` le ganaba al margen de la frase del pie. La regla pasó a `.pie .pie__frase`.
+
+### Pendientes
+- [ ] Que el usuario mire la portada nueva y diga si queda.
+- [ ] Una página de carrera con los pasos numerados y los perfiles de la SIDE, cuando haya una carrera de verdad.
+- [ ] Probar la impresión de la portada.
+- [ ] Unir `portada-publica` a `main` y darle número.
+
+
+## 2026-11-03 — La propuesta de difusión se junta con las piezas de la SIDE (17.E)
+
+Sin número de sesión. Rama `portada-publica`, con `main` (0.4.7) traído antes; al traerlo chocaron `BITACORA.md` y `CHANGELOG.md` y quedaron todas las entradas.
+
+La propuesta de páginas de difusión del 14/10 (rama `difusion`) y las piezas de la SIDE de hoy eran las dos una 17.E. Decisión del usuario: cuando chocan, gana lo de hoy. Y para lo demás: "hasta ahora me gusta el estilo de la SIDE, usaremos principalmente a este de referencia, con taste de páginas de universidades"; avisó que es probable que más adelante se sumen otras universidades como referencia, así que la 17.E dice que la SIDE es el punto de partida.
+
+- **Se perdieron solas** (chocaban con lo de hoy): la foto al lado del título y nunca detrás, el título de 40 a 56px (`titulo-portada`), la franja de cierre en `primario` y las secciones separadas con una línea. Quedan la foto de apertura con la capa, `apertura` (40px; 32px en celular), la franja oscura y las franjas que alternan el fondo.
+- **Eligió quedarse con:** el orden de una página de difusión, los pasos con fecha (pasan a `.etapas`, porque `.pasos` ya es el indicador de los formularios, 8.F) y la animación al entrar (`.aparece` y `unpsjb-aparece.js`). La animación contradecía 5.E: entra como su única excepción, solo en páginas públicas. **Afuera:** la cita de estudiantes.
+- **El orden cambió al armar la muestra:** la franja oscura iba al final, pero pegada al pie oscuro las dos se ven como un solo bloque (y 17.E pide que dos franjas seguidas no repitan fondo). Va justo después de "cómo se entra", y las preguntas cierran la página.
+- **`muestra-difusion.html` rehecha** con las piezas de la 17.E; ya no existe `unpsjb-difusion.css`. Las 5 excepciones del detector que tenía la versión vieja no se trajeron: el detector no encontró nada en la nueva.
+
+Verificado en Chrome sin ventana, después de recorrer la página: `muestra-difusion.html` y `muestra-portal.html`, claro y oscuro, 1366 y 390 px, 0 fallas de axe y sin errores en la consola. Queda el aviso de contraste en el texto sobre la foto y sobre la marca de agua, que axe no puede medir por el seudoelemento (la capa al 55 % ya se midió al armar la apertura). La animación: 4 de 5 franjas escondidas al cargar y las 5 visibles después de recorrer; con "reducir movimiento" o sin JavaScript, ninguna escondida.
+
+Pendiente:
+- [ ] Que el usuario mire `muestra-difusion.html` (claro, oscuro y celular) y la animación.
+- [ ] Borrar la rama `difusion` cuando se una esta: ya está toda acá.
+
+## 2026-11-06 — Difusión: la fecha junto al botón y la capa en degradé
+
+Sin número de sesión. Al mirar `muestra-difusion.html`, al usuario la frase "La inscripción cierra el 18 de diciembre de 2026" debajo del botón le gustaba y no: no sabía si era por la foto de ejemplo o por forzar los colores del sistema.
+
+- **Lo que pasaba:** la foto de ejemplo es un dibujo borroso y casi sin color, y la capa pareja al 55% la apaga entera; y la fecha, que es el dato urgente, iba como una nota al pie debajo del botón (en celular se cortaba en "de / 2026", y el año chocaba con "ingreso 2027").
+- **Se armaron tres variantes** sobre la página, sin tocar el archivo: A, como estaba; B, la fecha como etiqueta arriba del título; C, la fecha al lado del botón con el ícono `calendar`. B y C con la capa en degradé. **El usuario eligió C.**
+- **Capa en degradé, solo desde 1024px:** al 55% hasta el final del texto (relleno del contenedor + 60ch + un margen) y al 15% en el borde derecho. Medido con la foto cambiada por una toda blanca y el texto escondido, en 390, 768, 1024, 1280, 1366 y 1920 px, en las dos muestras: **todo el texto queda sobre la capa al 55%, 4,74:1 en el peor caso.** La primera versión del corte daba 4,35:1 en el borde del párrafo (había sumado el relleno del contenedor de celular); se corrigió.
+- En pantallas angostas la capa queda pareja: el texto ocupa todo el ancho.
+- La fecha va sin el año: "Inscripción hasta el 18 de diciembre".
+- axe sin fallas en las dos muestras (claro, oscuro, 1366 y 390 px). El detector no marca nada nuevo.
+- **Falta una foto real** para juzgar la apertura: el usuario todavía no tiene. Con la de ejemplo cualquier capa la deja opaca.
+
+## 2026-11-06 — Planos: la interfaz nueva queda (PR #3)
+
+Sin número de sesión. Se retomó el PR #3 (`planos-interfaz-nueva`), frenado desde el 9/10.
+
+- **Conflicto con `main`:** en `sistema/unpsjb-planos.js` quedó la interfaz nueva. De los dos arreglos de axe de la 0.4.6, el `<aside>` ya no existe y los títulos de la lista pasan a `<h2>`.
+- **Comparación con los datos reales:** dos copias temporales de `planos-universidad` (el repositorio no se tocó), una con el sistema de `main` y otra con el de la rama, en claro, oscuro, 1366 y 390 px, con y sin un aula elegida. **El usuario aprobó la interfaz nueva.** Apareció un texto confuso en el resumen ("0 antenas · 17 sin ubicar"), corregido.
+- **Pruebas sobre la muestra** (Chrome sin ventana): recorrido con `Tab`, buscar, elegir con `Enter` (el foco va a "Volver a la lista"), `Esc` vuelve a la lista con el foco en lo que estaba elegido, flechas, `+` y `0` en el plano; modo edición a 1366 y 390 px; celular en modo Plano con un aula elegida. axe sin violaciones en todos los casos y sin errores en la consola.
+- **Impresión:** el plano salía recortado y sin los rótulos, y con el ancho de una hoja las reglas del celular escondían la lista. Ahora, al imprimir, el lienzo toma un ancho fijo (17 cm, `.plano--imprimiendo`) y se muestra entero antes de armar la página; las reglas de pantallas angostas valen solo en pantalla. Probado con el PDF: el plano entero en la primera hoja y la lista en la segunda. No se probó con una impresora ni con el diálogo de impresión de cada navegador.
+- **Con el plano entero, los controles tapaban los bordes del edificio:** en un lienzo de 600px o más se deja lugar a los costados. En el celular, no: el plano quedaría muy chico.
+- `DESIGN.md` 21.B reescrita para la interfaz nueva (estaba la barra vieja), con los tamaños del módulo al día.
+
+Pendientes:
+- [x] Revisarla con el usuario y decidir si queda.
+- [x] `DESIGN.md` 21.B, la bitácora, celular, teclado e impresión.
+- [ ] Lector de pantalla: necesita una persona.
+- [ ] Número de versión al unir (0.4.8 o 0.4.9, según se una antes este PR o el #6).
+- [ ] Que `planos-universidad` traiga el sistema nuevo (`herramientas/traer-sistema.sh`) después de unir.
+
+## 2026-11-06 — Se arma la 0.4.8 (PR #3, planos)
+
+Sin número de sesión. El usuario aprobó la interfaz nueva y no pidió otro orden: planos se une primero y es la 0.4.8; el PR #6 (`portada-publica`) va a ser la 0.4.9.
+
+- `DESIGN.md` (línea 3, la portada y 14.C), `unpsjb.css`, `unpsjb-video.css`, `unpsjb-graficos.js` y las cuatro muestras con el número dicen 0.4.8. La 21.B dice "cambiado en 0.4.8".
+- **Los tres archivos del módulo de planos** (`unpsjb-planos.css`, `unpsjb-planos.js`, `unpsjb-planos-editor.js`) decían v0.4.4 en el encabezado, también después de la 0.4.6. Pasan a 0.4.8: es el número que muestra `traer-sistema.sh` al copiar el sistema a `planos-universidad`.
+- En `CHANGELOG.md` la entrada "En curso" pasa a ser la 0.4.8, la 0.4.7 queda como anterior, y la tabla suma la fila.
+- `skill/design-md-unpsjb/SKILL.md` se regeneró desde `DESIGN.md`.
+
+## 2026-11-06 — Difusión: una sola foto en la primera pantalla
+
+Sin número de sesión. Al mirar `muestra-difusion.html`, el usuario: "falla en que se vea una imagen y otra de manera cortada. Debería estar en primer plano SOLO una imagen, y después al hacer scroll la siguiente". Debajo de la apertura arrancaba la foto de "Qué vas a hacer" (mitades), cortada.
+
+- **Probado primero: cambiar de lugar "En números" (sin foto) y "Qué vas a hacer".** No alcanza: en celular sí, pero en pantallas de compu la segunda foto se seguía asomando (7px a 1366×768, 223px a 1920×1080, 583px a 2560×1440), porque la apertura mide como mucho 480px. No se hizo.
+- **Lo que se hizo: `.apertura--pantalla`.** La apertura ocupa la primera pantalla debajo de la banda (`100svh` menos `--alto-banda-min`), con el texto al medio. Si hay algo más arriba (la franja de fase de la muestra), se pasa un poco del borde y, con el texto al medio, no se corta. El orden de la página no cambia.
+- **Medido** (la foto de "Qué vas a hacer" debajo del borde y el texto de la apertura entero): 1366×768, 1440×900, 1920×1080, 2560×1440, 768×1024 y 390×844, bien. A 360×640 la línea del plazo queda 34px debajo del borde, por la franja de fase de la muestra (116px en celular), que una página real no tiene.
+- **Cambia una regla de 17.E:** la apertura "nunca toda la ventana, así lo que sigue se ve sin bajar" sigue valiendo para el portal (ahí después viene el aviso y las entradas, sin foto grande). Para la difusión, la primera pantalla entera. También en la tabla de la sección 13.
+- Ahora "Qué vas a hacer" está fuera de la pantalla al cargar, así que también aparece al bajar (`.aparece`).
+
+## 2026-11-06 — Se arma la 0.4.9 (PR #6, páginas públicas y difusión)
+
+Sin número de sesión. El usuario aprobó la página de difusión: "dale, pasalo a 0.4.9, igualmente es más un concepto que otra cosa". Queda como concepto: la carrera, las fechas y las fotos son de ejemplo, y la apertura se juzga de nuevo con una foto real.
+
+- `DESIGN.md` (línea 3, la portada y 14.C), `unpsjb.css`, `unpsjb-video.css`, `unpsjb-graficos.js` y las cuatro muestras con el número dicen 0.4.9. Lo que decía "sin número todavía" dice "nuevo en 0.4.9" (o "cambio de la 0.4.9"). Los archivos del módulo de planos quedan en 0.4.8: no cambiaron.
+- En `CHANGELOG.md` la entrada "En curso" pasa a ser la 0.4.9, la 0.4.8 queda como anterior, y la tabla suma la fila.
+- `skill/design-md-unpsjb/SKILL.md` se regeneró desde `DESIGN.md`.
+- Al unir: borrar la rama `difusion` (ya está toda acá) y el worktree de `portada-publica`.
+
+
+## 2026-11-12 — `DESIGN.md` partido en núcleo y `diseno/`
+
+Sin número de sesión. Sale del análisis de la 0.4.9: el documento tenía 1.855 líneas y el skill era una copia entera, así que cada página que armaba un agente cargaba todo.
+
+- **Núcleo en `DESIGN.md`:** el encabezado con los tokens y las secciones 1 a 13. Arriba, una tabla dice dónde está cada sección y cuándo leerla.
+- **`diseno/14-gobernanza.md` a `diseno/21-planos.md`:** una sección por archivo. **Los números de sección no cambian**, así las referencias como "17.E" en `sistema/` y en las muestras siguen valiendo. La 14 sale del núcleo porque dice cómo se mantiene el sistema, no cómo se arma una pantalla.
+- **Primero se partió sin cambiar el texto** (comprobado comparando el original con la unión de los archivos), y después, en otro commit, se sacó la historia: las marcas "nuevo en", "cambio en", las notas de "antes era así", la migración desde la 0.2 y las referencias a los borradores. Cuando una nota explicaba el porqué de una regla, quedó el porqué en una frase. Cuatro cambios de la 0.2.1 que no estaban en `CHANGELOG.md` se agregaron ahí.
+- **El núcleo no bajó a 300–400 líneas** como se estimó en el análisis: las secciones 1 a 13 son casi todas reglas, y la historia estaba dentro de las mismas líneas. Para bajar más habría que sacar componentes y estados (7 y 8), que hacen falta en cualquier pantalla.
+- **Skill:** `herramientas/skill/armar.sh` arma `skill/design-md-unpsjb/` (`SKILL.md` con el núcleo y `diseno/` al lado, con las mismas rutas que el repo). Reemplaza al "regenerar a mano". La skill de claude.ai hay que volver a subirla.
+- Sin número de versión: no cambia `sistema/`.
+
+Pendientes:
+- [ ] Subir la carpeta `skill/design-md-unpsjb/` como skill en claude.ai (estaba en la 0.3.1).
+
+## 2026-11-30 — 0.4.11: botón de copiar y etiqueta de los botones de ícono
+
+Sin número de sesión. El usuario eligió entre tres variantes en el sitio de vistas: la B (solo ícono y toast), con "Copiar" al mantener el mouse encima; la C (campo con botón) "en ciertos casos", con el aspecto de la B.
+
+- **La etiqueta choca con 7.P** ("el tooltip no va"). El usuario aprobó la excepción, para todos los botones de ícono: solo el nombre de la acción, también con teclado, y sin nada que dependa de ella en celular.
+- **La etiqueta la pone un script,** no CSS: en CSS no se cierra con `Esc` y la recortan los contenedores con scroll. La demora es la del globo de ayuda (800ms).
+- **`unpsjb-copiar.js` es nuevo:** la muestra traía sus scripts en la página, pero copiar, el respaldo, el toast y la etiqueta no conviene repetirlos en cada herramienta.
+- Probado en el navegador: mouse, teclado, `Esc`, clic repetido, copia que falla, dentro de un modal y a 360px. Falta probarlo con lector de pantalla y en un celular real.

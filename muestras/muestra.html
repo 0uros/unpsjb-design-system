@@ -11,6 +11,7 @@
   <link rel="preload" href="../sistema/fonts/Montserrat-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../sistema/assets/favicon-unpsjb.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../sistema/unpsjb.css">
+  <script src="../sistema/unpsjb-copiar.js" defer></script>
   <!-- Estilos propios de esta página. Llevan el prefijo .ext-<herramienta>, como pide
        DESIGN.md (14.E) para todo lo que no viene de unpsjb.css. -->
   <style>
@@ -110,6 +111,37 @@
     </div>
 
     <details class="acordeon ext-muestra-novedades" style="margin-bottom:var(--espacio-4)">
+      <summary>Qué hay de nuevo en la 0.4.12</summary>
+      <div class="acordeon__cuerpo">
+        <ul>
+          <li><a href="muestra-video.html">Control de audio en el visor de cámaras</a></li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acordeon ext-muestra-novedades" style="margin-bottom:var(--espacio-4)">
+      <summary>Qué hay de nuevo en la 0.4.11</summary>
+      <div class="acordeon__cuerpo">
+        <ul>
+          <li><a href="#copiar">Botón de copiar y campo con copiar</a></li>
+          <li>Etiqueta con el nombre en los botones de ícono, con el mouse o el teclado</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acordeon ext-muestra-novedades" style="margin-bottom:var(--espacio-4)">
+      <summary>Qué hay de nuevo en la 0.4.10</summary>
+      <div class="acordeon__cuerpo">
+        <ul>
+          <li><a href="#globo">Globo de ayuda</a>, solo en formularios densos</li>
+          <li><a href="#tabla-total">Total en la cabecera de la tabla</a> y <a href="#numero-enfasis">número con énfasis</a></li>
+          <li><a href="#lateral-fija">Grilla lateral fija</a></li>
+          <li>Escala de capas en tokens, y el error vacío que ya no ocupa lugar</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acordeon ext-muestra-novedades" style="margin-bottom:var(--espacio-4)">
       <summary>Qué hay de nuevo en la 0.4</summary>
       <div class="acordeon__cuerpo">
         <ul>
@@ -125,6 +157,7 @@
           <li>Módulos aparte (0.4.1): <a href="muestra-agenda.html">agenda de aulas</a> y <a href="muestra-video.html">visor de cámaras</a></li>
           <li>Módulos aparte (0.4.3): <a href="muestra-documentos.html">documentos e impresión</a>, <a href="muestra-graficos.html">gráficos de líneas</a>, <a href="muestra-mesa-ayuda.html">mesa de ayuda</a> y <a href="muestra-cartelera.html">cartelera</a> (con su <a href="muestra-cartelera-celular.html">vista para el celular</a>)</li>
           <li>Módulo aparte (0.4.4): <a href="muestra-planos.html">planos</a>, con antenas de wifi y aulas</li>
+          <li>Páginas públicas (nuevo en 0.4.9): la <a href="muestra-portal.html">portada del portal</a> y una <a href="muestra-difusion.html">página de difusión</a> (una carrera), con foto de apertura, franjas, etapas con fecha y pie oscuro</li>
         </ul>
       </div>
     </details>
@@ -231,6 +264,32 @@
       </div>
     </details>
 
+    <h2 id="tabla-total">Total en la cabecera de la tabla</h2>
+    <p>Cuando la tabla es una lista de importes o de cantidades, el total va arriba y no al pie: se ve antes de leer las filas. A la izquierda, el título, el total en <code>cifra</code> (28px) y los subtotales por concepto; a la derecha, las acciones.</p>
+    <div class="tabla-cabecera">
+      <div>
+        <h3>Transferencias cargadas</h3>
+        <p class="cifra-destacada" aria-live="polite">3 transferencias · $ 1.482.500,00</p>
+        <dl class="subtotales" aria-label="Subtotales por concepto">
+          <div><dt>Sueldos</dt><dd>$ 1.200.000,00</dd></div>
+          <div><dt>Proveedores</dt><dd>$ 282.500,00</dd></div>
+        </dl>
+      </div>
+      <div class="tabla-cabecera__acciones">
+        <button class="boton boton--secundario" type="button"><svg class="icono" aria-hidden="true"><use href="#i-download"/></svg>Descargar archivo</button>
+      </div>
+    </div>
+    <div class="tabla-marco" tabindex="0" role="region" aria-label="Transferencias cargadas">
+      <table class="tabla">
+        <thead><tr><th scope="col">Destinatario</th><th scope="col">CBU</th><th scope="col">Concepto</th><th scope="col" class="num">Importe</th></tr></thead>
+        <tbody>
+          <tr><td>Roldán, Marina</td><td><span class="numero-enfasis"><b>2850</b> 5912 <b>4000</b> 1234 5678 9012</span></td><td>Sueldos</td><td class="num">$ 1.200.000,00</td></tr>
+          <tr><td>Insumos Patagonia SRL</td><td><span class="numero-enfasis"><b>0070</b> 0999 <b>2000</b> 0045 6789 0123</span></td><td>Proveedores</td><td class="num">$ 250.000,00</td></tr>
+          <tr><td>Antieco, Nahuel</td><td><span class="numero-enfasis"><b>2850</b> 5912 <b>4000</b> 9876 5432 1098</span></td><td>Viáticos</td><td class="num">$ 32.500,00</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h2>Tipografía</h2>
     <p class="texto-titulo-1">Display 32 · Montserrat 800 · ÁÉÓ en dos líneas, para ver que las tildes no toquen la línea de arriba</p>
     <p class="texto-titulo-2">Headline 24 · Montserrat 700 · Secretaría Académica</p>
@@ -241,6 +300,10 @@
     <p class="texto-detalle texto-secundario">Meta 14 · metadatos y ayudas</p>
     <p class="texto-nota texto-secundario">Caption 13 · el mínimo permitido</p>
     <p class="texto-detalle">Cifras tabulares (verificadas en la 0.3): <span style="font-variant-numeric:tabular-nums">1.111,11 · 8.888,88</span> ocupan el mismo ancho.</p>
+    <p class="texto-detalle">Número identificador con énfasis (CBU, CUIT, legajo): cifras tabulares y la letra del sistema, nunca monoespaciada. La negrita es solo para los grupos que conviene retener.</p>
+    <p class="numero-enfasis" id="numero-enfasis"><b>2850</b> 5912 <b>4000</b> 1234 5678 9012</p>
+    <p class="texto-detalle">En dos líneas, para que el CBU entre en una celda angosta (8 y 14 dígitos):</p>
+    <p class="numero-enfasis numero-enfasis--dos-lineas"><span><b>28505909</b> 4000 1234</span><span>5678 9012 3456 7890</span></p>
 
     <details class="acordeon ext-muestra-ficha">
       <summary>Cuándo usarlo y cuándo no: tipografía</summary>
@@ -298,6 +361,15 @@
         <label class="label" for="sede">Sede</label>
         <select class="select" id="sede"><option>Trelew</option><option>Comodoro Rivadavia</option><option>Puerto Madryn</option><option>Esquel</option><option>Ushuaia</option></select>
       </div>
+      <div class="campo" id="globo">
+        <div class="fila">
+          <label class="label" for="cbu-demo">CBU</label>
+          <button type="button" class="boton-ayuda" aria-controls="globo-cbu" aria-expanded="false" aria-label="Ayuda: CBU">(?)</button>
+        </div>
+        <input class="input" id="cbu-demo" inputmode="numeric" placeholder="22 dígitos" aria-describedby="globo-cbu cbu-demo-error">
+        <span class="campo-error" id="cbu-demo-error"></span>
+        <span class="globo" id="globo-cbu" role="tooltip" hidden>22 dígitos. Podés pegarlo con espacios o guiones: se validan los dígitos.</span>
+      </div>
       <div class="campo">
         <label class="label" for="nota">Notas internas <span class="opcional">(opcional)</span></label>
         <textarea class="textarea" id="nota"></textarea>
@@ -317,6 +389,63 @@
   &lt;label class=&quot;label&quot; for=&quot;mail&quot;&gt;Correo de contacto&lt;/label&gt;
   &lt;input class=&quot;input&quot; id=&quot;mail&quot; type=&quot;email&quot; autocomplete=&quot;email&quot; aria-describedby=&quot;mail-ayuda&quot;&gt;
   &lt;span class=&quot;ayuda&quot; id=&quot;mail-ayuda&quot;&gt;Te avisamos ahí cuando esté lista.&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </details>
+
+    <details class="acordeon ext-muestra-ficha">
+      <summary>Cuándo usarlo y cuándo no: globo de ayuda</summary>
+      <div class="acordeon__cuerpo">
+        <dl class="resumen">
+          <div><dt>Usalo cuando</dt><dd><ul><li>El formulario es denso: muchos campos y poco lugar para un texto fijo debajo de cada uno (una carga masiva).</li><li>La explicación es corta: un formato, un límite de caracteres.</li></ul></dd></div>
+          <div><dt>No lo uses cuando</dt><dd><ul><li>Hay lugar para la ayuda fija debajo del campo: va ahí.</li><li>Es el único lugar de un dato crítico o de un error: los errores van en <code>.campo-error</code>.</li><li>La explicación es larga: va un texto visible o un acordeón.</li></ul></dd></div>
+          <div><dt>Accesibilidad</dt><dd><ul><li>El botón lleva <code>aria-label</code>, <code>aria-controls</code> y <code>aria-expanded</code>.</li><li>El campo se une al globo con <code>aria-describedby</code>; el globo lleva <code>role="tooltip"</code>.</li><li>Se cierra con <code>Esc</code>, se puede leer con el mouse encima y nunca es la única fuente de un dato.</li></ul></dd></div>
+        </dl>
+        <pre class="ext-muestra-codigo" tabindex="0" role="region" aria-label="Código de ejemplo: globo de ayuda"><code>&lt;div class=&quot;campo&quot;&gt;
+  &lt;div class=&quot;fila&quot;&gt;
+    &lt;label class=&quot;label&quot; for=&quot;cbu&quot;&gt;CBU&lt;/label&gt;
+    &lt;button type=&quot;button&quot; class=&quot;boton-ayuda&quot; aria-controls=&quot;globo-cbu&quot;
+      aria-expanded=&quot;false&quot; aria-label=&quot;Ayuda: CBU&quot;&gt;(?)&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;input class=&quot;input&quot; id=&quot;cbu&quot; aria-describedby=&quot;globo-cbu cbu-error&quot;&gt;
+  &lt;span class=&quot;campo-error&quot; id=&quot;cbu-error&quot;&gt;&lt;/span&gt;
+  &lt;span class=&quot;globo&quot; id=&quot;globo-cbu&quot; role=&quot;tooltip&quot; hidden&gt;22 dígitos…&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      </div>
+    </details>
+
+    <h2 id="copiar">Botón de copiar</h2>
+    <p>El botón de solo ícono va en bloques de código y textos largos; el campo con copiar, en datos cortos. La etiqueta aparece con el mouse o el teclado.</p>
+    <div class="panel">
+      <div class="campo">
+        <div class="copiable">
+          <pre class="ext-muestra-codigo" tabindex="0" role="region" aria-label="Comandos de ejemplo"><code id="copiar-comando">git pull
+git status</code></pre>
+          <button class="boton boton--icono boton--copiar" type="button" data-copiar="#copiar-comando" aria-label="Copiar comandos" data-etiqueta="Copiar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+        </div>
+      </div>
+      <div class="campo">
+        <label class="label" for="copiar-tramite">Número de trámite</label>
+        <div class="campo-copiar">
+          <input class="input" id="copiar-tramite" value="TW-2026-00418" readonly>
+          <button class="boton boton--icono boton--copiar" type="button" data-copiar="#copiar-tramite" aria-label="Copiar número de trámite" data-etiqueta="Copiar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <details class="acordeon ext-muestra-ficha">
+      <summary>Cuándo usarlo y cuándo no: botón de copiar</summary>
+      <div class="acordeon__cuerpo">
+        <dl class="resumen">
+          <div><dt>Usalo cuando</dt><dd><ul><li>La persona va a pegar el dato en otro lado: un comando, un CBU, un número de trámite.</li><li>Campo con copiar: datos cortos. Botón en la esquina: varias líneas.</li></ul></dd></div>
+          <div><dt>No lo uses cuando</dt><dd><ul><li>Va en una fila de acciones con texto: ahí es un botón tranquilo "Copiar".</li><li>El dato casi nunca se copia: se puede seleccionar a mano.</li></ul></dd></div>
+          <div><dt>Accesibilidad</dt><dd><ul><li><code>aria-label</code> con lo que se copia; <code>data-etiqueta="Copiar"</code> para lo que se ve.</li><li>El toast se anuncia con <code>role="status"</code>.</li><li>El campo lleva <code>readonly</code>, no <code>disabled</code>.</li></ul></dd></div>
+        </dl>
+        <pre class="ext-muestra-codigo" tabindex="0" role="region" aria-label="Código de ejemplo: botón de copiar"><code>&lt;label class=&quot;label&quot; for=&quot;tramite&quot;&gt;Número de trámite&lt;/label&gt;
+&lt;div class=&quot;campo-copiar&quot;&gt;
+  &lt;input class=&quot;input&quot; id=&quot;tramite&quot; value=&quot;TW-2026-00418&quot; readonly&gt;
+  &lt;button class=&quot;boton boton--icono boton--copiar&quot; type=&quot;button&quot; data-copiar=&quot;#tramite&quot;
+    aria-label=&quot;Copiar número de trámite&quot; data-etiqueta=&quot;Copiar&quot;&gt;&lt;svg class=&quot;icono&quot;&gt;…&lt;/svg&gt;&lt;/button&gt;
 &lt;/div&gt;</code></pre>
       </div>
     </details>
@@ -392,9 +521,28 @@
           <div><dt>Accesibilidad</dt><dd><ul><li>El orden en pantalla es el mismo que en el código: no se reordena con CSS.</li></ul></dd></div>
         </dl>
         <pre class="ext-muestra-codigo" tabindex="0" role="region" aria-label="Código de ejemplo: grilla"><code>&lt;div class=&quot;grilla&quot; style=&quot;--grilla-min: 200px&quot;&gt;…&lt;/div&gt;
-&lt;div class=&quot;grilla grilla--lateral&quot;&gt;…&lt;/div&gt;</code></pre>
+&lt;div class=&quot;grilla grilla--lateral&quot;&gt;…&lt;/div&gt;
+&lt;div class=&quot;grilla grilla--lateral-fija&quot;&gt;…&lt;/div&gt;</code></pre>
       </div>
     </details>
+
+    <h3 id="lateral-fija">Lateral fija</h3>
+    <p>La misma idea de <code>--lateral</code>, con una columna de 300 a 380px que se queda quieta mientras se recorre el contenido de al lado. Debajo de 1024px queda una sola columna.</p>
+    <div class="grilla grilla--lateral-fija">
+      <form class="panel">
+        <div class="panel__cabecera"><h4>Filtros</h4></div>
+        <div class="campo"><label class="label" for="lf-buscar">Buscar</label><input class="input" id="lf-buscar" type="search" placeholder="Aula o equipo"></div>
+        <div class="campo"><label class="label" for="lf-planta">Planta</label><select class="select" id="lf-planta"><option>Planta baja</option><option>Piso 1</option><option>Piso 2</option></select></div>
+      </form>
+      <div class="panel">
+        <div class="panel__cabecera"><h4>Aulas y espacios</h4></div>
+        <ul class="accesos">
+          <li><a class="accesos__nombre" href="#">Aula 12</a><p>Planta baja · 30 personas</p><svg class="icono accesos__marca" aria-hidden="true"><use href="#i-chevron-right"/></svg></li>
+          <li><a class="accesos__nombre" href="#">Laboratorio 2</a><p>Piso 1 · 24 personas</p><svg class="icono accesos__marca" aria-hidden="true"><use href="#i-chevron-right"/></svg></li>
+          <li><a class="accesos__nombre" href="#">Auditorio</a><p>Planta baja · 120 personas</p><svg class="icono accesos__marca" aria-hidden="true"><use href="#i-chevron-right"/></svg></li>
+        </ul>
+      </div>
+    </div>
 
     <h2>Categorías</h2>
     <p>Dicen <strong>qué es</strong> algo (tipo de evento, área), no <strong>cómo está</strong>. Por eso son un cuadrado de color con el nombre y no una insignia. Hay 5; si hacen falta más, se agrupan en "Otros".</p>
@@ -1126,7 +1274,7 @@ Emoji 16: 🫩 🫆 🪾 🫜 🪉 · Emoji 17: 🫪 🫯 🫈 🧑‍🩰</text
         </div>
         <button class="boton boton--tranquilo boton--compacto" type="button" id="abrir-reporte"><svg class="icono icono--chico" aria-hidden="true"><use href="#i-message-warning"/></svg>Reportar un problema</button>
         <button class="boton boton--tranquilo boton--compacto" type="button"><svg class="icono icono--chico" aria-hidden="true"><use href="#i-key"/></svg>Clave de IA</button>
-        <span>v0.4.6</span>
+        <span>v0.4.12</span>
       </div>
     </footer>
   </main>
@@ -1334,6 +1482,60 @@ Emoji 16: 🫩 🫆 🪾 🫜 🪉 · Emoji 17: 🫪 🫯 🫈 🧑‍🩰</text
         } else if (e.key === 'Enter' && !lista.hidden && activa >= 0) { e.preventDefault(); elegir(visibles[activa].textContent); }
         else if (e.key === 'Escape' && !lista.hidden) { e.preventDefault(); cerrar(); }
       });
+    });
+
+    // Globo de ayuda: con mouse aparece tras 800ms; con teclado, al enfocar el
+    // botón. Un clic lo fija y otro lo cierra; Esc y un clic afuera también.
+    // El globo se mueve al <body> con position: fixed, así ningún contenedor
+    // con scroll lo recorta. El sistema no trae este script: lo pone cada
+    // herramienta (DESIGN.md, 7.R).
+    document.querySelectorAll('.boton-ayuda').forEach(boton => {
+      const globo = document.getElementById(boton.getAttribute('aria-controls'));
+      if (!globo) return;
+      document.body.append(globo);
+      let demora, gracia, fijo = false;
+      const ubicar = () => {
+        const r = boton.getBoundingClientRect(), g = globo.getBoundingClientRect();
+        let top = r.top - g.height - 6;
+        if (top < 8) top = r.bottom + 6;
+        globo.style.left = Math.round(Math.min(Math.max(8, r.left), Math.max(8, innerWidth - g.width - 8))) + 'px';
+        globo.style.top = Math.round(top) + 'px';
+      };
+      const mostrar = () => {
+        clearTimeout(demora); clearTimeout(gracia);
+        globo.hidden = false;
+        boton.setAttribute('aria-expanded', 'true');
+        ubicar();
+      };
+      const ocultar = () => {
+        clearTimeout(demora); clearTimeout(gracia);
+        fijo = false;
+        globo.hidden = true;
+        boton.setAttribute('aria-expanded', 'false');
+      };
+      boton.addEventListener('pointerenter', e => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        clearTimeout(gracia);
+        demora = setTimeout(mostrar, 800);
+      });
+      boton.addEventListener('pointerleave', e => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        clearTimeout(demora);
+        if (!fijo && !boton.matches(':focus-visible')) gracia = setTimeout(ocultar, 150);
+      });
+      globo.addEventListener('pointerenter', () => clearTimeout(gracia));
+      globo.addEventListener('pointerleave', () => { if (!fijo) gracia = setTimeout(ocultar, 150); });
+      globo.addEventListener('pointerdown', e => e.preventDefault());
+      boton.addEventListener('focus', () => { if (boton.matches(':focus-visible')) mostrar(); });
+      boton.addEventListener('blur', () => { if (!fijo) ocultar(); });
+      boton.addEventListener('click', () => { if (fijo) { ocultar(); return; } mostrar(); fijo = true; });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') ocultar(); });
+      // Afuera es todo lo que no sea este botón ni su globo: otro "(?)" también.
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.globo') && !boton.contains(e.target)) ocultar();
+      });
+      addEventListener('resize', () => { if (!globo.hidden) ubicar(); });
+      addEventListener('scroll', () => { if (!globo.hidden) ubicar(); }, { capture: true, passive: true });
     });
 
     // Gráfico | Tabla: la misma tabla, dibujada como barras o como tabla común
