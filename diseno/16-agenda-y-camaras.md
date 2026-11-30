@@ -5,7 +5,7 @@ Son piezas grandes que no van en `unpsjb.css` sino en hojas aparte, para que no 
 | Módulo | Hoja | Ejemplo | Peso | Reglas |
 |---|---|---|---|---|
 | Agenda de aulas | `unpsjb-agenda.css` | `muestra-agenda.html` | 19 KB | 16.A |
-| Visor de cámaras | `unpsjb-video.css` | `muestra-video.html` | 32 KB | 16.B |
+| Visor de cámaras | `unpsjb-video.css` | `muestra-video.html` | 33 KB | 16.B |
 | Gráficos: líneas; barras, columnas y torta | `unpsjb-graficos.css` + `unpsjb-graficos.js` | `muestra-graficos.html` | 8 KB + 29 KB | 15.E a 15.G |
 | Documentos e impresión | `unpsjb-documentos.css` | `muestra-documentos.html` | 16 KB | 18 |
 | Mesa de ayuda | `unpsjb-mesa-ayuda.css` | `muestra-mesa-ayuda.html` | 8 KB | 19 |
