@@ -23,13 +23,12 @@
 | Piezas de páginas públicas (SIDE) y página de difusión de una carrera | — | **0.4.9** |
 | Piezas de la carga masiva de transferencias | — | **0.4.10** |
 | Botón de copiar y etiqueta de los botones de ícono | — | **0.4.11** |
-| Control de audio en el visor de cámaras | — | **0.4.12** |
 
 Las entradas anteriores a la 0.3.2 nombran las clases y variables como se llamaban entonces (en inglés y español mezclados). La equivalencia está en `RENOMBRES.md`.
 
 Los nombres de archivo con `-v1`, `-v2` y `-v3.0` no cambiaron: nombran borradores. En `BITACORA.md` y `FEEDBACK-NOTEBOOK.md`, lo escrito antes de esa fecha conserva los números viejos.
 
-## 0.4.12 · 2026-11-30
+## En curso · control de audio en el visor de cámaras · 2026-11-30 · sin número todavía
 
 Control de audio en el módulo del visor de cámaras (`unpsjb-video.css`, `muestra-video.html`, `diseno/16-agenda-y-camaras.md` 16.B). Es un agregado sobre un módulo: lo demás no cambia. Las herramientas sin cámaras con audio no tienen que tocar nada.
 

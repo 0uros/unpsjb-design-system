@@ -1,6 +1,6 @@
 ---
 name: UNPSJB · Señalética
-version: 0.4.12
+version: 0.4.11
 colors:
   # Institucionales (no se modifican)
   primario: "#004992"
@@ -170,7 +170,7 @@ layers:
 
 # Sistema de Diseño Digital UNPSJB
 
-**Delegación Trelew · 2026 · versión 0.4.12 "Señalética"**
+**Delegación Trelew · 2026 · versión 0.4.11 "Señalética"**
 
 Qué cambió en cada versión: `CHANGELOG.md`.
 
