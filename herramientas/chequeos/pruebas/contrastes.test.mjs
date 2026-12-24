@@ -59,3 +59,30 @@ test('el mínimo se compara sin redondear', async t => {
   ] });
   hay(r, /tinta \/ tinte da [34]\.\d\d:1 y el mínimo es 4\.5:1/);
 });
+
+const nuevo = texto => ({ 'diseno/14-gobernanza.md': [/$/, `\n${texto}\n`] });
+
+test('D: una cifra escrita de otra forma', async t => {
+  for (const f of ['2.0 : 1', '2,0∶1', '**2.0**:1', '`2.0`:1', 'de 2.0 a 1'])
+    hay(await correr(t, nuevo(`Da ${f} sobre blanco.`)), /14-gobernanza\.md:\d+: cifra escrita como/);
+  hay(await correr(t, nuevo('Da sí,2.0:1 sobre blanco.')), /cifra 2\.0:1 sin asociar/);
+});
+
+test('E: cambiar un valor excluido', async t => {
+  const r = await correr(t, { 'DESIGN.md': ['incluidos los bordes de los controles (3:1)', 'incluidos los bordes de los controles (2:1)'] });
+  hay(r, /cifra 2:1 sin asociar/);
+  assert.ok(!r.usadas.some(c => c.includes('incluidos los bordes')));
+  // Ni cambiando a la vez la exclusión: un umbral es 3 o 4.5.
+  hay(await correr(t, { 'DESIGN.md': ['controles (3:1) y no', 'controles (2:1) y no'] },
+    [{ clave: 'DESIGN.md: controles (2:1) y no', tipo: 'exclusión', motivo: 'Es el umbral de WCAG.' }]), /que es 3:1 o 4\.5:1/);
+  hay(await correr(t, { 'DESIGN.md': ['Proporción 2,11:1', 'Proporción 2,2:1'] }), /cifra 2,2:1 sin asociar/);
+});
+
+test('F: redondear no cruza un umbral', async t => {
+  hay(await correr(t, { 'diseno/21-planos.md': ['sola da 2.9:1', 'sola da 3:1'] }), /que llega a 3:1, pero mide 2\.94:1/);
+});
+
+test('la opacidad de la barra de cámara sale del CSS', async t => {
+  hay(await correr(t, { 'sistema/unpsjb-video.css': ['rgb(0 0 0 / 0.75)', 'rgb(0 0 0 / 0.5)'] }),
+    /16-agenda-y-camaras\.md:\d+: escrito 10:1 o más, medido/);
+});

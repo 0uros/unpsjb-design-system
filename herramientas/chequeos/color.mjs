@@ -34,15 +34,23 @@ export function contraste(a, b) {
 }
 
 // El bloque `colors:` del encabezado YAML de DESIGN.md → Map(nombre → { valor, linea }).
+// Lo que no se puede leer no se saltea: queda en `.errores`.
 export function coloresDelEncabezado(md) {
   const lineas = md.split('\n');
   const colores = new Map();
+  colores.errores = [];
   let adentro = false;
   for (let i = 1; i < lineas.length && lineas[i] !== '---'; i++) {
-    if (/^\S/.test(lineas[i])) adentro = lineas[i].startsWith('colors:');
-    else if (adentro) {
-      const m = lineas[i].match(/^\s+([\w-]+):\s*"([^"]+)"/);
-      if (m) colores.set(m[1], { valor: m[2], linea: i + 1 });
+    const l = lineas[i];
+    if (!l.trim() || l.trim().startsWith('#')) continue;
+    if (/^\S/.test(l)) {
+      adentro = l.startsWith('colors:');
+      if (adentro && !/^colors:\s*(#.*)?$/.test(l)) colores.errores.push(`DESIGN.md:${i + 1}: no se puede leer "${l.trim()}"`);
+    } else if (adentro) {
+      const m = l.match(/^\s+([\w-]+):\s*"([^"]+)"\s*(#.*)?$/);
+      if (!m || !leerColor(m[2])) colores.errores.push(`DESIGN.md:${i + 1}: no se puede leer el color "${l.trim()}" (va clave: "#rrggbb" o "rgb(r g b / a)")`);
+      else if (colores.has(m[1])) colores.errores.push(`DESIGN.md:${i + 1}: la clave ${m[1]} está repetida (la primera, en la línea ${colores.get(m[1]).linea})`);
+      else colores.set(m[1], { valor: m[2], linea: i + 1 });
     }
   }
   return colores;
