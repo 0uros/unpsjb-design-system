@@ -2035,7 +2035,7 @@ a.accesos__nombre:focus-visible { box-shadow: none; }
 /* Aviso = placa de estado: bloque de color con el ícono + mensaje */
 .aviso {
   --aviso-color: var(--color-info);
-  --aviso-icono: #ffffff;
+  --aviso-icono: var(--color-sobre-relleno);
   display: grid;
   grid-template-columns: 44px 1fr;
   background: var(--color-panel);
