@@ -30,7 +30,7 @@ export const TABLA = [
   [D, '| Texto principal. | {} sobre `fondo` |', ['tinta', 'fondo', 4.5]],
   [D, 'permitido para texto. | {} sobre `capa` |', ['tinta-2', 'capa', 4.5]],
   [D, 'saber dónde escribir. | {} sobre `panel` |', ['linea-control', 'panel', 3]],
-  [D, 'de las tarjetas (`#e2e8f0`) da {}', ['#e2e8f0', 'panel', null]],
+  [D, 'de las tarjetas (`linea`, `#d6dfea`) da {}', ['linea', 'panel', null]],
   // 3.D
   [D, 'ítem activo. | {} |', ['texto-sobre-banda', 'primario', 4.5]],
   [D, 'navegación inactivos. | {} |', ['texto-sobre-banda-2', 'primario', 4.5]],

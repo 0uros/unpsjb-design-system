@@ -308,7 +308,7 @@ Los grises dejan de ser la paleta genérica `slate` y pasan a derivarse del azul
 | `linea` | `#d6dfea` | Divisores y bordes de paneles (decorativos: no necesitan 3:1). | — |
 | `linea-control` | `#7b8ca1` | **Borde de inputs, selects y casillas.** Tiene que verse para saber dónde escribir. | 3.4:1 sobre `panel` |
 
-> WCAG 1.4.11 pide 3:1 para que un control se identifique, y el borde de las tarjetas (`#e2e8f0`) da 1.2:1. Por eso hay dos bordes: `linea` para separar y `linea-control` para controles.
+> WCAG 1.4.11 pide 3:1 para que un control se identifique, y el borde de las tarjetas (`linea`, `#d6dfea`) da 1.35:1. Por eso hay dos bordes: `linea` para separar y `linea-control` para controles.
 
 ### D. Sobre la banda azul
 
@@ -740,7 +740,7 @@ Son la pieza más usada en gestión, así que se cuidan especialmente.
 
 ### E. Insignias de estado
 
-Texto `detalle` en peso 700, ícono de 14px, fondo con el color del estado al 12% (6% en advertencia, para que el texto ámbar mantenga 5.3:1) y texto en el color de texto del estado. Radio 4px. Siempre ícono + palabra: Confirmado (`circle-check`), Sin aula (`triangle-alert`), Suspendido (`circle-x`).
+Texto `detalle` en peso 700, ícono de 14px, fondo con el color del estado al 12% (10% en error; 6% en advertencia, para que el texto ámbar mantenga 5.3:1) y texto en el color de texto del estado. Radio 4px. Siempre ícono + palabra: Confirmado (`circle-check`), Sin aula (`triangle-alert`), Suspendido (`circle-x`).
 
 ### F. Pestañas dentro de la página
 
