@@ -28,6 +28,26 @@ Las entradas anteriores a la 0.3.2 nombran las clases y variables como se llamab
 
 Los nombres de archivo con `-v1`, `-v2` y `-v3.0` no cambiaron: nombran borradores. En `BITACORA.md` y `FEEDBACK-NOTEBOOK.md`, lo escrito antes de esa fecha conserva los números viejos.
 
+## En curso · páginas de difusión y de consulta, y plan en red · 2026-12-24 · sin número todavía
+
+Reglas propias para las páginas públicas, que con las de una herramienta quedaban aburridas. Salen de una maqueta con tres carreras de Trelew. Son agregados: ninguna herramienta tiene que tocar nada.
+
+### Nuevo
+
+- **Tres clases de página** (17.B): trabajo, consulta y difusión, según lo que la persona viene a hacer.
+- **Páginas de difusión** (17.F, `unpsjb-difusion.css`): una base fija y una sola sección propia por carrera, títulos de hasta 92px, y una paleta de una lista cerrada (`data-paleta`: `meseta`, `mar`, `cables` o la azul).
+- **Apertura con el escudo como ventana** (`.dif-apertura`, `gaviota-unpsjb.svg`). **Es una propuesta:** no va en páginas reales hasta que la apruebe quien maneje la marca.
+- **Plan en red** (17.H, `unpsjb-plan-red.css` y `unpsjb-plan-red.js`): el plan de una carrera por año, con el camino de correlativas de cada materia. Muestra: `muestra-plan-red.html`.
+- **Páginas de consulta** (17.G): entrada con buscador grande y, adentro, las reglas de trabajo.
+- **Un color fijo por facultad** (3.H), con `serie-1` a `serie-5`.
+
+### Cambiado
+
+- **`muestra-difusion.html`** pasa a ser la Licenciatura en Sistemas, con su plan real.
+- **Orden de una página de difusión:** se van "En números" y la franja oscura que repetía el botón. Pasa de 17.E a 17.F.
+- **El naranja puede ir de fondo en un caso** (3.B): la etapa del ingreso que está abierta, en una página de difusión.
+- **Movimiento** (5.E): en difusión se anima la apertura, una vez, y las franjas ya no aparecen al bajar. `.aparece` queda para la portada del portal.
+
 ## En curso · control de audio en el visor de cámaras · 2026-11-30 · sin número todavía
 
 Control de audio en el módulo del visor de cámaras (`unpsjb-video.css`, `muestra-video.html`, `diseno/16-agenda-y-camaras.md` 16.B). Es un agregado sobre un módulo: lo demás no cambia. Las herramientas sin cámaras con audio no tienen que tocar nada.
