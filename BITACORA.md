@@ -1244,7 +1244,7 @@ Sin número de sesión. Sale del análisis de la 0.4.9: el documento tenía 1.85
 - Sin número de versión: no cambia `sistema/`.
 
 Pendientes:
-- [ ] Subir la carpeta `skill/design-md-unpsjb/` como skill en claude.ai (estaba en la 0.3.1).
+- [x] Subir la carpeta `skill/design-md-unpsjb/` como skill en claude.ai (estaba en la 0.3.1). Hecho el 23/12/2026, con la 0.4.11.
 
 ## 2026-11-30 — 0.4.11: botón de copiar y etiqueta de los botones de ícono
 

@@ -1,6 +1,6 @@
 ---
 name: design-md-unpsjb
-description: "Design.md para generar páginas para la universidad (UNPSJB, Delegación Trelew), versión 0.4.11. El núcleo trae los tokens y las secciones 1 a 13; las secciones 14 a 21 (gobernanza, gráficos, agenda y cámaras, páginas públicas, documentos, mesa de ayuda, cartelera y planos) están en diseno/ y se leen solo cuando la pantalla las usa."
+description: "Sistema de diseño web de la UNPSJB (Delegación Trelew), versión 0.4.11. Usar siempre que se diseñe, programe, corrija o revise una página, herramienta, formulario, tablero, cartelera, documento o maqueta de la universidad (UNPSJB, UNP, Delegación Trelew, Soporte Informático), aunque no se nombre el sistema de diseño. No usar para las apps personales. El núcleo trae los tokens y las secciones 1 a 13; las secciones 14 a 21 (gobernanza, gráficos, agenda y cámaras, páginas públicas, documentos, mesa de ayuda, cartelera y planos) están en diseno/ y se leen solo cuando la pantalla las usa."
 ---
 
 ---
