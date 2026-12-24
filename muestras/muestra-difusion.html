@@ -4,36 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#004992">
-  <title>Licenciatura en Gestión Ambiental · Sede Trelew · UNPSJB</title>
-  <meta name="description" content="Cinco años, presencial y gratuita, en la Sede Trelew de la UNPSJB. Inscripción al ingreso 2027 hasta el 18 de diciembre.">
+  <title>Licenciatura en Sistemas · Sede Trelew · UNPSJB</title>
+  <meta name="description" content="Cinco años, presencial en Trelew y gratuita. Para diseñar, programar y cuidar los sistemas que usan las empresas, los organismos y la gente.">
   <!-- Tema elegido: se aplica antes de la hoja de estilos para que no parpadee -->
   <script>try{var t=localStorage.getItem("unpsjb-tema");if(t==="claro"||t==="oscuro")document.documentElement.dataset.tema=t}catch(e){}</script>
   <link rel="preload" href="../sistema/fonts/AtkinsonHyperlegibleNext-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../sistema/fonts/Montserrat-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="../sistema/assets/favicon-unpsjb.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../sistema/unpsjb.css">
-  <!-- Estilos propios de esta página, con el prefijo .ext-<herramienta> (DESIGN.md, 14.E) -->
-  <style>
-    .ext-difusion-bajada { max-width: 70ch; margin: 0 0 var(--espacio-8); font: var(--texto-grande); color: var(--color-tinta-2); }
-    .ext-difusion-lista { margin: 0 0 var(--espacio-6); padding-left: var(--espacio-6); }
-    .ext-difusion-lista li + li { margin-top: var(--espacio-3); }
-    .ext-difusion-preguntas { max-width: 880px; }
-    .ext-difusion-despues { margin: var(--espacio-8) 0 0; }
-    /* El pie oscuro va pegado a la última franja */
-    main > .pie--oscuro { margin-top: 0; }
-  </style>
-  <script src="../sistema/unpsjb-aparece.js" defer></script>
+  <link rel="stylesheet" href="../sistema/unpsjb-plan-red.css">
+  <link rel="stylesheet" href="../sistema/unpsjb-difusion.css">
+  <script src="../sistema/unpsjb-plan-red.js" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
-    <symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
   </svg>
 
   <a class="saltar" href="#contenido">Ir al contenido</a>
 
-  <!-- La misma banda que las herramientas (17.B). Una sola página: sin sub-barra; sin ingreso: sin "Mi cuenta" -->
   <header class="cabecera" id="arriba">
     <div class="banda">
       <div class="contenedor">
@@ -49,116 +38,146 @@
   <aside class="fase" aria-label="Estado de la página">
     <div class="contenedor fase__fila">
       <strong class="fase__nombre">Muestra</strong>
-      <p>Página de difusión (<code>DESIGN.md</code>, 17.E), armada con las piezas de las páginas públicas. La carrera, las fechas y las fotos son de ejemplo. <a href="muestra-portal.html">Ver la portada del portal</a> · <a href="muestra.html">Volver a la muestra general</a>.</p>
+      <p>Página de difusión armada con <code>unpsjb-difusion.css</code> y <code>unpsjb-plan-red.css</code>. El plan, los años y el título son reales; las fechas de ingreso son de ejemplo. <a href="muestra-portal.html">Ver la portada del portal</a> · <a href="muestra.html">Volver a la muestra general</a>.</p>
     </div>
   </aside>
 
-  <!-- A todo el ancho, en franjas: cada una lleva su .contenedor adentro (17.E) -->
-  <main id="contenido">
-
-    <!-- 1. Foto de apertura: qué es y para quién, una línea y un botón. Nunca lleva .aparece. -->
-    <div class="apertura apertura--pantalla">
-      <img class="apertura__foto" src="fotos-ejemplo/apertura-960.webp"
-           srcset="fotos-ejemplo/apertura-960.webp 960w, fotos-ejemplo/apertura-1600.webp 1600w"
-           sizes="100vw" width="1600" height="720" alt="" fetchpriority="high">
-      <div class="contenedor apertura__texto">
-        <h1 id="t-carrera">Licenciatura en Gestión Ambiental, en Trelew</h1>
-        <p>Cinco años, presencial y gratuita. Para entender el ambiente de la Patagonia y saber qué hacer con él: el agua, la costa, la meseta y las ciudades.</p>
-        <div class="apertura__accion">
-          <a class="boton boton--secundario" href="#ingreso">Inscribite al ingreso 2027</a>
-          <p class="apertura__plazo"><svg class="icono" aria-hidden="true"><use href="#i-calendar"/></svg>Inscripción hasta el <time datetime="2026-12-18">18 de diciembre</time></p>
+  <main id="contenido" class="difusion" data-paleta="cables">
+    <div class="dif-apertura">
+      <div class="contenedor">
+        <div class="dif-apertura__texto">
+          <h1><span>Licenciatura</span> <span>en Sistemas</span></h1>
+          <p class="dif-apertura__bajada">Para diseñar, programar y cuidar los sistemas que usan las empresas, los organismos y la gente.</p>
+          <div class="dif-apertura__accion">
+            <a class="boton dif-boton" href="#ingreso">Inscribite al ingreso 2027</a>
+            <p class="dif-apertura__plazo">Hasta el <time datetime="2027-02-05">5 de febrero</time></p>
+          </div>
+        </div>
+        <div class="dif-ventana">
+          <div class="dif-ventana__foto"><img src="fotos-ejemplo/difusion-codigo.webp" width="900" height="1125" alt="Código de una página web en la pantalla de una computadora" fetchpriority="high"></div>
+          <img class="dif-ventana__gaviota" src="../sistema/assets/gaviota-unpsjb.svg" alt="" width="53" height="69">
         </div>
       </div>
     </div>
 
-    <!-- 2. Qué vas a hacer: mitad foto y mitad texto, con lo concreto -->
-    <section class="mitades aparece" aria-labelledby="t-hacer" id="plan">
-      <img class="mitades__foto" src="fotos-ejemplo/mitad-sede.webp" width="960" height="640" alt="" loading="lazy">
-      <div class="mitades__texto">
-        <h2 id="t-hacer" class="titulo-filete">Qué vas a hacer</h2>
-        <ul class="ext-difusion-lista">
-          <li><strong>Medir y entender:</strong> calidad del agua y del aire, suelos y biodiversidad, con los equipos del laboratorio de la Sede.</li>
-          <li><strong>Planificar:</strong> ordenamiento del territorio, evaluación de impacto ambiental y gestión de residuos para municipios y empresas.</li>
-          <li><strong>Trabajar de esto:</strong> en organismos públicos, consultoras, industrias y áreas protegidas. Con el título intermedio, desde el tercer año.</li>
-        </ul>
-        <p><a href="#plan">Plan de estudios completo (PDF, 240 KB)</a></p>
+    <section class="dif-esencial" aria-label="Lo esencial">
+      <div class="contenedor">
+        <p>Dura cinco años, es presencial en Trelew y es gratuita. Termina con una tesina y el título de Licenciado en Sistemas.</p>
       </div>
     </section>
 
-    <!-- 3. En números: indicadores escritos (15.B), sin contadores que suben solos -->
-    <section class="franja aparece" aria-labelledby="t-numeros">
+    <section class="dif-franja dif-franja--noche" aria-labelledby="t-plan" id="plan">
       <div class="contenedor">
-        <h2 id="t-numeros" class="titulo-filete">En números</h2>
-        <div class="indicadores">
-          <div class="indicador"><p class="indicador__nombre">Duración</p><p class="indicador__valor">5 <span>años</span></p></div>
-          <div class="indicador"><p class="indicador__nombre">Título intermedio</p><p class="indicador__valor">3 <span>años</span></p></div>
-          <div class="indicador"><p class="indicador__nombre">Costo</p><p class="indicador__valor">$ 0 <span>es pública</span></p></div>
-          <div class="indicador"><p class="indicador__nombre">Horario de cursada</p><p class="indicador__valor">18 a 22 <span>h</span></p></div>
+        <h2 id="t-plan" class="dif-titulo">Todo arranca con un problema</h2>
+        <p class="dif-bajada">Expresión de Problemas y Algoritmos es una de las primeras materias, y otras 23 se apoyan en ella. Tocá cualquiera y mirá qué camino lleva hasta ahí.</p>
+        <div class="plan-red" data-detalle="https://vistas.dztw.unp.edu.ar/planes-estudio/planes.html#licenciatura-en-sistemas/{id}" data-elegida="IF050">
+          <section class="plan-red__anio">
+            <h3><span class="solo-lector">Año </span>1</h3>
+            <ul>
+              <li data-id="IF001" data-pide="">Elementos de Informática</li>
+              <li data-id="MA045" data-pide="">Álgebra</li>
+              <li data-id="IF002" data-pide="">Expresión de Problemas y Algoritmos</li>
+              <li data-id="IF003" data-pide="IF002">Algorítmica y Programación I</li>
+              <li data-id="MA048" data-pide="">Análisis Matemático</li>
+              <li data-id="MA008" data-pide="">Elementos de Lógica y Matemática Discreta</li>
+            </ul>
+          </section>
+          <section class="plan-red__anio">
+            <h3><span class="solo-lector">Año </span>2</h3>
+            <ul>
+              <li data-id="IF004" data-pide="">Sistemas y Organizaciones</li>
+              <li data-id="IF005" data-pide="IF001">Arquitectura de Computadoras</li>
+              <li data-id="IF006" data-pide="IF003 MA008">Algorítmica y Programación II</li>
+              <li data-id="IF007" data-pide="IF006">Bases de Datos I</li>
+              <li data-id="MA006" data-pide="MA045 MA046">Estadística</li>
+              <li data-id="IF008" data-pide="IF006">Programación Orientada a Objetos</li>
+              <li data-id="IF038" data-pide="IF006">Introducción a la Concurrencia</li>
+            </ul>
+          </section>
+          <section class="plan-red__anio">
+            <h3><span class="solo-lector">Año </span>3</h3>
+            <ul>
+              <li data-id="IF009" data-pide="IF008 IF038">Laboratorio de Programación y Lenguajes</li>
+              <li data-id="IF040" data-pide="IF004 IF007">Ingeniería de Software I</li>
+              <li data-id="IF037" data-pide="IF005 IF038">Sistemas Operativos</li>
+              <li data-id="IF012" data-pide="IF008 IF040">Desarrollo de Software</li>
+              <li data-id="IF013" data-pide="IF006 MA008">Fundamentos Teóricos de Informática</li>
+              <li data-id="IF043" data-pide="IF008 IF040">Ingeniería de Software II</li>
+            </ul>
+          </section>
+          <section class="plan-red__anio">
+            <h3><span class="solo-lector">Año </span>4</h3>
+            <ul>
+              <li data-id="IF019" data-pide="IF037">Redes y Transmisión de Datos</li>
+              <li data-id="IF044" data-pide="IF007 IF008">Base de Datos II</li>
+              <li data-id="IF020" data-pide="IF009 IF013">Paradigmas y Lenguajes de Programación</li>
+              <li data-id="IF046" data-pide="IF019">Administración de Redes y Seguridad</li>
+              <li data-id="IF047" data-pide="MA006 IF043">Ingeniería de Software III</li>
+              <li data-id="IF016" data-pide="" data-pide-texto="Pide tener 15 asignaturas aprobadas.">Aspectos Legales y Profesionales</li>
+              <li data-id="IF022" data-pide="IF019">Sistemas Distribuidos</li>
+            </ul>
+          </section>
+          <section class="plan-red__anio">
+            <h3><span class="solo-lector">Año </span>5</h3>
+            <ul>
+              <li data-id="IF049" data-pide="IF012 IF047">Administración de Proyectos</li>
+              <li data-id="IF050" data-pide="IF022 IF044">Aplicaciones Web</li>
+              <li data-id="IF017" data-pide="IF047 IF019">Taller de Nuevas Tecnologías</li>
+              <li data-id="IF027" data-pide="MA006 IF020">Modelos y Simulación</li>
+              <li data-id="IF053" data-pide="IF049">Planificación y Gestión de Sistemas de Información</li>
+              <li data-id="IF054" data-pide="IF027">Sistemas de Soporte para la Toma de Decisiones</li>
+            </ul>
+          </section>
         </div>
+        <p class="dif-bajada"><a href="https://vistas.dztw.unp.edu.ar/planes-estudio/planes.html#licenciatura-en-sistemas">Ver el plan completo, materia por materia</a></p>
       </div>
     </section>
 
-    <!-- 4. Cómo se entra: etapas con fecha (17.E) -->
-    <section class="franja franja--panel aparece" aria-labelledby="t-ingreso" id="ingreso">
+    <section class="dif-franja dif-hacer dif-hacer--letra" aria-labelledby="t-despues">
       <div class="contenedor">
-        <h2 id="t-ingreso" class="titulo-filete">Cómo se entra</h2>
-        <p class="ext-difusion-bajada">Cuatro etapas, de diciembre a marzo. Ninguna es un examen.</p>
-        <ol class="etapas">
-          <li>
-            <time class="etapas__fecha" datetime="2026-12-18">Hasta el 18 de diciembre</time>
-            <h3>Preinscripción</h3>
-            <p>En el sistema de alumnos de la universidad (SIU-Guaraní), con tu DNI y un correo. Tarda unos 10 minutos.</p>
+        <h2 id="t-despues" class="dif-titulo">Qué vas a poder hacer</h2>
+        <ul class="dif-hacer__lista">
+          <li>Desarrollar software</li>
+          <li>Cuidar la seguridad de los datos</li>
+          <li>Auditar sistemas</li>
+          <li>Mantener redes</li>
+          <li>Investigar</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="dif-franja dif-ingreso" aria-labelledby="t-ingreso" id="ingreso">
+      <div class="contenedor">
+        <h2 id="t-ingreso" class="dif-titulo">Cómo se entra</h2>
+        <p class="dif-bajada">Cuatro etapas, de diciembre a marzo. Las fechas son de ejemplo.</p>
+        <ol class="dif-etapas">
+          <li class="dif-etapas__abierta">
+            <div><p class="dif-etapas__aca">Estás en esta etapa</p><time datetime="2027-02-05">Hasta el 5&nbsp;de&nbsp;febrero</time></div>
+            <div><h3>Preinscripción</h3><p>En el sistema de alumnos de la universidad (SIU-Guaraní), con tu DNI y un correo.</p><a class="boton dif-boton" href="#ingreso">Inscribite al ingreso 2027</a></div>
           </li>
-          <li>
-            <time class="etapas__fecha" datetime="2027-02">En febrero</time>
-            <h3>Documentación</h3>
-            <p>DNI y título secundario, o la constancia de que lo estás terminando. En Alumnos de la Sede, de 8 a 13 h.</p>
-          </li>
-          <li>
-            <time class="etapas__fecha" datetime="2027-02-01">Del 1 al 26 de febrero</time>
-            <h3>Curso de ingreso</h3>
-            <p>Presencial y no eliminatorio: sirve para empezar con una base común.</p>
-          </li>
-          <li>
-            <time class="etapas__fecha" datetime="2027-03-15">15 de marzo de 2027</time>
-            <h3>Primer día de clases</h3>
-            <p>El horario de cada materia sale en la agenda de aulas una semana antes.</p>
-          </li>
+          <li><time datetime="2027-02-10">10 al 12 de febrero</time><div><h3>Documentación</h3><p>DNI y título secundario, o la constancia de que lo estás terminando.</p></div></li>
+          <li><time datetime="2027-02-15">15 de febrero al 12&nbsp;de&nbsp;marzo</time><div><h3>Curso de ingreso</h3><p>Para empezar con una base común.</p></div></li>
+          <li><time datetime="2027-03-15">15 de marzo</time><div><h3>Primer día de clases</h3><p>El horario de cada materia sale en la agenda de aulas.</p></div></li>
         </ol>
-        <p class="ext-difusion-despues"><a href="#ingreso">Preinscribirte en SIU-Guaraní<span class="solo-lector"> (abre otro sitio)</span></a> <svg class="icono icono--chico" aria-hidden="true"><use href="#i-external-link"/></svg></p>
       </div>
     </section>
 
-    <!-- 5. Franja oscura: el llamado, uno solo, con el mismo botón de la apertura y la marca de agua -->
-    <section class="franja franja--oscura marca-agua aparece" aria-labelledby="t-cierre">
-      <div class="contenedor">
-        <h2 id="t-cierre" class="titulo-filete">La inscripción cierra el 18 de diciembre</h2>
-        <p>Si tenés dudas, escribinos a <a href="mailto:ingreso@ejemplo.unp.edu.ar">ingreso@ejemplo.unp.edu.ar</a> o llamá al <a href="tel:+542804421234">(0280) 442-1234</a>.</p>
-        <p class="ext-difusion-despues"><a class="boton boton--secundario" href="#ingreso">Inscribite al ingreso 2027</a></p>
-      </div>
-    </section>
-
-    <!-- 6. Preguntas frecuentes: acordeón (7.M) -->
-    <section class="franja aparece" aria-labelledby="t-preguntas">
-      <div class="contenedor">
-        <h2 id="t-preguntas" class="titulo-filete">Preguntas frecuentes</h2>
-        <div class="ext-difusion-preguntas">
-          <details class="acordeon">
-            <summary>¿Tengo que rendir un examen para entrar?</summary>
-            <div class="acordeon__cuerpo"><p>No. El curso de ingreso no es eliminatorio: todas las personas preinscriptas que presentan la documentación empiezan la carrera.</p></div>
-          </details>
-          <details class="acordeon">
-            <summary>¿Puedo inscribirme si todavía no terminé el secundario?</summary>
-            <div class="acordeon__cuerpo"><p>Sí, con una constancia de alumno regular. Tenés tiempo de presentar el título hasta el 30 de junio de 2027.</p></div>
-          </details>
-          <details class="acordeon">
-            <summary>¿Se puede cursar trabajando?</summary>
-            <div class="acordeon__cuerpo"><p>Sí. Las clases son de 18 a 22 h. Las salidas de campo se avisan con un mes de anticipación y casi todas son los sábados.</p></div>
-          </details>
-          <details class="acordeon">
-            <summary>¿Hay becas?</summary>
-            <div class="acordeon__cuerpo"><p>Sí: de la universidad (comedor, transporte y apuntes) y las becas nacionales. Se piden en marzo, en Bienestar Estudiantil.</p></div>
-          </details>
+    <section class="dif-franja dif-franja--panel" aria-labelledby="t-preguntas">
+      <div class="contenedor dif-preguntas">
+        <div>
+          <h2 id="t-preguntas" class="dif-titulo">Preguntas frecuentes</h2>
+          <div class="dif-preguntas__lista">
+            <details class="acordeon"><summary>¿Necesito saber inglés?</summary><div class="acordeon__cuerpo"><p>Para leer. Antes de empezar segundo año rendís una prueba de comprensión de textos de informática en inglés.</p></div></details>
+            <details class="acordeon"><summary>¿Cómo se termina la carrera?</summary><div class="acordeon__cuerpo"><p>Con una tesina, acompañada por un tutor. La empezás cuando terminaste de cursar cuarto y tenés hasta nueve meses para hacerla.</p></div></details>
+            <details class="acordeon"><summary>¿Hay una carrera más corta?</summary><div class="acordeon__cuerpo"><p>Sí. El Analista Programador Universitario dura tres años, también se dicta en Trelew y comparte 13 de sus 16 materias con la licenciatura.</p></div></details>
+            <details class="acordeon"><summary>¿Qué orientación tiene?</summary><div class="acordeon__cuerpo"><p>Planificación, gestión y control de proyectos informáticos. En quinto cursás Administración de Proyectos, y Planificación y Gestión de Sistemas de Información.</p></div></details>
+          </div>
+        </div>
+        <div class="dif-contacto">
+          <h3>¿Te quedó otra duda?</h3>
+          <p>Pasá por la Facultad de Ingeniería: Mitre 655, Trelew.</p>
+          <p>Teléfono: <a href="tel:+542804428402">(0280) 442-8402</a></p>
+          <p><a href="https://www.unp.edu.ar/ingenieria/">Sitio de la Facultad de Ingeniería</a></p>
         </div>
       </div>
     </section>
@@ -168,12 +187,12 @@
         <p class="pie__frase">Universidad pública y gratuita, en el valle del Chubut</p>
         <div class="pie__bloques">
           <div>
-            <h2 class="pie__titulo">UNPSJB · Sede Trelew</h2>
-            <address>Dirección de la Sede<br>Trelew, Chubut</address>
+            <h2 class="pie__titulo">UNPSJB, Sede Trelew</h2>
+            <address>Facultad de Ingeniería<br>Mitre 655, Trelew, Chubut</address>
           </div>
           <div>
             <h2 class="pie__titulo">Contacto</h2>
-            <ul><li>Teléfono: <a href="tel:+542804421234">(0280) 442-1234</a></li><li><a href="mailto:ingreso@ejemplo.unp.edu.ar">Escribir a Ingreso</a></li></ul>
+            <ul><li>Teléfono: <a href="tel:+542804428402">(0280) 442-8402</a></li><li><a href="https://www.unp.edu.ar/ingenieria/">Sitio de la Facultad de Ingeniería</a></li></ul>
           </div>
           <div>
             <h2 class="pie__titulo">Redes</h2>
@@ -184,6 +203,7 @@
             <ul><li><a href="#contenido">Accesibilidad</a></li><li><a href="#contenido">Privacidad y datos personales</a></li><li><a href="#contenido">Reportar un problema</a></li></ul>
           </div>
         </div>
+        <p class="dif-creditos">Foto: <a href="https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg">código en una pantalla</a>, de Sai Kiran Anagani (<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.es">CC0</a>). Recortada y con menos color.</p>
         <p>© 2026 Universidad Nacional de la Patagonia San Juan Bosco</p>
         <div class="pie__derecha">
           <div class="selector-tema">

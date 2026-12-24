@@ -9,6 +9,9 @@
 
    Todos los colores salen de las variables declaradas al principio de
    .plan-red: cada carrera puede cambiar la paleta sin tocar el resto.
+   Opcional: si se definen --plan-red-anio-1 a --plan-red-anio-5, el número
+   de cada columna, las materias del camino y las líneas que salen de ese año
+   toman ese color ("Sin año fijo" no lleva color). Si no, queda todo igual.
 
    Piezas
    1. Caja y variables de color (.plan-red)
@@ -54,12 +57,17 @@
 }
 
 .plan-red__anio { min-width: 0; }
+.plan-red__cols > .plan-red__anio:nth-child(1), .plan-red__linea--1 { --plan-red-de: var(--plan-red-anio-1); }
+.plan-red__cols > .plan-red__anio:nth-child(2), .plan-red__linea--2 { --plan-red-de: var(--plan-red-anio-2); }
+.plan-red__cols > .plan-red__anio:nth-child(3), .plan-red__linea--3 { --plan-red-de: var(--plan-red-anio-3); }
+.plan-red__cols > .plan-red__anio:nth-child(4), .plan-red__linea--4 { --plan-red-de: var(--plan-red-anio-4); }
+.plan-red__cols > .plan-red__anio:nth-child(5), .plan-red__linea--5 { --plan-red-de: var(--plan-red-anio-5); }
 .plan-red > .plan-red__anio + .plan-red__anio { margin-top: var(--espacio-8); }
 .plan-red__anio > h3 {
   margin: 0 0 var(--espacio-3);
   font: 800 clamp(2.5rem, 1.8rem + 2vw, 3.75rem)/1 var(--fuente-titulo);
   letter-spacing: -0.04em;
-  color: var(--plan-red-numero);
+  color: var(--plan-red-de, var(--plan-red-numero));
 }
 .plan-red__anio ul {
   display: flex;
@@ -91,6 +99,7 @@
 .plan-red__anio--sin li { max-width: 100%; }
 
 .plan-red__mat {
+  position: relative;
   display: block;
   width: 100%;
   min-height: var(--alto-control);
@@ -110,14 +119,15 @@
               color var(--duracion-rapida) var(--curva),
               border-color var(--duracion-rapida) var(--curva);
 }
+.plan-red__mat > .solo-lector { left: 0; top: 0; }
 .plan-red__anio--sin .plan-red__mat { width: auto; max-width: 100%; }
 .plan-red__mat:hover {
   border-color: var(--plan-red-apagada);
   color: var(--plan-red-texto);
 }
 .plan-red__mat[data-estado="camino"] {
-  background: var(--plan-red-camino);
-  border-color: var(--plan-red-camino);
+  background: var(--plan-red-de, var(--plan-red-camino));
+  border-color: var(--plan-red-de, var(--plan-red-camino));
   color: var(--plan-red-camino-texto);
   font-weight: 700;
 }
@@ -192,7 +202,7 @@
     stroke-opacity: 0.45;
   }
   .plan-red__lineas path.plan-red__linea--camino {
-    stroke: var(--plan-red-camino-linea);
+    stroke: var(--plan-red-de, var(--plan-red-camino-linea));
     stroke-width: 2.25;
     stroke-opacity: 0.95;
   }

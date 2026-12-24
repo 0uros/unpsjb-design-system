@@ -25,6 +25,11 @@
    - data-elegida (en .plan-red): id de la materia con la que arranca.
    - data-pide-texto (en cada <li>): condición que no es una lista de materias.
 
+   Color por año (opcional): cada línea del camino lleva además la clase
+   plan-red__linea--N según el año de la materia de la que sale, para que
+   unpsjb-plan-red.css la pinte si la página define --plan-red-anio-1..5.
+   Las materias de "Sin año fijo" no tienen líneas ni color de año.
+
    Para iniciar una red agregada después de cargar la página:
      window.unpsjbPlanRed.iniciar(elemento)
    ========================================================================== */
@@ -210,10 +215,9 @@
         }
         if (esActiva(ar)) {
           const esDirecta = ar.a === elegida;
-          const trazo = crearSvg('path', {
-            d,
-            class: esDirecta ? 'plan-red__linea--camino plan-red__linea--directa' : 'plan-red__linea--camino'
-          });
+          const clase = `plan-red__linea--camino plan-red__linea--${ar.de.col + 1}`
+            + (esDirecta ? ' plan-red__linea--directa' : '');
+          const trazo = crearSvg('path', { d, class: clase });
           (esDirecta ? directas : indirectas).append(trazo);
         } else {
           fondo.append(crearSvg('path', { d }));
