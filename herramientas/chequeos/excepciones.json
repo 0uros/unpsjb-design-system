@@ -1,7 +1,29 @@
 {
-  "contrastes": [],
-  "tokens": [],
-  "valores": [],
+  "contrastes": [
+    {"clave": "DESIGN.md: (decorativos: no necesitan {}).", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: incluidos los bordes de los controles ({})", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: WCAG 1.4.11 pide {} para", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: saturación dentro de un rango, y {} contra el fondo", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores. Criterio con que se validó la paleta de series."},
+    {"clave": "DESIGN.md: todos pasan {}, así que", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: el naranja no llega a {} (", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: que no llega a {} sobre el panel", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: **Contraste de texto:** mínimo {} ({} para texto", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: marcadores de estado, mínimo {} (WCAG", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: se miden ({} texto, {} controles)", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: | Borde `linea-control` ({}) en los inputs.", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: Proporción {} (101×48px)", "tipo": "exclusión", "motivo": "Proporción del logo, no un contraste."},
+    {"clave": "diseno/21-planos.md: **El borde de un local da {} contra el piso", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores. Los valores medidos están en el mismo renglón."}
+  ],
+  "tokens": [
+    {"clave": "claro --color-velo", "tipo": "exclusión", "motivo": "Velo detrás de los modales, con transparencia; no lleva texto encima y el encabezado no lo lista."},
+    {"clave": "oscuro --color-velo", "tipo": "exclusión", "motivo": "Velo detrás de los modales en oscuro, con transparencia; el encabezado no lo lista."},
+    {"clave": "oscuro --color-tinte", "tipo": "exclusión", "motivo": "Es oscuro-primario-texto al 12 %: el tinte en oscuro es transparente y el encabezado no lo lista."}
+  ],
+  "valores": [
+    {"clave": "sistema/unpsjb-documentos.css | .firma__dato | font-size", "tipo": "decisión de Agustín", "motivo": "Letra de la hoja de papel: 9 pt es la medida de impresión y la pantalla es la vista previa de la hoja. Sin decisión escrita: la tiene que confirmar Agustín.", "medido": "12px"},
+    {"clave": "sistema/unpsjb-documentos.css | .verificacion | font", "tipo": "decisión de Agustín", "motivo": "Letra de la hoja de papel: 9 pt es la medida de impresión y la pantalla es la vista previa de la hoja. Sin decisión escrita: la tiene que confirmar Agustín. (El pie de verificación además está en espera y no se usa.)", "medido": "12px"},
+    {"clave": "sistema/unpsjb-planos.css | .plano-rotulo--chico | font-size", "tipo": "decisión de Agustín", "motivo": "Último escalón del rótulo de un plano (aula muy chica, 20px de alto): solo el nombre breve, que entero sigue en aria-label y title. Sin decisión escrita: la tiene que confirmar Agustín o subirse a 13px.", "medido": "12px"}
+  ],
   "accesibilidad": [],
   "skill": []
 }
