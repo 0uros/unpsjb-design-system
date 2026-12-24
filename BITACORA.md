@@ -1254,3 +1254,25 @@ Sin número de sesión. El usuario eligió entre tres variantes en el sitio de v
 - **La etiqueta la pone un script,** no CSS: en CSS no se cierra con `Esc` y la recortan los contenedores con scroll. La demora es la del globo de ayuda (800ms).
 - **`unpsjb-copiar.js` es nuevo:** la muestra traía sus scripts en la página, pero copiar, el respaldo, el toast y la etiqueta no conviene repetirlos en cada herramienta.
 - Probado en el navegador: mouse, teclado, `Esc`, clic repetido, copia que falla, dentro de un modal y a 360px. Falta probarlo con lector de pantalla y en un celular real.
+
+## 2026-12-24 — Chequeos automáticos del sistema
+
+Sin número de sesión y sin número de versión: lo decide Agustín. Sale del análisis de la 0.4.9: los contrastes estaban escritos a mano y nada avisaba si un cambio rompía una cifra.
+
+- **`node herramientas/chequeos/chequear.mjs`** revisa cinco cosas y termina con 1 si algo falla: contrastes, tokens, valores sueltos, accesibilidad (axe) y skill. Cada una se corre sola: `chequear.mjs contrastes tokens`. Antes, una vez: `npm ci --prefix herramientas/chequeos`. Usa el Chrome instalado. Pruebas: `node --test` en `herramientas/chequeos/`.
+- **Las excepciones están en `excepciones.json`,** con su motivo, y el comando las imprime. "Decisión de Agustín" quiere decir que está pendiente, no aprobada. Una excepción que ya no corresponde a nada también es falla.
+- **Cada cifra N:1 se asocia a sus colores por la frase que la rodea** (tabla en `contrastes.mjs`). Una cifra nueva sin asociar es falla. "N:1 o más" se escribe truncada, no redondeada: con 4,96 medido, "5,0:1 o más" es falso.
+- **Cifras corregidas** (ningún color cambió): velo de la apertura 4,7 → 4,8 y, al 40%, 2,9 → 2,8; insignia de advertencia 4.6 → 5.3; íconos de la barra de cámara 3,7 → 3,8; marca de agua en oscuro 5 → 8,6; borde del plano en oscuro 4.5 → 4.48. El peor caso de la marca de agua es `tinte`, no `capa`.
+- **Tokens nuevos,** con el mismo valor que ya se veía: `--color-sobre-relleno`, `--color-sobre-info`, `--color-seleccion`, `--color-sobre-seleccion`, `--color-foto-fondo`, `--color-video-texto-hover` y `--color-qr-fondo`. No queda ningún hex suelto ni z-index sin `--capa-*`. **Cartelera, planos y video usan tokens nuevos de `unpsjb.css`:** al copiarlos a una herramienta, van juntos.
+- **Axe:** el rótulo de un aula se leía "Aula 2Libre…" y no coincidía con su nombre accesible. Se arregló con un espacio en `unpsjb-planos.js`, que no se ve.
+- **`capturas.mjs [ref]`** compara las muestras contra una referencia de git, en claro y oscuro, a 1280 y 390px, con los estados abiertos. Contra `origin/main`: 1200 pares, 0 diferencias. Tarda unos 11 minutos, por eso no es parte del chequeo.
+- **Lo que costó:** la primera versión de cada parte dejaba pasar errores. Cada compañero revisó la de otro y lo que se coló quedó como prueba. Una corrida de capturas de prueba abrió demasiadas pestañas y dejó a jarvis sin memoria la madrugada del 24: ahora hay 4 pestañas como máximo, se cambian cada 12 trabajos y las imágenes van a disco (`/tmp` es memoria).
+- **Tarda unos 90 segundos,** más que el minuto buscado: abre 559 estados y el límite es el procesador.
+
+Pendientes (decide Agustín):
+- [ ] Letra de 12px en `.firma__dato`, `.verificacion` y `.plano-rotulo--chico`: aceptarla o subirla a 13px.
+- [ ] Tres marcas del plano que quedan en parte debajo de los controles flotantes (WCAG 2.5.8): aceptarlo como marcas de un mapa o correrlas.
+- [ ] La insignia de error usa 10% en el CSS y 12% en `DESIGN.md`.
+- [ ] `DESIGN.md` da `#e2e8f0` como borde de las tarjetas; hoy es `linea`, `#d6dfea`.
+- [ ] Al imprimir en tema oscuro, el ícono del aviso de información sale oscuro sobre azul. Ya pasaba.
+- [ ] Volver a subir la skill a claude.ai.

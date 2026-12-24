@@ -6,7 +6,7 @@ Sistema de diseño web de la UNPSJB, Delegación Trelew. Las reglas están en `D
 | `sistema/` | Lo que se publica en el servidor de recursos y lo que copia cada herramienta: `unpsjb.css`, los módulos (`unpsjb-*.css` y `.js`), `fonts/` y `assets/` |
 | `muestras/` | Las páginas de ejemplo. `muestra.html` es la general; cada módulo tiene la suya |
 | `diseno/` | Las secciones 14 a 21 de `DESIGN.md`: gobernanza, gráficos, agenda y cámaras, páginas públicas, documentos, mesa de ayuda, cartelera y planos |
-| `herramientas/` | Lo que genera el logo, la fuente de emojis, los códigos QR y el skill. Se corren desde la raíz del proyecto |
+| `herramientas/` | Lo que genera el logo, la fuente de emojis, los códigos QR y el skill, y los chequeos (`node herramientas/chequeos/chequear.mjs`). Se corren desde la raíz del proyecto |
 | `notas/` | El marco de trabajo, la tabla de renombres, las devoluciones y el estudio de referencias |
 | `skill/` | `DESIGN.md` y `diseno/` armados como skill. No se editan a mano: `bash herramientas/skill/armar.sh` |
 
