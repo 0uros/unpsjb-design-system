@@ -39,7 +39,8 @@ for (const parte of PARTES.filter(p => !pedidas.length || pedidas.includes(p))) 
   console.log(`\n${r.errores.length ? 'FALLA' : 'BIEN '} ${parte}: ${r.resumen} (${((Date.now() - desde) / 1000).toFixed(1)} s)`);
   for (const e of r.errores) console.log(`  ✗ ${e}`);
   for (const a of r.avisos) console.log(`  · ${a}`);
-  for (const e of lista) console.log(`  excepción [${e.tipo}] ${e.clave}${e.medido ? ` (medido: ${e.medido})` : ''}: ${e.motivo}`);
+  // "decisión de Agustín" quiere decir que le toca decidirlo, no que ya lo aprobó.
+  for (const e of lista) console.log(`  excepción [${e.tipo === 'decisión de Agustín' ? 'PENDIENTE: decisión de Agustín' : e.tipo}] ${e.clave}${e.medido ? ` (medido: ${e.medido})` : ''}: ${e.motivo}`);
 }
 
 console.log(`\n${fallas ? `${fallas} falla(s)` : 'Todo bien'} en ${((Date.now() - inicio) / 1000).toFixed(1)} s.`);
