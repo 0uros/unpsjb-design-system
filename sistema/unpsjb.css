@@ -2341,6 +2341,7 @@ a.accesos__nombre:focus-visible { box-shadow: none; }
     --color-advertencia-texto: #a64c08;
     --color-error-texto: #be123c;
     --color-info: #004992;
+    --color-sobre-info: #ffffff;
     --color-cat-1: #7c3aed;
     --color-cat-2: #0e7490;
     --color-cat-3: #a21caf;
