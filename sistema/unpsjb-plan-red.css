@@ -33,10 +33,10 @@
   --plan-red-numero: #7fadde;
   --plan-red-enlace: #b3cdea;
 
-  --_pad: clamp(var(--espacio-4), 3vw, var(--espacio-8));
+  --plan-red-aire: clamp(var(--espacio-4), 3vw, var(--espacio-8));
   display: flex;
   flex-direction: column;
-  padding: var(--_pad);
+  padding: var(--plan-red-aire);
   background: var(--plan-red-fondo);
   color: var(--plan-red-texto);
   border: 1px solid var(--color-borde-oscuro);
@@ -105,7 +105,7 @@
   overflow-wrap: anywhere;
   hyphens: auto;
   cursor: pointer;
-  scroll-margin-bottom: 5rem;
+  scroll-margin-bottom: 9rem; /* la barra pegada abajo, con frase y enlace en varios renglones */
   transition: background-color var(--duracion-rapida) var(--curva),
               color var(--duracion-rapida) var(--curva),
               border-color var(--duracion-rapida) var(--curva);
@@ -132,8 +132,8 @@
 }
 
 /* 3. Barra de estado ------------------------------------------------------- */
-/* En el DOM va después del plan para que position: sticky; bottom: 0 la pegue
-   al borde inferior al recorrer y la deje suelta debajo de la última materia. */
+/* En pantalla angosta va después del plan: así sticky la pega abajo al recorrer
+   y la suelta debajo de la última materia. El script la sube en pantalla ancha. */
 .plan-red__estado {
   position: sticky;
   bottom: 0;
@@ -142,8 +142,8 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--espacio-1) var(--espacio-6);
-  margin: var(--espacio-6) calc(var(--_pad) * -1) calc(var(--_pad) * -1);
-  padding: var(--espacio-4) var(--_pad);
+  margin: var(--espacio-6) calc(var(--plan-red-aire) * -1) calc(var(--plan-red-aire) * -1);
+  padding: var(--espacio-4) var(--plan-red-aire);
   background: var(--plan-red-fondo);
   border-block: 1px solid var(--plan-red-borde);
   border-radius: 0 0 var(--radio-contenedor) var(--radio-contenedor);
@@ -155,9 +155,8 @@
 .plan-red__estado a:hover { color: var(--plan-red-texto); }
 
 /* 4. Pantalla ancha: columnas y líneas ------------------------------------- */
-@media (min-width: 1024px) {
+@media screen and (min-width: 1024px) {
   .plan-red__estado {
-    order: -1;
     position: static;
     margin: 0 0 var(--espacio-6);
     padding: 0 0 var(--espacio-4);
@@ -232,21 +231,22 @@
     border-radius: 0;
   }
   .plan-red__lineas, .plan-red__estado { display: none; }
-  .plan-red__cols { display: block; max-width: none; }
+  .plan-red__cols { display: block; }
   .plan-red__anio { break-inside: avoid; margin-top: var(--espacio-4); }
   .plan-red__anio:first-child { margin-top: 0; }
-  .plan-red__anio > h3, .plan-red__anio--sin > h3 {
+  .plan-red__anio > h3 {
     margin: 0 0 var(--espacio-2);
     font: var(--texto-titulo-3);
     letter-spacing: 0;
     color: var(--color-tinta);
   }
+  .plan-red__anio:not(.plan-red__anio--sin) > h3::before { content: "Año "; }
   .plan-red__anio--sin {
     margin-top: var(--espacio-4);
     padding-top: var(--espacio-3);
     border-top: 1px solid var(--color-linea);
   }
-  .plan-red__anio ul, .plan-red__anio--sin ul {
+  .plan-red__anio ul {
     display: block;
     padding-left: var(--espacio-4);
     list-style: disc;
@@ -264,6 +264,7 @@
     color: var(--color-tinta);
     font: var(--texto-base);
     font-weight: 400;
+    transition: none;
   }
 }
 

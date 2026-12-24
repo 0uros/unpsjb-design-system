@@ -72,7 +72,11 @@
       enlace = document.createElement('a');
       barra.append(enlace);
     }
-    raiz.append(barra);
+    // Arriba en pantalla ancha y abajo en angosta, también para el teclado: por eso se mueve y no se usa order
+    const ancha = window.matchMedia('(min-width: 1024px)');
+    const ubicarBarra = () => { if (ancha.matches) raiz.prepend(barra); else raiz.append(barra); };
+    ancha.addEventListener('change', ubicarBarra);
+    ubicarBarra();
 
     const nodos = [];
     const porId = new Map();
@@ -89,10 +93,12 @@
         btn.className = 'plan-red__mat';
         btn.dataset.id = id;
         btn.setAttribute('aria-pressed', 'false');
-        btn.textContent = nombre;
+        const marca = document.createElement('span'); // el camino no se dice solo con color
+        marca.className = 'solo-lector';
+        btn.append(nombre, marca);
         li.replaceChildren(btn);
 
-        const nodo = { id, nombre, pide, pideTexto, col, btn, anteriores: null };
+        const nodo = { id, nombre, pide, pideTexto, col, btn, marca, anteriores: null };
         nodos.push(nodo);
         if (id) {
           if (!porId.has(id)) porId.set(id, []);
@@ -148,6 +154,7 @@
     const textoEstado = n => {
       if (n.pideTexto) return n.pideTexto;
       const cant = n.anteriores.size;
+      if (cant === 0 && n.pide.length) return `${n.nombre} pide materias que no figuran en este plan.`;
       if (cant === 0) return `${n.nombre} no pide ninguna materia antes.`;
       if (cant === 1) return `${n.nombre} se apoya en otra materia.`;
       return `${n.nombre} se apoya en otras ${cant} materias.`;
@@ -221,8 +228,10 @@
       for (const n of nodos) {
         const esSel = n === nodo;
         n.btn.setAttribute('aria-pressed', esSel ? 'true' : 'false');
-        if (!esSel && camino.has(n)) n.btn.dataset.estado = 'camino';
+        const va = !esSel && camino.has(n);
+        if (va) n.btn.dataset.estado = 'camino';
         else delete n.btn.dataset.estado;
+        n.marca.textContent = va ? ', va antes' : '';
       }
       frase.textContent = textoEstado(nodo);
       if (enlace) {
@@ -240,7 +249,7 @@
     const elegirInicial = () => {
       const pedida = (raiz.dataset.elegida || '').trim();
       if (pedida && porId.has(pedida)) return porId.get(pedida)[0];
-      const conPrevias = nodos.filter(n => n.anteriores.size > 0);
+      const conPrevias = nodos.filter(n => n.col >= 0 && n.anteriores.size > 0);
       if (!conPrevias.length) return nodos[0];
       const enRango = conPrevias.filter(n => n.anteriores.size <= TOPE_INICIAL);
       if (enRango.length) return enRango.reduce((a, b) => (b.anteriores.size > a.anteriores.size ? b : a));
