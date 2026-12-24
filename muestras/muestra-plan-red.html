@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#004992">
+  <title>Plan en red · muestra del módulo · UNPSJB</title>
+  <!-- Tema elegido: se aplica antes de la hoja de estilos para que no parpadee -->
+  <script>try{var t=localStorage.getItem("unpsjb-tema");if(t==="claro"||t==="oscuro")document.documentElement.dataset.tema=t}catch(e){}</script>
+  <link rel="preload" href="../sistema/fonts/AtkinsonHyperlegibleNext-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../sistema/fonts/Montserrat-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="../sistema/assets/favicon-unpsjb.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../sistema/unpsjb.css">
+  <!-- El módulo va después de la hoja central: su hoja y su script -->
+  <link rel="stylesheet" href="../sistema/unpsjb-plan-red.css">
+  <script src="../sistema/unpsjb-plan-red.js" defer></script>
+  <style>
+    .ext-muestra-bloque { margin-top: var(--espacio-4); }
+    .ext-muestra-uso { margin-top: var(--espacio-12); }
+    .ext-muestra-uso code { overflow-wrap: anywhere; }
+    .ext-muestra-codigo {
+      max-width: 880px; margin: var(--espacio-3) 0 0; padding: var(--espacio-3) var(--espacio-4);
+      overflow-x: auto; font: 0.875rem/1.5 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace;
+      color: var(--color-tinta); background: var(--color-capa); border-radius: var(--radio-control);
+    }
+    @media print { .ext-muestra-uso { display: none; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  </svg>
+
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="cabecera">
+    <div class="banda">
+      <div class="contenedor">
+        <div class="banda__fila">
+          <img class="banda__logo banda__logo--escritorio" src="../sistema/assets/logo-unpsjb-trelew-blanco.svg" alt="UNPSJB Sede Trelew" width="101" height="48">
+          <img class="banda__logo banda__logo--movil" src="../sistema/assets/escudo-unpsjb-blanco.svg" alt="UNPSJB Sede Trelew" width="29" height="36">
+          <p class="banda__herramienta"><svg class="icono" aria-hidden="true"><use href="#i-book"/></svg>Planes de estudio</p>
+          <div class="banda__acciones">
+            <button class="boton boton--icono" type="button" aria-label="Ayuda"><svg class="icono" aria-hidden="true"><use href="#i-help"/></svg></button>
+            <button class="boton boton--icono" type="button" aria-label="Mi cuenta"><svg class="icono" aria-hidden="true"><use href="#i-user"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <aside class="fase" aria-label="Estado de la herramienta">
+    <div class="contenedor fase__fila">
+      <strong class="fase__nombre">Piloto</strong>
+      <p>Página de muestra del módulo de plan en red (<code>unpsjb-plan-red.css</code> y <code>unpsjb-plan-red.js</code>), con planes reales de la Sede Trelew.</p>
+    </div>
+  </aside>
+
+  <main class="contenedor" id="contenido">
+    <div class="encabezado">
+      <h1>Plan en red</h1>
+    </div>
+    <p>Muestra el plan de estudios de una carrera en una columna por año. Al tocar una materia se enciende el camino de materias que hay que hacer antes. Sin JavaScript se lee como una lista ordenada por año.</p>
+
+    <h2 id="sistemas">Licenciatura en Sistemas</h2>
+    <p>Cinco años, Facultad de Ingeniería. Arranca en Aplicaciones Web (<code>data-elegida="IF050"</code>) y muestra una condición sin lista de materias en Aspectos Legales y Profesionales.</p>
+    <div class="ext-muestra-bloque">
+      <div class="plan-red" data-detalle="https://vistas.dztw.unp.edu.ar/planes-estudio/planes.html#licenciatura-en-sistemas/{id}" data-elegida="IF050">
+        <section class="plan-red__anio">
+          <h3><span class="solo-lector">Año </span>1</h3>
+          <ul>
+            <li data-id="IF001" data-pide="">Elementos de Informática</li>
+            <li data-id="MA045" data-pide="">Álgebra</li>
+            <li data-id="IF002" data-pide="">Expresión de Problemas y Algoritmos</li>
+            <li data-id="IF003" data-pide="IF002">Algorítmica y Programación I</li>
+            <li data-id="MA048" data-pide="">Análisis Matemático</li>
+            <li data-id="MA008" data-pide="">Elementos de Lógica y Matemática Discreta</li>
+          </ul>
+        </section>
+        <section class="plan-red__anio">
+          <h3><span class="solo-lector">Año </span>2</h3>
+          <ul>
+            <li data-id="IF004" data-pide="">Sistemas y Organizaciones</li>
+            <li data-id="IF005" data-pide="IF001">Arquitectura de Computadoras</li>
+            <li data-id="IF006" data-pide="IF003 MA008">Algorítmica y Programación II</li>
+            <li data-id="IF007" data-pide="IF006">Bases de Datos I</li>
+            <li data-id="MA006" data-pide="MA045 MA046">Estadística</li>
+            <li data-id="IF008" data-pide="IF006">Programación Orientada a Objetos</li>
+            <li data-id="IF038" data-pide="IF006">Introducción a la Concurrencia</li>
+          </ul>
+        </section>
+        <section class="plan-red__anio">
+          <h3><span class="solo-lector">Año </span>3</h3>
+          <ul>
+            <li data-id="IF009" data-pide="IF008 IF038">Laboratorio de Programación y Lenguajes</li>
+            <li data-id="IF040" data-pide="IF004 IF007">Ingeniería de Software I</li>
+            <li data-id="IF037" data-pide="IF005 IF038">Sistemas Operativos</li>
+            <li data-id="IF012" data-pide="IF008 IF040">Desarrollo de Software</li>
+            <li data-id="IF013" data-pide="IF006 MA008">Fundamentos Teóricos de Informática</li>
+            <li data-id="IF043" data-pide="IF008 IF040">Ingeniería de Software II</li>
+          </ul>
+        </section>
+        <section class="plan-red__anio">
+          <h3><span class="solo-lector">Año </span>4</h3>
+          <ul>
+            <li data-id="IF019" data-pide="IF037">Redes y Transmisión de Datos</li>
+            <li data-id="IF044" data-pide="IF007 IF008">Base de Datos II</li>
+            <li data-id="IF020" data-pide="IF009 IF013">Paradigmas y Lenguajes de Programación</li>
+            <li data-id="IF046" data-pide="IF019">Administración de Redes y Seguridad</li>
+            <li data-id="IF047" data-pide="MA006 IF043">Ingeniería de Software III</li>
+            <li data-id="IF016" data-pide="" data-pide-texto="Pide tener 15 asignaturas aprobadas.">Aspectos Legales y Profesionales</li>
+            <li data-id="IF022" data-pide="IF019">Sistemas Distribuidos</li>
+          </ul>
+        </section>
+        <section class="plan-red__anio">
+          <h3><span class="solo-lector">Año </span>5</h3>
+          <ul>
+            <li data-id="IF049" data-pide="IF012 IF047">Administración de Proyectos</li>
+            <li data-id="IF050" data-pide="IF022 IF044">Aplicaciones Web</li>
+            <li data-id="IF017" data-pide="IF047 IF019">Taller de Nuevas Tecnologías</li>
+            <li data-id="IF027" data-pide="MA006 IF020">Modelos y Simulación</li>
+            <li data-id="IF053" data-pide="IF049">Planificación y Gestión de Sistemas de Información</li>
+            <li data-id="IF054" data-pide="IF027">Sistemas de Soporte para la Toma de Decisiones</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <h2 id="sig">Tecnicatura en Sistemas de Información Geográfica y Teledetección</h2>
+    <p>Tres años, Facultad de Humanidades y Ciencias Sociales. Sin <code>data-elegida</code>: la pieza elige sola la materia con más previas sin pasar de 15.</p>
+    <div class="ext-muestra-bloque">
+      <div class="plan-red" data-detalle="https://vistas.dztw.unp.edu.ar/planes-estudio/planes.html#tecnicatura-en-sig-y-teledeteccion/{id}">
+        <section class="plan-red__anio">
+          <h3><span class="solo-lector">Año </span>1</h3>
+          <ul>
+            <li data-id="1" data-pide="">Introducción a la Geografía</li>
+            <li data-id="2" data-pide="">Ambiente Natural I</li>
+            <li data-id="3" data-pide="">Ambiente Natural II</li>
+            <li data-id="4" data-pide="">Elementos de matemáticas y estadística</li>
+            <li data-id="5" data-pide="1">Cartografía</li>
+            <li data-id="6" data-pide="">Sistemas de Información Territorial</li>
+          </ul>
+        </section>
+        <section class="plan-red__anio">
+          <h3><span class="solo-lector">Año </span>2</h3>
+          <ul>
+            <li data-id="7" data-pide="4">Teledetección I</li>
+            <li data-id="8" data-pide="1">Geografía Humana</li>
+            <li data-id="9" data-pide="1 6">Sistemas de Información Geográfica I</li>
+            <li data-id="10" data-pide="2 3">Ambiente Natural III</li>
+            <li data-id="11" data-pide="8">Geografía Económica General</li>
+            <li data-id="12" data-pide="7">Teledetección II</li>
+          </ul>
+        </section>
+        <section class="plan-red__anio">
+          <h3><span class="solo-lector">Año </span>3</h3>
+          <ul>
+            <li data-id="13" data-pide="9">Sistemas de Información Geográfica II</li>
+            <li data-id="14" data-pide="1">Uso y Conservación de los Recursos Naturales</li>
+            <li data-id="15" data-pide="8">Geografía Urbana y Rural</li>
+            <li data-id="16" data-pide="10 11">Metodología de la investigación geográfica</li>
+            <li data-id="17" data-pide="1">Práctica Profesional</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <h2 id="geografia">Licenciatura en Geografía</h2>
+    <p>Cinco años más opciones de seminario sin año fijo, Facultad de Humanidades y Ciencias Sociales. El bloque inferior se acomoda a todo el ancho sin líneas.</p>
+    <div class="ext-muestra-bloque">
+      <div class="plan-red" data-detalle="https://vistas.dztw.unp.edu.ar/planes-estudio/planes.html#licenciatura-en-geografia/{id}">
+        <section class="plan-red__anio">
+          <h3><span class="solo-lector">Año </span>1</h3>
+          <ul>
+            <li data-id="1" data-pide="">Introducción a la Geografía</li>
+            <li data-id="2" data-pide="">Ambiente Natural I</li>
+            <li data-id="3" data-pide="">Sociología</li>
+            <li data-id="4" data-pide="">Introducción a la Historia</li>
+            <li data-id="5" data-pide="">Sistema de información Territorial</li>
+            <li data-id="6" data-pide="">Cartografía</li>
+          </ul>
+        </section>
+        <section class="plan-red__anio">
+          <h3><span class="solo-lector">Año </span>2</h3>
+          <ul>
+            <li data-id="7" data-pide="1">Ambiente Natural II</li>
+            <li data-id="8" data-pide="1">Geografía Humana</li>
+            <li data-id="9" data-pide="1">Fotointerpretación y Teledetección</li>
+            <li data-id="10" data-pide="1 2">Ambiente Natural III</li>
+            <li data-id="11" data-pide="8">Geografía Urbana y Rural</li>
+            <li data-id="12" data-pide="8">Geografía Económica General</li>
+          </ul>
+        </section>
+        <section class="plan-red__anio">
+          <h3><span class="solo-lector">Año </span>3</h3>
+          <ul>
+            <li data-id="13" data-pide="10">Geografía Física Argentina</li>
+            <li data-id="14" data-pide="8 10">Metodología de la Investigación Geográfica I</li>
+            <li data-id="15" data-pide="8">Geografía Política</li>
+            <li data-id="16" data-pide="10 11 12">Geografía Del Espacio Mundial</li>
+            <li data-id="17" data-pide="10 11 12">Geografía del Espacio Americano</li>
+            <li data-id="18" data-pide="">Estadística</li>
+          </ul>
+        </section>
+        <section class="plan-red__anio">
+          <h3><span class="solo-lector">Año </span>4</h3>
+          <ul>
+            <li data-id="19" data-pide="11 12 13">Geografía Económica Argentina</li>
+            <li data-id="20" data-pide="4">Historia Americana y Argentina</li>
+            <li data-id="21" data-pide="">Epistemología</li>
+            <li data-id="22" data-pide="12 17">Geografía Regional Argentina</li>
+            <li data-id="23" data-pide="14">Seminario: Geografía de la Patagonia</li>
+            <li data-id="24" data-pide="14">Metodología de la Investigación Geográfica II</li>
+          </ul>
+        </section>
+        <section class="plan-red__anio">
+          <h3><span class="solo-lector">Año </span>5</h3>
+          <ul>
+            <li data-id="25" data-pide="14 22">Seminario I</li>
+            <li data-id="26" data-pide="14 22">Seminario II</li>
+            <li data-id="27" data-pide="18 22">Tesis de Grado</li>
+          </ul>
+        </section>
+        <section class="plan-red__anio plan-red__anio--sin">
+          <h3>Sin año fijo</h3>
+          <ul>
+            <li data-id="percepcion-y-comportamiento-territorial" data-pide="">Percepción y comportamiento territorial</li>
+            <li data-id="planeamiento-y-gestion" data-pide="">Planeamiento y Gestión</li>
+            <li data-id="ordenamiento-territorial" data-pide="">Ordenamiento Territorial</li>
+            <li data-id="uso-y-conservacion-de-los-recursos" data-pide="">Uso y Conservación de los Recursos</li>
+            <li data-id="geografia-de-los-riesgos-naturales" data-pide="">Geografía de los Riesgos Naturales</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <section class="ext-muestra-uso" aria-labelledby="t-como-se-usa">
+      <h2 id="t-como-se-usa">Cómo se usa</h2>
+      <p>Se carga después de <code>unpsjb.css</code>. Los datos se escriben una sola vez en el HTML; si el plan se agrega después, se llama a <code>window.unpsjbPlanRed.iniciar(elemento)</code>.</p>
+      <pre class="ext-muestra-codigo" tabindex="0" role="region" aria-label="Código de ejemplo del plan en red"><code>&lt;link rel="stylesheet" href="../sistema/unpsjb.css"&gt;
+&lt;link rel="stylesheet" href="../sistema/unpsjb-plan-red.css"&gt;
+&lt;script src="../sistema/unpsjb-plan-red.js" defer&gt;&lt;/script&gt;
+
+&lt;div class="plan-red" data-detalle="https://vistas.dztw.unp.edu.ar/planes-estudio/planes.html#mi-carrera/{id}" data-elegida="M03"&gt;
+  &lt;section class="plan-red__anio"&gt;
+    &lt;h3&gt;&lt;span class="solo-lector"&gt;Año &lt;/span&gt;1&lt;/h3&gt;
+    &lt;ul&gt;
+      &lt;li data-id="M01" data-pide=""&gt;Introducción&lt;/li&gt;
+      &lt;li data-id="M02" data-pide="M01"&gt;Taller I&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+  &lt;section class="plan-red__anio"&gt;
+    &lt;h3&gt;&lt;span class="solo-lector"&gt;Año &lt;/span&gt;2&lt;/h3&gt;
+    &lt;ul&gt;
+      &lt;li data-id="M03" data-pide="M02"&gt;Taller II&lt;/li&gt;
+      &lt;li data-id="M04" data-pide="" data-pide-texto="Pide tener 10 materias aprobadas."&gt;Práctica&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+  &lt;section class="plan-red__anio plan-red__anio--sin"&gt;
+    &lt;h3&gt;Sin año fijo&lt;/h3&gt;
+    &lt;ul&gt;
+      &lt;li data-id="OPT1" data-pide="M01"&gt;Optativa I&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <footer class="pie">
+      <p>© 2026 UNPSJB - Soporte Informático, Delegación Trelew</p>
+      <div class="pie__derecha">
+        <div class="selector-tema">
+          <span aria-hidden="true">Tema</span>
+          <fieldset class="segmentado segmentado--compacto">
+            <legend class="solo-lector">Tema</legend>
+            <label><input type="radio" name="tema" value="auto" checked> Automático</label>
+            <label><input type="radio" name="tema" value="claro"> Claro</label>
+            <label><input type="radio" name="tema" value="oscuro"> Oscuro</label>
+          </fieldset>
+        </div>
+        <span>v0.4.11</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const html = document.documentElement;
+    let guardado = null;
+    try { guardado = localStorage.getItem('unpsjb-tema'); } catch (e) {}
+    document.querySelectorAll('input[name="tema"]').forEach(r => {
+      r.checked = r.value === (guardado === 'claro' || guardado === 'oscuro' ? guardado : 'auto');
+      r.onchange = () => {
+        try {
+          if (r.value === 'auto') { delete html.dataset.tema; localStorage.removeItem('unpsjb-tema'); }
+          else { html.dataset.tema = r.value; localStorage.setItem('unpsjb-tema', r.value); }
+        } catch (e) { if (r.value !== 'auto') html.dataset.tema = r.value; }
+      };
+    });
+  </script>
+</body>
+</html>

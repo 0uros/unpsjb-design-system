@@ -1,0 +1,279 @@
+/* ==========================================================================
+   unpsjb-plan-red.css — Módulo de plan en red (sin número todavía)
+   Sistema de Diseño Digital UNPSJB.
+
+   Se carga DESPUÉS de unpsjb.css y va junto con unpsjb-plan-red.js.
+   Muestra el plan de estudios de una carrera en columnas por año y, al tocar
+   una materia, enciende el camino de materias previas. Sin JavaScript queda
+   una lista ordenada por año. Ejemplo: muestra-plan-red.html.
+
+   Todos los colores salen de las variables declaradas al principio de
+   .plan-red: cada carrera puede cambiar la paleta sin tocar el resto.
+
+   Piezas
+   1. Caja y variables de color (.plan-red)
+   2. Años, materias y bloque sin año fijo (.plan-red__anio, .plan-red__mat)
+   3. Barra de estado (.plan-red__estado)
+   4. Pantalla ancha: columnas y líneas (.plan-red__cols, .plan-red__lineas)
+   5. Impresión y alto contraste
+   ========================================================================== */
+
+/* 1. Caja y variables de color --------------------------------------------- */
+.plan-red {
+  --plan-red-fondo: #0f2438;
+  --plan-red-texto: #ffffff;
+  --plan-red-borde: #2367b0;
+  --plan-red-apagada: #7fadde;
+  --plan-red-linea: #2367b0;
+  --plan-red-camino: #7fadde;
+  --plan-red-camino-texto: #0f2438;
+  --plan-red-camino-linea: #b3cdea;
+  --plan-red-elegida: #ffffff;
+  --plan-red-elegida-texto: #0f2438;
+  --plan-red-numero: #7fadde;
+  --plan-red-enlace: #b3cdea;
+
+  --_pad: clamp(var(--espacio-4), 3vw, var(--espacio-8));
+  display: flex;
+  flex-direction: column;
+  padding: var(--_pad);
+  background: var(--plan-red-fondo);
+  color: var(--plan-red-texto);
+  border: 1px solid var(--color-borde-oscuro);
+  border-radius: var(--radio-contenedor);
+}
+
+/* 2. Años, materias y bloque sin año fijo ---------------------------------- */
+.plan-red__lienzo { position: relative; }
+.plan-red__lineas { display: none; }
+.plan-red__cols {
+  display: grid;
+  gap: var(--espacio-8);
+  position: relative;
+  z-index: var(--capa-contenido);
+}
+
+.plan-red__anio { min-width: 0; }
+.plan-red > .plan-red__anio + .plan-red__anio { margin-top: var(--espacio-8); }
+.plan-red__anio > h3 {
+  margin: 0 0 var(--espacio-3);
+  font: 800 clamp(2.5rem, 1.8rem + 2vw, 3.75rem)/1 var(--fuente-titulo);
+  letter-spacing: -0.04em;
+  color: var(--plan-red-numero);
+}
+.plan-red__anio ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plan-red__anio li {
+  color: var(--plan-red-apagada);
+  font: 400 0.9375rem/1.35 var(--fuente-texto);
+}
+
+.plan-red__anio--sin {
+  margin-top: var(--espacio-8);
+  padding-top: var(--espacio-6);
+  border-top: 1px solid var(--plan-red-borde);
+}
+.plan-red__anio--sin > h3 {
+  font: var(--texto-titulo-3);
+  letter-spacing: 0;
+  color: var(--plan-red-numero);
+}
+.plan-red__anio--sin ul {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.plan-red__anio--sin li { max-width: 100%; }
+
+.plan-red__mat {
+  display: block;
+  width: 100%;
+  min-height: var(--alto-control);
+  padding: 10px 12px;
+  border: 1px solid var(--plan-red-borde);
+  border-radius: var(--radio-control);
+  background: var(--plan-red-fondo);
+  color: var(--plan-red-apagada);
+  font: 400 0.9375rem/1.3 var(--fuente-texto);
+  text-align: left;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  cursor: pointer;
+  scroll-margin-bottom: 5rem;
+  transition: background-color var(--duracion-rapida) var(--curva),
+              color var(--duracion-rapida) var(--curva),
+              border-color var(--duracion-rapida) var(--curva);
+}
+.plan-red__anio--sin .plan-red__mat { width: auto; max-width: 100%; }
+.plan-red__mat:hover {
+  border-color: var(--plan-red-apagada);
+  color: var(--plan-red-texto);
+}
+.plan-red__mat[data-estado="camino"] {
+  background: var(--plan-red-camino);
+  border-color: var(--plan-red-camino);
+  color: var(--plan-red-camino-texto);
+  font-weight: 700;
+}
+.plan-red__mat[data-estado="camino"]:hover {
+  border-color: var(--plan-red-camino-texto);
+}
+.plan-red__mat[aria-pressed="true"] {
+  background: var(--plan-red-elegida);
+  border-color: var(--plan-red-elegida);
+  color: var(--plan-red-elegida-texto);
+  font-weight: 700;
+}
+
+/* 3. Barra de estado ------------------------------------------------------- */
+/* En el DOM va después del plan para que position: sticky; bottom: 0 la pegue
+   al borde inferior al recorrer y la deje suelta debajo de la última materia. */
+.plan-red__estado {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--capa-resalte);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--espacio-1) var(--espacio-6);
+  margin: var(--espacio-6) calc(var(--_pad) * -1) calc(var(--_pad) * -1);
+  padding: var(--espacio-4) var(--_pad);
+  background: var(--plan-red-fondo);
+  border-block: 1px solid var(--plan-red-borde);
+  border-radius: 0 0 var(--radio-contenedor) var(--radio-contenedor);
+  font: 700 1.0625rem/1.4 var(--fuente-texto);
+  color: var(--plan-red-texto);
+}
+.plan-red__estado p { margin: 0; max-width: none; }
+.plan-red__estado a { color: var(--plan-red-enlace); font-weight: 400; }
+.plan-red__estado a:hover { color: var(--plan-red-texto); }
+
+/* 4. Pantalla ancha: columnas y líneas ------------------------------------- */
+@media (min-width: 1024px) {
+  .plan-red__estado {
+    order: -1;
+    position: static;
+    margin: 0 0 var(--espacio-6);
+    padding: 0 0 var(--espacio-4);
+    border-top: 0;
+    border-bottom: 1px solid var(--plan-red-borde);
+    border-radius: 0;
+    font-size: 1.1875rem;
+  }
+  .plan-red__cols {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: clamp(28px, 3vw, 44px);
+    align-items: start;
+  }
+  /* Con pocos años las columnas no se estiran a todo el ancho */
+  .plan-red__cols:has(> :only-child) { max-width: 20rem; }
+  .plan-red__cols:has(> :nth-child(2):last-child) { max-width: 44rem; gap: clamp(32px, 4vw, 56px); }
+  .plan-red__cols:has(> :nth-child(3):last-child) { max-width: 62rem; }
+
+  .plan-red__lineas {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .plan-red__lineas path {
+    fill: none;
+    stroke: var(--plan-red-linea);
+    stroke-width: 1.1;
+    stroke-opacity: 0.45;
+  }
+  .plan-red__lineas path.plan-red__linea--camino {
+    stroke: var(--plan-red-camino-linea);
+    stroke-width: 2.25;
+    stroke-opacity: 0.95;
+  }
+  /* Planes densos (>40 líneas encendidas): las indirectas se afinan para dejar ver las directas */
+  .plan-red--denso .plan-red__lineas path { stroke-opacity: 0.25; }
+  .plan-red--denso .plan-red__lineas path.plan-red__linea--camino {
+    stroke-width: 1.25;
+    stroke-opacity: 0.35;
+  }
+  .plan-red--denso .plan-red__lineas path.plan-red__linea--directa {
+    stroke-width: 2.25;
+    stroke-opacity: 0.95;
+  }
+}
+
+@media (min-width: 1024px) and (pointer: fine) {
+  .plan-red__mat {
+    min-height: 0;
+    padding: 8px 10px;
+    font-size: 0.875rem;
+    scroll-margin-bottom: 0;
+  }
+}
+@media (min-width: 1280px) and (pointer: fine) {
+  .plan-red__mat { padding: 9px 12px; font-size: 0.9375rem; }
+}
+
+/* 5. Impresión y alto contraste -------------------------------------------- */
+@media print {
+  .plan-red {
+    display: block;
+    padding: 0;
+    background: none;
+    color: var(--color-tinta);
+    border: 0;
+    border-radius: 0;
+  }
+  .plan-red__lineas, .plan-red__estado { display: none; }
+  .plan-red__cols { display: block; max-width: none; }
+  .plan-red__anio { break-inside: avoid; margin-top: var(--espacio-4); }
+  .plan-red__anio:first-child { margin-top: 0; }
+  .plan-red__anio > h3, .plan-red__anio--sin > h3 {
+    margin: 0 0 var(--espacio-2);
+    font: var(--texto-titulo-3);
+    letter-spacing: 0;
+    color: var(--color-tinta);
+  }
+  .plan-red__anio--sin {
+    margin-top: var(--espacio-4);
+    padding-top: var(--espacio-3);
+    border-top: 1px solid var(--color-linea);
+  }
+  .plan-red__anio ul, .plan-red__anio--sin ul {
+    display: block;
+    padding-left: var(--espacio-4);
+    list-style: disc;
+  }
+  .plan-red__anio li { color: var(--color-tinta); }
+  .plan-red__mat,
+  .plan-red__mat[data-estado="camino"],
+  .plan-red__mat[aria-pressed="true"] {
+    display: inline;
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-tinta);
+    font: var(--texto-base);
+    font-weight: 400;
+  }
+}
+
+@media (forced-colors: active) {
+  .plan-red__mat[data-estado="camino"] { border-width: 2px; }
+  .plan-red__mat[aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+  .plan-red__lineas path { stroke: CanvasText; }
+  .plan-red__lineas path.plan-red__linea--camino { stroke: Highlight; }
+}
