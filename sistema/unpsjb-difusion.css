@@ -1,0 +1,544 @@
+/* ==========================================================================
+   unpsjb-difusion.css — Módulo de difusión de carreras (sin número todavía)
+   Sistema de Diseño Digital UNPSJB.
+
+   Se carga DESPUÉS de unpsjb.css (y de unpsjb-plan-red.css si la página usa
+   la red del plan). Todo cuelga de <main id="contenido" class="difusion"> con
+   una paleta opcional en data-paleta ("meseta", "mar", "cables"; sin el
+   atributo queda la azul). La banda va afuera y el pie (.pie) no toma la
+   paleta. Ejemplo: muestras/muestra-difusion.html.
+
+   Piezas
+   1. Paletas, neutros derivados e integración con .plan-red (.difusion)
+   2. Base, franjas, títulos y botón (.dif-franja, .dif-titulo, .dif-bajada, .dif-boton)
+   3. Apertura y ventana con escudo (.dif-apertura, .dif-ventana)
+   4. Lo esencial (.dif-esencial)
+   5. Escalera de años (.dif-escalera)
+   6. Qué vas a poder hacer (.dif-hacer, .dif-hacer--letra)
+   7. Ingreso y etapas (.dif-ingreso, .dif-etapas)
+   8. Preguntas, contacto y créditos (.dif-preguntas, .dif-contacto, .dif-creditos)
+   9. Pantallas chicas y movimiento
+   10. Impresión y alto contraste
+   ========================================================================== */
+
+/* 1. Paletas y variables --------------------------------------------------- */
+.difusion {
+  --dif-hondo: #004992;
+  --dif-placa: #004992;
+  --dif-noche: #0f2438;
+  --dif-noche-texto: #c7d7ea;
+  --dif-vivo: #ffffff;
+  --dif-suave: #f3f6fa;
+  --dif-blanco: #ffffff;
+  --dif-negro: #000000;
+  --dif-tinta-oscura: #f4f1ee;
+  --dif-abierta-texto: #0f2438;
+  --dif-e1: #dbe7f4;
+  --dif-e2: #b3cdea;
+  --dif-e3: #7fadde;
+  --dif-e3-texto: #0f2438;
+  --dif-e4: #2367b0;
+  --dif-e5: #004992;
+  overflow-x: clip;
+}
+
+/* Meseta: la roca de Los Altares, la arena, el verde del valle y el mar */
+.difusion[data-paleta="meseta"] {
+  --dif-hondo: #862d18;
+  --dif-placa: #0f5960;
+  --dif-noche: #0e2c2e;
+  --dif-noche-texto: #d3e0dd;
+  --dif-vivo: #f0b39a;
+  --dif-suave: #f5eee8;
+  --dif-e1: #efdccd;
+  --dif-e2: #dfa98b;
+  --dif-e3: #b4512f;
+  --dif-e3-texto: #ffffff;
+  --dif-e4: #66682f;
+  --dif-e5: #0f5960;
+}
+
+/* Mar: el agua del golfo, el botón de oro y el violeta de las diatomeas */
+.difusion[data-paleta="mar"] {
+  --dif-hondo: #0a524e;
+  --dif-placa: #5b3169;
+  --dif-noche: #07292c;
+  --dif-noche-texto: #c5dfd9;
+  --dif-vivo: #f2d35c;
+  --dif-suave: #eaf3ef;
+  --dif-e1: #e2d2e8;
+  --dif-e2: #f2d35c;
+  --dif-e3: #8fbf7a;
+  --dif-e3-texto: #07292c;
+  --dif-e4: #1d7a70;
+  --dif-e5: #0a3f4a;
+}
+
+/* Cables: grafito neutro; el color entra recién en el plan, uno por año */
+.difusion[data-paleta="cables"] {
+  --dif-hondo: #26292e;
+  --dif-placa: #26292e;
+  --dif-noche: #1b1d21;
+  --dif-noche-texto: #d5d8dc;
+  --dif-vivo: #f4d35e;
+  --dif-suave: #f1f2f3;
+  --dif-e1: #dfe2e6;
+  --dif-e2: #b9bec5;
+  --dif-e3: #8b929b;
+  --dif-e3-texto: #1b1d21;
+  --dif-e4: #4f555d;
+  --dif-e5: #26292e;
+  --dif-anio-1: #ff9d8a;
+  --dif-anio-2: #f4d35e;
+  --dif-anio-3: #93d98b;
+  --dif-anio-4: #63d2cb;
+  --dif-anio-5: #d9b3f5;
+}
+
+/* Neutros derivados de la paleta; en navegadores viejos quedan los del sistema */
+@supports (color: light-dark(black, white)) {
+  @media screen {
+    :where(.difusion[data-paleta] > :not(.pie)) {
+      --color-fondo: light-dark(var(--dif-suave), color-mix(in oklab, var(--dif-noche) 76%, var(--dif-negro)));
+      --color-panel: light-dark(var(--dif-blanco), color-mix(in oklab, var(--dif-noche) 95%, var(--dif-blanco)));
+      --color-linea: light-dark(color-mix(in oklab, var(--dif-noche) 16%, var(--dif-blanco)), color-mix(in oklab, var(--dif-noche) 74%, var(--dif-blanco)));
+      --color-tinta: light-dark(var(--dif-noche), var(--dif-tinta-oscura));
+      --color-tinta-2: light-dark(color-mix(in oklab, var(--dif-noche) 76%, var(--dif-blanco)), var(--dif-noche-texto));
+      --color-primario-texto: light-dark(var(--dif-hondo), var(--dif-vivo));
+    }
+  }
+}
+
+/* La red del plan toma la paleta de la carrera */
+.difusion .plan-red {
+  --plan-red-fondo: var(--dif-noche);
+  --plan-red-texto: var(--dif-blanco);
+  --plan-red-borde: color-mix(in oklab, var(--dif-noche) 68%, var(--dif-blanco));
+  --plan-red-apagada: var(--dif-noche-texto);
+  --plan-red-linea: var(--plan-red-borde);
+  --plan-red-camino: var(--dif-vivo);
+  --plan-red-camino-texto: var(--dif-noche);
+  --plan-red-camino-linea: var(--dif-vivo);
+  --plan-red-elegida: var(--dif-blanco);
+  --plan-red-elegida-texto: var(--dif-noche);
+  --plan-red-numero: var(--dif-noche-texto);
+  --plan-red-enlace: var(--dif-noche-texto);
+  --plan-red-anio-1: var(--dif-anio-1);
+  --plan-red-anio-2: var(--dif-anio-2);
+  --plan-red-anio-3: var(--dif-anio-3);
+  --plan-red-anio-4: var(--dif-anio-4);
+  --plan-red-anio-5: var(--dif-anio-5);
+}
+
+/* 2. Base, franjas, títulos y botón ---------------------------------------- */
+.difusion > .pie.pie--oscuro { margin-top: 0; }
+
+.dif-titulo {
+  max-width: 20ch;
+  margin: 0;
+  font: 800 clamp(2rem, 1.35rem + 2.5vw, 3.5rem)/1.15 var(--fuente-titulo);
+  letter-spacing: -0.025em;
+}
+.dif-bajada {
+  max-width: 56ch;
+  margin: var(--espacio-4) 0 0;
+  font: 400 1.25rem/1.55 var(--fuente-texto);
+  color: var(--color-tinta-2);
+}
+.dif-franja {
+  padding-block: clamp(var(--espacio-16), 9vw, 128px);
+  color: var(--color-tinta);
+  background: var(--color-fondo);
+}
+.dif-franja--panel { background: var(--color-panel); }
+.dif-franja--noche {
+  background: var(--dif-noche);
+  color: var(--dif-blanco);
+  border-top: 1px solid var(--color-borde-oscuro);
+  --color-tinta: var(--dif-blanco);
+  --color-tinta-2: var(--dif-noche-texto);
+  --color-primario-texto: var(--dif-noche-texto);
+  --anillo-foco: 0 0 0 2px var(--color-acento);
+}
+.dif-franja--noche .dif-titulo { color: var(--dif-blanco); }
+.dif-franja--noche .dif-bajada { color: var(--dif-noche-texto); }
+.dif-franja--noche a:not(.boton):hover { color: var(--dif-blanco); }
+
+/* Adentro de --noche la red se funde con la franja, pero conserva --plan-red-aire
+   igual al margen del .contenedor para que la barra fija de celular llegue al borde */
+.dif-franja--noche .plan-red {
+  --plan-red-aire: var(--espacio-4);
+  margin-top: clamp(var(--espacio-6), 3vw, var(--espacio-12));
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.dif-franja--noche .plan-red + .dif-bajada { margin-top: var(--espacio-4); }
+@media (min-width: 768px) {
+  .dif-franja--noche .plan-red { --plan-red-aire: var(--espacio-8); }
+}
+@media screen and (max-width: 1023px) {
+  /* Aire arriba para que la barra fija de celular no tape el año 1 antes de scrollear */
+  .dif-franja--noche .plan-red__lienzo { padding-top: 8rem; }
+  .dif-franja--noche .plan-red__estado { margin-block: 0; border-radius: 0; }
+}
+@media screen and (min-width: 640px) and (max-width: 1023px) {
+  .dif-franja--noche .plan-red__lienzo { padding-top: 5rem; }
+}
+@media (min-width: 1024px) {
+  .dif-franja--noche .plan-red + .dif-bajada { margin-top: var(--espacio-8); }
+}
+
+.dif-boton { min-height: 56px; padding-inline: 28px; font-size: 1.125rem; }
+
+/* 3. Apertura y ventana con escudo ----------------------------------------- */
+.dif-apertura {
+  position: relative;
+  z-index: var(--capa-contenido);
+  color: var(--dif-blanco);
+  background: var(--dif-hondo);
+  --anillo-foco: 0 0 0 2px var(--color-acento);
+}
+.dif-apertura .contenedor {
+  display: grid;
+  align-items: center;
+  gap: var(--espacio-8);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  min-height: min(calc(100svh - 104px), 820px);
+}
+.dif-apertura__texto { padding-block: var(--espacio-16); }
+.dif-apertura h1 {
+  margin: 0;
+  color: inherit;
+  letter-spacing: -0.035em;
+  font: 800 clamp(2.625rem, 0.9rem + 5.4vw, 5.75rem)/var(--dif-interlineado, 1.05) var(--fuente-titulo);
+}
+.dif-apertura--largo h1 { font-size: clamp(2.125rem, 0.8rem + 3.9vw, 4.375rem); }
+.dif-apertura h1 span { display: block; }
+.dif-apertura__bajada {
+  max-width: 44ch;
+  margin: var(--espacio-6) 0 var(--espacio-8);
+  font: 400 clamp(1.125rem, 1rem + 0.5vw, 1.375rem)/1.5 var(--fuente-texto);
+}
+.dif-apertura__accion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-4) var(--espacio-6);
+  margin: 0;
+}
+.dif-apertura .dif-boton {
+  background: var(--dif-blanco);
+  color: var(--dif-hondo);
+  border-color: transparent;
+}
+.dif-apertura .dif-boton:hover {
+  background: color-mix(in oklab, var(--dif-blanco) 86%, var(--dif-hondo));
+}
+.dif-apertura__plazo { margin: 0; font-weight: 700; }
+
+/* La gaviota mide siempre el 54 % de la ventana: si tapa algo se acomoda la foto */
+.dif-ventana {
+  position: relative;
+  align-self: end;
+  justify-self: start;
+  width: 112%;
+  max-width: 680px;
+  margin-bottom: -128px;
+}
+.dif-ventana__foto {
+  position: relative;
+  aspect-ratio: 82.75 / 103.33;
+  overflow: hidden;
+  border-radius: 50% / 40.05%;
+  background: var(--dif-noche);
+}
+.dif-ventana__foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dif-ventana__gaviota {
+  position: absolute;
+  left: -12%;
+  top: 9%;
+  width: 54%;
+  height: auto;
+}
+
+/* 4. Lo esencial ----------------------------------------------------------- */
+.dif-esencial {
+  padding-block: clamp(56px, 7vw, 104px);
+  background: var(--color-fondo);
+}
+.dif-esencial p {
+  max-width: 21em;
+  margin: 0;
+  font: 700 clamp(1.5rem, 1.1rem + 1.7vw, 2.5rem)/1.28 var(--fuente-titulo);
+  letter-spacing: -0.02em;
+  color: var(--color-primario-texto);
+}
+@media (min-width: 900px) { .dif-esencial p { width: 56%; } }
+
+/* 5. Escalera de años ------------------------------------------------------ */
+.dif-escalera {
+  display: grid;
+  gap: var(--espacio-2);
+  margin: clamp(40px, 5vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dif-escalera > li {
+  padding: var(--espacio-6);
+  background: var(--dif-e5);
+  color: var(--dif-blanco);
+  border-radius: var(--radio-control);
+}
+.dif-escalera > li:nth-child(1) { --dif-paso: 0; background: var(--dif-e1); color: var(--dif-noche); }
+.dif-escalera > li:nth-child(2) { --dif-paso: 1; background: var(--dif-e2); color: var(--dif-noche); }
+.dif-escalera > li:nth-child(3) { --dif-paso: 2; background: var(--dif-e3); color: var(--dif-e3-texto); }
+.dif-escalera > li:nth-child(4) { --dif-paso: 3; background: var(--dif-e4); color: var(--dif-blanco); }
+.dif-escalera > li:nth-child(5) { --dif-paso: 4; background: var(--dif-e5); color: var(--dif-blanco); }
+.dif-escalera b {
+  display: block;
+  font: 800 clamp(3rem, 2rem + 2.6vw, 4.5rem)/1 var(--fuente-titulo);
+  letter-spacing: -0.04em;
+}
+.dif-escalera h3 {
+  margin: var(--espacio-3) 0 var(--espacio-2);
+  font: 700 1.375rem/1.25 var(--fuente-titulo);
+  color: inherit;
+}
+.dif-escalera p { margin: 0; }
+.dif-escalera p + p { margin-top: var(--espacio-4); font-weight: 700; }
+@media (min-width: 1024px) {
+  .dif-escalera {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    align-items: end;
+  }
+  .dif-escalera > li {
+    min-height: calc(260px + var(--dif-paso, 4) * 56px);
+    border-radius: var(--radio-control) var(--radio-control) 0 0;
+  }
+}
+
+/* 6. Qué vas a poder hacer ------------------------------------------------- */
+.dif-hacer { position: relative; }
+.dif-hacer__foto {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 46vw, 720px);
+  object-fit: cover;
+}
+.dif-hacer__placa {
+  padding: clamp(var(--espacio-8), 4vw, var(--espacio-16)) var(--espacio-4);
+  color: var(--dif-blanco);
+  background: var(--dif-placa);
+}
+.dif-hacer__placa .dif-titulo { max-width: 12ch; color: var(--dif-blanco); }
+.dif-hacer__placa ul {
+  margin: var(--espacio-6) 0 0;
+  padding: 0;
+  list-style: none;
+  font: 700 clamp(1.125rem, 1rem + 0.5vw, 1.375rem)/1.35 var(--fuente-texto);
+}
+.dif-hacer__placa li {
+  padding-block: var(--espacio-3);
+  border-top: 1px solid rgb(255 255 255 / 0.35);
+}
+@media (min-width: 900px) {
+  .dif-hacer__placa {
+    position: absolute;
+    right: max(var(--espacio-8), calc((100% - 1216px) / 2));
+    bottom: -64px;
+    width: min(460px, 42%);
+    padding: var(--espacio-12);
+    border-radius: var(--radio-control);
+  }
+}
+
+.dif-hacer--letra { background: var(--color-panel); color: var(--color-tinta); }
+.dif-hacer--letra .dif-titulo {
+  color: var(--color-tinta-2);
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  max-width: none;
+}
+.dif-hacer__lista {
+  margin: clamp(28px, 4vw, var(--espacio-12)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dif-hacer__lista li {
+  padding-block: clamp(var(--espacio-4), 2.4vw, 28px);
+  border-top: 6px solid var(--dif-raya, var(--color-linea));
+  font: 800 clamp(1.75rem, 0.85rem + 3.8vw, 4.5rem)/1.08 var(--fuente-titulo);
+  letter-spacing: -0.03em;
+}
+.dif-hacer__lista li:nth-child(5n+1) { --dif-raya: var(--dif-anio-1); }
+.dif-hacer__lista li:nth-child(5n+2) { --dif-raya: var(--dif-anio-2); }
+.dif-hacer__lista li:nth-child(5n+3) { --dif-raya: var(--dif-anio-3); }
+.dif-hacer__lista li:nth-child(5n+4) { --dif-raya: var(--dif-anio-4); }
+.dif-hacer__lista li:nth-child(5n+5) { --dif-raya: var(--dif-anio-5); }
+.dif-hacer__lista li:last-child {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+}
+
+/* 7. Ingreso y etapas ------------------------------------------------------ */
+/* Con placa saliente arriba hace falta más aire; sin ella alcanza el de .dif-franja */
+.dif-hacer:not(.dif-hacer--letra) + .dif-ingreso { padding-top: clamp(80px, 13vw, 176px); }
+.dif-etapas {
+  margin: clamp(var(--espacio-8), 4vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dif-etapas > li {
+  display: grid;
+  gap: var(--espacio-2) var(--espacio-8);
+  padding-block: clamp(var(--espacio-6), 3vw, 40px);
+  border-bottom: 1px solid var(--color-linea);
+}
+.dif-etapas time {
+  font: 800 clamp(1.75rem, 1.3rem + 1.7vw, 2.75rem)/1.1 var(--fuente-titulo);
+  letter-spacing: -0.03em;
+  color: var(--color-primario-texto);
+}
+.dif-etapas h3 { margin: 0 0 var(--espacio-1); font: 700 1.375rem/1.25 var(--fuente-titulo); }
+.dif-etapas p { max-width: 56ch; margin: 0; font: var(--texto-grande); color: var(--color-tinta-2); }
+.dif-etapas > .dif-etapas__abierta {
+  padding: clamp(var(--espacio-6), 4vw, 56px);
+  margin-inline: clamp(-56px, -4vw, calc(var(--espacio-4) * -1));
+  border: 0;
+  border-radius: var(--radio-control);
+  background: var(--color-acento);
+  --anillo-foco: 0 0 0 2px var(--dif-blanco), 0 0 0 4px var(--dif-abierta-texto);
+}
+.dif-etapas__abierta :is(time, h3, p) { color: var(--dif-abierta-texto); }
+.dif-etapas__abierta time { font-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.05; }
+.dif-etapas__abierta .dif-etapas__aca {
+  margin-bottom: var(--espacio-3);
+  font: 700 1.125rem/1.4 var(--fuente-texto);
+}
+.dif-etapas__abierta .dif-boton {
+  margin-top: var(--espacio-6);
+  color: var(--dif-blanco);
+  background: var(--dif-abierta-texto);
+  border-color: var(--dif-abierta-texto);
+}
+.dif-etapas__abierta .dif-boton:hover {
+  background: var(--dif-negro);
+  border-color: var(--dif-negro);
+}
+@media (min-width: 900px) {
+  .dif-etapas > li { grid-template-columns: 5fr 6fr; align-items: center; }
+}
+
+/* 8. Preguntas, contacto y créditos ---------------------------------------- */
+.dif-preguntas { display: grid; gap: var(--espacio-12); }
+.dif-preguntas .acordeon > summary { padding-block: 18px; font-size: 1.125rem; }
+.dif-preguntas__lista { margin-top: var(--espacio-8); }
+.dif-contacto { align-self: start; margin: 0; }
+.dif-contacto h3 { margin: 0 0 var(--espacio-3); font: 700 1.5rem/1.25 var(--fuente-titulo); }
+.dif-contacto p { margin: 0 0 var(--espacio-3); font: var(--texto-grande); }
+@media (min-width: 1024px) {
+  .dif-preguntas { grid-template-columns: 7fr 4fr; gap: 96px; }
+  .dif-contacto { padding-top: 88px; }
+}
+.pie .dif-creditos {
+  flex-basis: 100%;
+  grid-column: 1 / -1;
+  max-width: none;
+  margin: 0;
+  padding-bottom: var(--espacio-6);
+  font: var(--texto-detalle);
+}
+
+/* 9. Pantallas chicas y movimiento ----------------------------------------- */
+/* En pantallas medianas la columna del texto es angosta: la gaviota se corre para no taparlo */
+@media (min-width: 900px) and (max-width: 1319px) {
+  .dif-ventana__gaviota { left: -2%; }
+}
+@media (max-width: 899px) {
+  .dif-apertura .contenedor { grid-template-columns: 1fr; gap: 0; min-height: 0; }
+  .dif-apertura__texto { padding-block: var(--espacio-12) var(--espacio-8); }
+  .dif-ventana { justify-self: center; width: min(78%, 400px); margin-bottom: -72px; }
+  .dif-esencial { padding-top: 120px; }
+}
+@media (max-width: 639px) {
+  .dif-apertura .dif-boton { width: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.difusion) { scroll-behavior: smooth; }
+  .dif-ventana__foto img { animation: dif-abrir 900ms 350ms var(--curva) backwards; }
+  .dif-ventana__gaviota { animation: dif-volar 1250ms var(--curva) backwards; }
+  @keyframes dif-abrir { from { opacity: 0; transform: scale(1.12); } }
+  @keyframes dif-volar { from { transform: translate(-38%, 46%) scale(0.86); } }
+}
+
+/* 10. Impresión y alto contraste ------------------------------------------- */
+@media print {
+  .dif-ventana, .dif-hacer__foto { display: none; }
+  .dif-apertura { background: none; color: var(--dif-negro); }
+  .dif-apertura .contenedor { display: block; min-height: 0; }
+  .dif-apertura__texto { padding-block: var(--espacio-4); }
+  .dif-franja, .dif-esencial, .dif-hacer--letra,
+  .dif-hacer:not(.dif-hacer--letra) + .dif-ingreso {
+    padding-block: var(--espacio-4);
+    background: none;
+    color: var(--dif-negro);
+    border: 0;
+  }
+  .dif-franja--noche {
+    --color-tinta: var(--dif-negro);
+    --color-tinta-2: var(--dif-negro);
+    --color-primario-texto: var(--color-primario);
+  }
+  .dif-franja--noche .dif-titulo,
+  .dif-franja--noche .dif-bajada,
+  .dif-esencial p,
+  .dif-etapas time { color: var(--dif-negro); }
+  .dif-esencial p { width: auto; }
+  .dif-escalera { display: block; }
+  .dif-escalera > li:nth-child(n) { /* nth-child(n) para ganarle al color de cada escalón */
+    min-height: 0;
+    margin-top: var(--espacio-3);
+    padding: var(--espacio-3);
+    background: none;
+    color: var(--dif-negro);
+    border: 1px solid var(--color-linea);
+    break-inside: avoid;
+  }
+  .dif-hacer__placa {
+    position: static;
+    width: auto;
+    padding: var(--espacio-4) 0;
+    background: none;
+    color: var(--dif-negro);
+  }
+  .dif-hacer__placa .dif-titulo { color: var(--dif-negro); }
+  .dif-hacer__placa li { border-top-color: var(--color-linea); }
+  .dif-hacer__lista li {
+    padding-block: var(--espacio-2);
+    border-top: 2px solid var(--color-linea);
+    font-size: 1.5rem;
+  }
+  .dif-etapas > li { padding-block: var(--espacio-3); break-inside: avoid; }
+  .dif-etapas > .dif-etapas__abierta {
+    margin-inline: 0;
+    padding: var(--espacio-4);
+    background: none;
+    border: 2px solid var(--color-acento);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .dif-etapas__abierta :is(time, h3, p) { color: var(--dif-negro); }
+  .dif-preguntas { display: block; }
+  .dif-contacto { padding-top: var(--espacio-6); break-inside: avoid; }
+}
+
+@media (forced-colors: active) {
+  .dif-etapas > .dif-etapas__abierta { border: 2px solid Highlight; }
+  .dif-escalera > li { border: 1px solid CanvasText; }
+}

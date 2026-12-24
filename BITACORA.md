@@ -1254,3 +1254,21 @@ Sin número de sesión. El usuario eligió entre tres variantes en el sitio de v
 - **La etiqueta la pone un script,** no CSS: en CSS no se cierra con `Esc` y la recortan los contenedores con scroll. La demora es la del globo de ayuda (800ms).
 - **`unpsjb-copiar.js` es nuevo:** la muestra traía sus scripts en la página, pero copiar, el respaldo, el toast y la etiqueta no conviene repetirlos en cada herramienta.
 - Probado en el navegador: mouse, teclado, `Esc`, clic repetido, copia que falla, dentro de un modal y a 360px. Falta probarlo con lector de pantalla y en un celular real.
+
+## 2026-12-24 — Páginas de difusión, de consulta y plan en red (rama `difusion`)
+
+Sin número de sesión ni de versión. El usuario: las reglas, en páginas públicas, "lo hacen demasiado boring". Se armó primero una maqueta con tres carreras reales de Trelew (repo `maqueta-difusion`, publicada en el sitio de vistas) y de ahí salieron las reglas. Él aprobó el plan de 11 pasos.
+
+- **Color:** la primera versión era toda azul ("algo no me cierra"). Eligió que toda la página lleve la paleta de la carrera, con la banda y el pie siempre azules.
+- **Paletas descartadas:** morado con verde, coirón y flamenco, todas para Sistemas. Quedó `cables`: gris, con el color solo en el plan y en la lista de "Qué vas a poder hacer".
+- **Apertura:** se descartó el dibujo de nodos y líneas en la ventana ("no tiene mucho sentido para mí"). Va siempre una foto, con la gaviota grande y del mismo tamaño en todas.
+- **Un gris más claro en la apertura de Sistemas** (`#4a4f57`) se probó y no va: las puntas grises de las alas se perdían.
+- **Cambia la 17.E de la 0.4.9:** el orden de una página de difusión pasa a la 17.F, sin "En números" ni la franja que repetía el botón.
+- **Probado** en Chrome sin ventana: la muestra de 320 a 1440px, claro y oscuro, con las cuatro paletas; las tres carreras de la maqueta; la escalera de 2 a 5 años, y el plan en red con los 25 planes que tienen correlativas. Sin fallas de axe ni scroll horizontal.
+
+Pendientes:
+- [ ] Que quien maneje la marca apruebe la apertura con el escudo. Hasta entonces no va en páginas reales (17.F).
+- [ ] Que alguien de cada carrera revise los textos.
+- [ ] Probar en un celular real, en Firefox y Safari, y con lector de pantalla.
+- [ ] Pasar la página de planes de estudio a la pieza del sistema, en un cambio aparte.
+- [ ] Si el PR de los chequeos se une antes: sumar ahí los colores de `unpsjb-difusion.css` y las cifras de contraste de la 17.F.

@@ -184,7 +184,7 @@ Este documento es la única fuente de verdad para el diseño de interfaz (UI), l
 | 14. Gobernanza | `diseno/14-gobernanza.md` | se cambia el sistema: versiones, quién decide, estilos propios de una herramienta, revisión de una pantalla |
 | 15. Gráficos e indicadores | `diseno/15-graficos.md` | hay un gráfico o un indicador |
 | 16. Agenda de aulas y visor de cámaras | `diseno/16-agenda-y-camaras.md` | se usa el módulo de agenda o el de video |
-| 17. Páginas de entrada y públicas | `diseno/17-paginas-publicas.md` | es el portal del wifi, el portal de la Delegación, la página de inicio de una cuenta o una página de difusión |
+| 17. Páginas de entrada y públicas | `diseno/17-paginas-publicas.md` | es el portal del wifi, el portal de la Delegación, la página de inicio de una cuenta, una página de consulta abierta (planes, agenda) o una de difusión (una carrera, el ingreso) |
 | 18. Documentos e impresión | `diseno/18-documentos.md` | se arma un documento, un certificado o una planilla para imprimir |
 | 19. Mesa de ayuda | `diseno/19-mesa-de-ayuda.md` | hay solicitudes con historial y respuestas |
 | 20. Cartelera | `diseno/20-cartelera.md` | es una pantalla para una tele |
@@ -220,7 +220,7 @@ El sistema se distribuye como **una hoja de estilos central** (`unpsjb.css`) alo
 
 Toda herramienta, sea HTML o React, usa esta hoja. Así se ven iguales y un cambio de diseño se hace en un solo lugar.
 
-Las piezas grandes que usan pocas herramientas van en **módulos**: hojas aparte que se cargan después de la central y usan sus tokens (sección 16). Hoy hay siete: agenda de aulas, visor de cámaras, documentos e impresión, gráficos de líneas, mesa de ayuda, cartelera y planos.
+Las piezas grandes que usan pocas herramientas van en **módulos**: hojas aparte que se cargan después de la central y usan sus tokens (sección 16). Hoy hay nueve: agenda de aulas, visor de cámaras, documentos e impresión, gráficos de líneas, mesa de ayuda, cartelera, planos, plan en red y páginas de difusión.
 
 **Cómo se nombran las clases y las variables.** Todo el código va en español, para poder adivinar un nombre sin ir a buscarlo:
 
@@ -251,7 +251,8 @@ Regla práctica: si la herramienta empieza a necesitar más de una pantalla, o h
   - **Cada foto, 200 KB como máximo,** en `webp` o `avif`, y con el tamaño en que se muestra, no el de la cámara. Con `width` y `height` escritos, para que la página no salte al cargar.
   - **`loading="lazy"`** en toda foto que no se ve al entrar.
   - **La foto de apertura (17.E) va al revés:** sin `loading="lazy"`, con `fetchpriority="high"` y en dos anchos (`srcset` de 960 y 1600px), así el celular no baja la grande. Cada ancho respeta los 200 KB.
-  - **Las muestras usan dibujos de ejemplo,** no fotos: los genera `herramientas/fotos-ejemplo/generar.py` y pesan entre 1 y 6 KB. En una página real van fotos propias.
+  - **La foto de la ventana de una página de difusión (17.F)** va en un solo ancho, de 900px: nunca se muestra a más de 680.
+  - **Las muestras usan dibujos de ejemplo,** no fotos (menos `muestra-difusion.html`, que lleva una con licencia libre y su crédito): los genera `herramientas/fotos-ejemplo/generar.py` y pesan entre 1 y 6 KB. En una página real van fotos propias.
   - **Ningún video arranca solo** ni se descarga antes de que la persona lo pida: va una imagen con el botón de reproducir.
 
 ### D. PWA (aplicación instalable)
@@ -279,13 +280,15 @@ La UNPSJB usa también sistemas que no hacemos nosotros: SIU-Guaraní, Mapuche, 
 
 La pantalla típica se reparte así: **neutros teñidos ~85%, azul ~12%, naranja y semáforo ~3%.** Si una pantalla tiene más naranja que eso, algo está mal usado.
 
+**Las páginas de difusión no siguen este reparto** (17.F): la banda y el pie son azules, y en el medio manda una paleta elegida de una lista cerrada. Es la única clase de página que cambia los colores.
+
 ### B. Institucionales
 
 | Token | Valor | Uso |
 |---|---|---|
 | `primario` | `#004992` | La placa: banda del header, botones primarios, links, ítem seleccionado. |
 | `primario-hover` | `#003a75` | Hover y estado presionado de lo que es azul. |
-| `acento` | `#ff9900` | **"Estás acá":** marcador de la sección actual y anillo de foco. **Nada más.** Solo en marcas de 3 a 4px y bordes de foco. **Nunca** como texto sobre fondo claro (2.1:1), nunca como relleno de botones o áreas, nunca para advertencias. |
+| `acento` | `#ff9900` | **"Estás acá":** marcador de la sección actual y anillo de foco. **Nada más.** Solo en marcas de 3 a 4px y bordes de foco. **Nunca** como texto sobre fondo claro (2.1:1), nunca como relleno de botones o áreas, nunca para advertencias. **Una excepción:** en una página de difusión, la etapa del ingreso que está abierta (17.F). |
 
 ### C. Neutros teñidos (modo claro)
 
@@ -386,6 +389,15 @@ Contraste medido sobre `panel`; todos pasan 4.5:1, así que sirven también como
 - **Siempre con el nombre al lado.** El color ayuda a encontrar, el nombre dice qué es.
 - **El mismo tipo, el mismo color** en toda la herramienta (tabla, agenda, lista). Se fija en un solo lugar del código. En los **gráficos** no van estos colores, sino los de serie (3.I).
 - En CSS: la clase `.cat-N` define la variable `--cat`; cualquier componente toma el color con `var(--cat)`.
+- **Las facultades son la excepción:** en Trelew hay cinco, todas con nombre, y ninguna es "Otros". Usan los colores de serie (3.I), que son cinco y están medidos para daltonismo. Van solo en una franja o un cuadradito, siempre al lado del nombre, y cada facultad lleva **el mismo color en todas las herramientas:**
+
+| Facultad | Color |
+|---|---|
+| Ingeniería | `serie-1` azul |
+| Humanidades y Ciencias Sociales | `serie-2` oliva |
+| Ciencias Naturales y Ciencias de la Salud | `serie-3` violeta |
+| Ciencias Jurídicas | `serie-4` cian |
+| Ciencias Económicas | `serie-5` fucsia |
 
 ### I. Series de gráficos
 
@@ -446,8 +458,9 @@ La escala es fija (no cambia con el ancho de pantalla) y con saltos claros, para
 
 | Rol | Familia | Tamaño / peso / interlineado | Uso |
 |---|---|---|---|
-| `apertura` | Montserrat | 40px / 800 / 1.25, tracking −0.02em; 32px en celular | Solo el título de la foto de apertura (17.E), que hace de `titulo-1` en esa página. Es el único rol que cambia con el ancho. |
-| `titulo-1` | Montserrat | 32px / 800 / 1.25, tracking −0.015em | Título de la pantalla (uno por pantalla). Con `apertura`, los únicos roles en peso 800. |
+| `apertura` | Montserrat | 40px / 800 / 1.25, tracking −0.02em; 32px en celular | Solo el título de la foto de apertura (17.E), que hace de `titulo-1` en esa página. Con los títulos de difusión, los únicos que cambian con el ancho. |
+| títulos de difusión | Montserrat | Apertura: de 42 a 92px / 800 / 1.05. Sección: de 32 a 56px / 800 / 1.15 | Solo en páginas de difusión, con las clases de su módulo (17.F). |
+| `titulo-1` | Montserrat | 32px / 800 / 1.25, tracking −0.015em | Título de la pantalla (uno por pantalla). Con `apertura` y los de difusión, los únicos roles en peso 800. |
 | `cifra` | Atkinson | 28px / 700 / 1.25, cifras tabulares | Cifra destacada: el total de una tabla o el monto que se mira primero. Nunca párrafos ni varios por pantalla. |
 | `titulo-2` | Montserrat | 24px / 700 / 1.25, tracking −0.01em | Secciones principales. |
 | `titulo-3` | Montserrat | 19px / 700 / 1.3 | Títulos de paneles, modales y avisos destacados. |
@@ -465,7 +478,7 @@ La escala es fija (no cambia con el ancho de pantalla) y con saltos claros, para
 - **Números identificadores largos:** un CBU, un CUIT, un legajo o un número de trámite se lee de a grupos y se compara con otro. Van con cifras tabulares y la letra del sistema, nunca monoespaciada, y los grupos que conviene retener van en 700 (`.numero-enfasis`, 7.D). Dentro de un dato o un texto corrido, el 700 no se usa para destacar cualquier número; esta es la excepción acotada para retener grupos de dígitos.
 - **Títulos equilibrados:** `text-wrap: balance` en títulos, para que no quede una palabra sola en la última línea.
 - **Más aire arriba que abajo:** un título tiene el doble de espacio arriba (con lo anterior) que abajo (con lo suyo).
-- **Interlineado de títulos: 1.25 como mínimo.** Montserrat es ancha y alta; en 700–800, las tildes de las mayúsculas (Á, É, Ó) tocaban la línea de arriba con 1.15. Si un título largo no entra en una línea, se acorta el texto antes que achicar la letra.
+- **Interlineado de títulos: 1.25 como mínimo.** Montserrat es ancha y alta; en 700–800, las tildes de las mayúsculas (Á, É, Ó) tocaban la línea de arriba con 1.15. Si un título largo no entra en una línea, se acorta el texto antes que achicar la letra. Los títulos de difusión van más juntos, porque son mucho más grandes, y con su propia regla para las tildes (17.F).
 
 ## 5. Espacio, forma y movimiento
 
@@ -516,7 +529,7 @@ No hay sombras para crear jerarquía. **La única excepción es lo que flota sob
 
 ### E. Movimiento
 
-- El movimiento solo **responde a algo que hizo la persona**: abrir, cerrar, confirmar. No hay animaciones de entrada de secciones ni efectos al pasar el mouse por tarjetas. **La única excepción**: en las páginas públicas, una franja puede aparecer una vez al entrar en pantalla, en 240ms (`.aparece`, 17.E). Nunca en una herramienta de trabajo.
+- El movimiento solo **responde a algo que hizo la persona**: abrir, cerrar, confirmar. No hay animaciones de entrada de secciones ni efectos al pasar el mouse por tarjetas. **Dos excepciones**, nunca en una herramienta de trabajo: en la portada de un portal, una franja puede aparecer una vez al entrar en pantalla, en 240ms (`.aparece`, 17.E); en una página de difusión se anima la apertura, una vez al cargar y en menos de 1,3 segundos (17.F).
 - Duraciones: 120ms para cambios de color (hover), 180ms para aparecer o desaparecer (toasts, menús, modales). Curva: `cubic-bezier(0.2, 0, 0, 1)` (arranca rápido y frena suave).
 - Con `prefers-reduced-motion` se elimina todo desplazamiento; quedan solo los cambios de opacidad.
 
@@ -1055,6 +1068,7 @@ El logo de la UNPSJB Sede Trelew se aloja en el servidor de recursos de la Deleg
 | `logo-unpsjb-trelew-completo.svg` | **Usos grandes** (carteles, portadas, pantallas de bienvenida): el original sin cambios, con la foto de la gaviota y el texto curvo. | ~56KB |
 | `logo-unpsjb-trelew-una-tinta.svg` | **Impresión a una tinta**: óvalo, barra y "Sede Trelew" en negro; la gaviota entera en blanco, sin gris ni amarillo. Lo usa la hoja `.hoja--una-tinta` (sección 18). | ~3KB |
 | `marca-agua-unpsjb.svg` | **Marca de agua**: el óvalo en negro con la gaviota calada. No se muestra como imagen: `unpsjb.css` lo usa de máscara y le pone el color y la opacidad (17.E). | ~1KB |
+| `gaviota-unpsjb.svg` | **La gaviota sola**, para la apertura de las páginas de difusión (17.F). Es una propuesta: no va en páginas reales hasta que la apruebe quien maneja la marca. | ~1KB |
 
 - **Los colores del óvalo no se modifican:** el azul (`#347EBB`), el gris de las puntas y el amarillo del pico se tomaron de la foto original. Son parte de la marca, no colores de interfaz: no se usan en botones ni textos.
 - **De dónde sale la gaviota plana:** en el EPS la gaviota es una foto (JPEG en CMYK). `herramientas/logo/vectorizar.sh` la separa por color, borra el detalle y la vectoriza; el resultado queda guardado en `herramientas/logo/gaviota-plana.svg`. Solo hay que volver a correrlo si cambia el EPS (instala sus librerías de Python en `~/.cache/unpsjb-logo/`). `herramientas/logo/generar.sh` usa esa gaviota guardada y no necesita nada extra. **No se edita a mano:** si hay que afinar la forma, se ajusta `herramientas/logo/vectorizar.py` o se reemplaza por un dibujo hecho por un diseñador.
@@ -1173,7 +1187,7 @@ Las palabras son parte del diseño.
 |---|---|
 | Usar la banda azul del header como el único bloque grande de color. | Rellenar otras áreas con azul (encabezados de tabla, tarjetas destacadas). |
 | Poner las secciones en la sub-barra clara (o en el menú lateral). | Poner pestañas, buscadores o botones de pantalla sobre la banda azul. |
-| Usar el naranja solo para "estás acá" y el foco. | Usar el naranja como texto, relleno, decoración o advertencia. |
+| Usar el naranja solo para "estás acá" y el foco (y, en difusión, de fondo en la etapa de ingreso abierta). | Usar el naranja como texto, relleno, decoración o advertencia. |
 | Usar grises teñidos del azul (`tinta`, `linea`, `capa`). | Usar la paleta `slate` genérica o grises neutros. |
 | Separar con espacio y bordes finos. | Crear jerarquía con sombras, degradados, vidrio o brillos. |
 | Usar paneles solo cuando agrupan una unidad. | Armar la página como una grilla de tarjetas iguales o anidar tarjetas. |
@@ -1197,7 +1211,8 @@ Las palabras son parte del diseño.
 | Mostrar un solo registro como lista de resumen. | Armar una tabla de una fila o campos deshabilitados. |
 | Listar destinos como lista de accesos: nombre, una línea y una flecha o un botón. | Una grilla de tarjetas con ícono, o un logo y un color por trámite. |
 | En la portada de un portal, de 2 a 4 entradas por tarea, planas o todas con foto. | Carrusel, ventana al entrar o bloques con texto blanco sobre un color claro. |
-| Una sola foto de apertura, con la capa al 55%. En el portal, sin tapar toda la ventana; en una página de difusión, la primera pantalla entera (17.E). | Texto blanco sobre una foto sin capa, o dos fotos a la vista a la vez (una cortada debajo de la otra). |
+| Una sola foto de apertura, con la capa al 55%, sin tapar toda la ventana (17.E). | Texto blanco sobre una foto sin capa, o dos fotos a la vista a la vez (una cortada debajo de la otra). |
+| En difusión, una paleta de la lista, la misma base para todas las carreras y una sola sección propia (17.F). | Inventar un color por carrera, o mezclar dos paletas en una página. |
 | Marca de agua solo en una franja pública o en el pie oscuro, al 8% como máximo. | Marca de agua detrás de formularios, tablas, herramientas o documentos. |
 | Fotos de hasta 200 KB y páginas de hasta 1 MB. | Subir la foto como sale de la cámara, o un video que arranca solo. |
 | Globo de ayuda solo en formularios densos, desde un `(?)` junto al label, y etiqueta con el nombre en los botones de ícono. | Cualquier otro tooltip, o un globo como único lugar de un dato crítico. |
