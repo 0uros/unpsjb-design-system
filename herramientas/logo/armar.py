@@ -94,3 +94,7 @@ armar('sistema/assets/logo-unpsjb-trelew-una-tinta.svg', t, None, '#000000', tin
 # Marca de agua (nuevo, sin número todavía): el óvalo con la gaviota calada, en negro. No se muestra como imagen:
 # unpsjb.css lo usa de máscara (mask-image) y le pone el color y la opacidad del tema.
 armar('sistema/assets/marca-agua-unpsjb.svg', 'Universidad Nacional de la Patagonia San Juan Bosco', None, '#000000', forma='marca-agua')
+# La gaviota sola, recortada a su caja, para la apertura de las páginas de difusión (17.F). Decorativa: sin título
+svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 17 53 69">\n' + '\n'.join(gaviota) + '\n</svg>\n'
+open('sistema/assets/gaviota-unpsjb.svg', 'w').write(svg)
+print('sistema/assets/gaviota-unpsjb.svg', len(svg), 'bytes')
