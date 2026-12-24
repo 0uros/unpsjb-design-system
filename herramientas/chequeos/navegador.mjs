@@ -11,18 +11,21 @@ const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 const HORA = new Date('2026-10-13T10:30:00-03:00');
 export const ANCHOS = [1280, 390];
 export const TEMAS = ['light', 'dark'];
+const USOS = 12;      // trabajos por pestaña
 
 export const paginasDe = raiz => readdirSync(join(raiz, 'muestras')).filter(n => n.endsWith('.html')).sort();
 
-async function servir(raiz) {
+// `extras` son archivos que no están en raiz (dirección → contenido JS).
+async function servir(raiz, extras) {
   const base = await realpath(raiz);
   const servidor = createServer(async (req, res) => {
     try {
+      if (extras[req.url]) return res.writeHead(200, { 'content-type': 'text/javascript', 'cache-control': 'max-age=3600' }).end(extras[req.url]);
       // realpath: un enlace dentro de raiz tampoco puede sacar nada de afuera.
       const archivo = await realpath(resolve(base, '.' + decodeURIComponent(new URL(req.url, 'http://x').pathname)));
       if (!archivo.startsWith(base + sep)) throw new Error('afuera');
       const cuerpo = await readFile(archivo);
-      res.writeHead(200, { 'content-type': TIPOS[extname(archivo)] ?? 'application/octet-stream' }).end(cuerpo);
+      res.writeHead(200, { 'content-type': TIPOS[extname(archivo)] ?? 'application/octet-stream', 'cache-control': 'max-age=3600' }).end(cuerpo);
     } catch {
       res.writeHead(404).end();
     }
@@ -32,13 +35,14 @@ async function servir(raiz) {
 }
 
 /** Levanta un servidor por raíz y un Chrome, y cierra todo aunque algo falle. */
-export async function conNavegador(raices, hacer) {
+export async function conNavegador(raices, hacer, extras = {}) {
   if (!existsSync('/usr/bin/google-chrome')) throw new Error('Falta Google Chrome en /usr/bin/google-chrome: instalalo para correr este chequeo.');
   const servidores = [];
   let navegador;
   try {
-    for (const raiz of raices) servidores.push(await servir(raiz));
-    navegador = await chromium.launch({ channel: 'chrome', args: ['--disable-partial-raster', '--disable-skia-runtime-opts', '--force-color-profile=srgb'] });
+    for (const raiz of raices) servidores.push(await servir(raiz, extras));
+    navegador = await chromium.launch({ channel: 'chrome', args: ['--proxy-server=http://127.0.0.1:9',    // sin internet: lo de afuera va a un proxy que no existe
+      '--disable-partial-raster', '--disable-skia-runtime-opts', '--force-color-profile=srgb'] });
     return await hacer(navegador, servidores.map(s => `http://127.0.0.1:${s.address().port}`));
   } finally {
     await navegador?.close();
@@ -46,13 +50,24 @@ export async function conNavegador(raices, hacer) {
   }
 }
 
-export async function enParalelo(tareas, hacer, limite = 4) {
+// Cola de a 4; `hacer` puede agregar trabajos nuevos con `sumar`.
+async function enParalelo(tareas, hacer, limite = 4) {
   const cola = [...tareas];
-  await Promise.all(Array.from({ length: limite }, async () => { while (cola.length) await hacer(cola.shift()); }));
+  let activos = 0;
+  await new Promise((listo, mal) => {
+    const seguir = () => {
+      if (!cola.length && !activos) return listo();
+      while (activos < limite && cola.length) {
+        activos++;
+        hacer(cola.shift(), t => cola.push(t)).then(() => { activos--; seguir(); }, mal);
+      }
+    };
+    seguir();
+  });
 }
 
 /** Una pestaña con hora, zona, idioma fijos, sin animaciones y sin internet. */
-export async function abrirPagina(navegador, base, ruta, ancho) {
+export async function abrirPagina(navegador, base, ancho) {
   const contexto = await navegador.newContext({ viewport: { width: ancho, height: 800 }, locale: 'es-AR', timezoneId: 'America/Argentina/Buenos_Aires', reducedMotion: 'reduce', colorScheme: 'light' });
   const page = await contexto.newPage();
   const errores = new Set(), externos = new Set();
@@ -62,15 +77,19 @@ export async function abrirPagina(navegador, base, ruta, ancho) {
     localStorage.clear(); sessionStorage.clear();   // un borrador del editor no puede pasar de un estado al siguiente
     window.setInterval = () => 0;          // carteleras que rotan solas y cuentas regresivas
     window.print = () => {};
+    // Entrar a pantalla completa tarda lo que quiere: se guarda el pedido para esperarlo.
+    const completa = Element.prototype.requestFullscreen;
+    Element.prototype.requestFullscreen = function (o) { return (window.pedidoCompleta = completa.call(this, o).catch(() => {})); };
     addEventListener('submit', e => { if (e.target.method !== 'dialog') e.preventDefault(); }, true);
   });
-  await contexto.route('**/*', r => {
-    const url = r.request().url();
-    if (url.startsWith(base + '/')) return r.continue();
+  page.on('request', r => {
+    enVuelo++;
+    const url = r.url();
+    if (url.startsWith(base + '/') || /^(data|blob|about):/.test(url)) return;
     externos.add(url);
-    return r.abort();
+    // Sin su hoja o su script, lo que se revisa no es la página.
+    if (['stylesheet', 'script'].includes(r.resourceType())) errores.add(`CSS o JS externo bloqueado: ${url}`);
   });
-  page.on('request', () => enVuelo++);
   page.on('requestfinished', () => enVuelo--);
   page.on('requestfailed', () => enVuelo--);
   page.on('pageerror', e => errores.add(`error de JavaScript: ${e.message}`));
@@ -85,114 +104,197 @@ export async function abrirPagina(navegador, base, ruta, ancho) {
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     });
   };
-  const cargar = async () => {
+  const cargar = async ruta => {
     const r = await page.goto(`${base}/${ruta}`, { waitUntil: 'load' });
     if (!r?.ok()) errores.add(`no cargó: respuesta ${r?.status()}`);
     await page.addStyleTag({ content: '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}' });
     await quieta();
   };
-  return { page, errores, externos, cargar, quieta, cerrar: () => contexto.close() };
+  // La misma pestaña sirve para otra raíz y otro ancho.
+  const limpiar = async (otraBase, otroAncho) => {
+    base = otraBase; ancho = otroAncho;
+    errores.clear(); externos.clear(); enVuelo = 0;
+    await page.setViewportSize({ width: ancho, height: 800 });
+    await page.emulateMedia({ colorScheme: 'light' });
+  };
+  const siPide = () => enVuelo > 0 && quieta();
+  return { page, errores, externos, cargar, quieta, siPide, limpiar, cerrar: () => contexto.close() };
 }
 
 // ---- Estados abiertos ----------------------------------------------------
+// Un estado es lo que aparece al apretar algo. Se busca hasta dos niveles: lo de la página y
+// lo que recién se ve adentro de lo abierto (un details dentro de un modal, un submenú).
 
-// Corre dentro de la página. Da los disparadores visibles con un camino CSS que sirve tras recargar.
-function buscarDisparadores() {
+// Corre en la página antes que todo: caminos CSS, visibilidad y "¿apareció algo?".
+function ayudas() {
   const camino = el => {
     const partes = [];
     for (; el && el !== document.documentElement; el = el.parentElement) {
-      if (el.id) { partes.unshift('#' + CSS.escape(el.id)); return partes.join(' > '); }
+      if (el.id) return ['#' + CSS.escape(el.id), ...partes].join(' > ');
       let n = 1;
       for (let h = el; (h = h.previousElementSibling);) if (h.localName === el.localName) n++;
       partes.unshift(`${el.localName}:nth-of-type(${n})`);
     }
-    return 'html > ' + partes.join(' > ');
+    return ['html', ...partes].join(' > ');
   };
   const nombre = el => `${el.localName}${el.id ? '#' + el.id : el.classList[0] ? '.' + el.classList[0] : ''} "${(el.getAttribute('aria-label') || el.textContent).trim().replace(/\s+/g, ' ').slice(0, 30)}"`;
-  const visible = el => el.checkVisibility({ visibilityProperty: true }) && !el.disabled;
+  const visible = el => el.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+  // Firma de un elemento visible: etiqueta, texto propio e ícono. Volver a dibujar lo mismo no cambia nada.
+  const firma = el => `${el.localName}|${[...el.childNodes].filter(n => n.nodeType === 3).map(n => n.data.trim()).join(' ')}|${el.getAttribute('href') ?? ''}|${el.getAttribute('src') ?? ''}`;
+  const foto = () => {
+    const elementos = new Map(), cuenta = new Map();
+    for (const el of document.body.querySelectorAll('*')) {
+      if (!visible(el)) continue;
+      // Lo que solo oye el lector de pantalla (avisos demorados) no es algo que aparezca.
+      const r = el.getBoundingClientRect();
+      if (r.width <= 1 && r.height <= 1 && r.width + r.height) continue;
+      const f = firma(el);
+      elementos.set(el, f);
+      cuenta.set(f, (cuenta.get(f) ?? 0) + 1);
+    }
+    return { elementos, cuenta };
+  };
+  // Lo que se ve ahora y antes no. Vacío si solo se fue o cambió de lugar.
+  const aparecido = antes => {
+    const ahora = foto();
+    const mas = new Set([...ahora.cuenta].filter(([f, n]) => n > (antes.cuenta.get(f) ?? 0)).map(([f]) => f));
+    return [...ahora.elementos].filter(([el, f]) => mas.has(f) && antes.elementos.get(el) !== f).map(([el]) => el);
+  };
+  window.chq = { camino, nombre, visible, foto, aparecido };
+}
+
+// Los disparadores visibles. Los que no lo declaran (botones comunes) van aparte: hay que probarlos.
+function buscarDisparadores() {
+  const { camino, nombre, visible } = window.chq;
   const lista = [], vistos = new Set();
-  const sumar = (tipo, el) => { if (!vistos.has(el) && visible(el)) { vistos.add(el); lista.push({ tipo, camino: camino(el), nombre: nombre(el) }); } };
+  const sumar = (tipo, el) => { if (!vistos.has(el) && !el.disabled && visible(el)) { vistos.add(el); lista.push({ tipo, camino: camino(el), nombre: nombre(el) }); } };
 
   // Los <details> sueltos se abren todos juntos (una sola pasada); los de un grupo exclusivo, de a uno.
-  const cerrados = [...document.querySelectorAll('details:not([open])')];
+  const cerrados = [...document.querySelectorAll('details:not([open])')].filter(d => visible(d.querySelector(':scope > summary') ?? d));
   const sueltos = cerrados.filter(d => !d.name);
-  if (sueltos.length) lista.push({ tipo: 'details', nombre: `${sueltos.length} details`, cuantos: sueltos.length });
+  if (sueltos.length) lista.push({ tipo: 'details', caminos: sueltos.map(camino), camino: sueltos.map(camino).join(), nombre: `${sueltos.length} details`, cuantos: sueltos.length });
   for (const d of cerrados.filter(d => d.name)) lista.push({ tipo: 'detail', camino: camino(d), nombre: nombre(d.querySelector('summary') ?? d) });
 
   for (const el of document.querySelectorAll('[aria-haspopup]:not([aria-haspopup="false"]), [popovertarget], [aria-expanded="false"], .boton-ayuda, [role="combobox"]')) sumar('despliega', el);
   for (const el of document.querySelectorAll('[role="tab"][aria-selected="false"]')) sumar('pestaña', el);
-  // Botones de elegir (aulas, cámaras…): son decenas iguales, se prueba uno de cada clase.
+  // Botones de elegir (aulas, cámaras…): son decenas iguales, se prueba uno por clase y por lo que controla.
   const clases = new Set();
-  for (const el of document.querySelectorAll('[aria-pressed="false"]')) if (!clases.has(el.className) && visible(el)) { clases.add(el.className); sumar('elegido', el); }
-  return { lista, vistos: [...vistos].map(camino), dialogos: [...document.querySelectorAll('dialog')].map(d => d.id || camino(d)) };
-}
-
-// Aprieta cada botón restante y se queda con los que abren un <dialog>.
-function probarBotones(yaVistos) {
-  const saltear = new Set(yaVistos.map(c => document.querySelector(c)));
-  const camino = el => {
-    const partes = [];
-    for (; el && !el.id && el !== document.documentElement; el = el.parentElement) {
-      let n = 1;
-      for (let h = el; (h = h.previousElementSibling);) if (h.localName === el.localName) n++;
-      partes.unshift(`${el.localName}:nth-of-type(${n})`);
-    }
-    return [el?.id ? '#' + CSS.escape(el.id) : 'html', ...partes].join(' > ');
-  };
-  const hallados = [];
-  for (const b of [...document.querySelectorAll('button, input[type="button"], [role="button"]')]) {
-    if (saltear.has(b) || b.closest('dialog') || !b.checkVisibility() || b.disabled) continue;
-    const donde = camino(b);
-    b.click();
-    const abiertos = document.querySelectorAll('dialog[open]');
-    if (abiertos.length) hallados.push({ tipo: 'despliega', camino: donde, nombre: `botón "${b.textContent.trim().slice(0, 30) || b.getAttribute('aria-label')}"` });
-    abiertos.forEach(d => d.close());
+  for (const el of document.querySelectorAll('[aria-pressed="false"]')) {
+    const clase = `${el.className}|${el.getAttribute('aria-controls')}`;
+    if (!clases.has(clase) && visible(el)) { clases.add(clase); sumar('elegido', el); }
   }
-  return hallados;
+  const botones = [...document.querySelectorAll('button, input[type="button"], [role="button"]')]
+    .filter(b => !vistos.has(b) && !b.disabled && visible(b) && !b.matches('summary, [aria-pressed], [aria-expanded], [role="tab"]'))
+    .map(b => ({ tipo: 'boton', camino: camino(b), nombre: nombre(b) }));
+  return { lista, botones, dialogos: [...document.querySelectorAll('dialog')].map(d => camino(d)) };
 }
 
-// Abre un estado y dice si de verdad quedó abierto y qué parte mirar.
-function abrirEstado({ tipo, camino }) {
+// Aprieta un disparador, marca lo que apareció y dice si de verdad se abrió algo.
+async function apretar({ tipo, camino, caminos }) {
+  const antes = window.chq.foto();
+  const elegidosAntes = () => [...document.querySelectorAll('[aria-pressed="true"]')].map(window.chq.camino).join();
+  const marcados = elegidosAntes();
   if (tipo === 'details') {
-    const todos = [...document.querySelectorAll('details:not([open]):not([name])')];
-    todos.forEach(d => { d.open = true; d.dataset.chq = ''; });
-    return { abierto: todos.length > 0 && todos.every(d => d.open), incluir: ['details[data-chq]'] };
+    const todos = caminos.map(c => document.querySelector(c)).filter(Boolean);
+    todos.forEach(d => { d.open = true; });
+  } else {
+    const el = document.querySelector(camino);
+    if (!el) return { abierto: false };
+    if (tipo === 'detail') el.open = true;
+    else { el.scrollIntoView({ block: 'center' }); el.click(); }
   }
-  const el = document.querySelector(camino);
-  if (!el) return { abierto: false };
-  if (tipo === 'detail') { el.open = true; return { abierto: el.open, incluir: [camino] }; }
-  el.scrollIntoView({ block: 'center' });
-  el.click();
-  const ahora = document.querySelector(camino) ?? el;     // hay piezas que se vuelven a dibujar al elegirlas
+  await new Promise(r => setTimeout(r, 30));      // checkVisibility ya obliga a recalcular: no hace falta esperar cuadros
+  if (window.pedidoCompleta) await Promise.race([window.pedidoCompleta.then(() => new Promise(r => setTimeout(r, 100))), new Promise(r => setTimeout(r, 1000))]);
+  const nuevos = window.chq.aparecido(antes);
+  const el = caminos ? null : document.querySelector(camino);     // hay piezas que se vuelven a dibujar al elegirlas
+  // Cambiar un atributo no alcanza: tiene que verse algo que antes no estaba.
+  // Elegir puede intercambiar dos cosas de lugar sin dejar la apretada marcada: alcanza con que cambie cuál está elegida.
+  const abierto = tipo === 'elegido' ? el?.getAttribute('aria-pressed') === 'true' || elegidosAntes() !== marcados || nuevos.length > 0 : nuevos.length > 0;
+  document.querySelectorAll('[data-chq]').forEach(x => x.removeAttribute('data-chq'));
   const emergentes = [...document.querySelectorAll('dialog[open], :popover-open')];
-  const controlado = document.getElementById(el.getAttribute('aria-controls') || el.getAttribute('popovertarget') || '');
-  const abierto = tipo === 'pestaña' ? ahora.getAttribute('aria-selected') === 'true'
-    : tipo === 'elegido' ? ahora.getAttribute('aria-pressed') === 'true'
-    : emergentes.length > 0 || ahora.getAttribute('aria-expanded') === 'true';
-  const partes = [...emergentes, controlado].filter(Boolean);
-  partes.forEach(p => { p.dataset.chq = ''; });
-  // Sin una parte clara (elegir un aula cambia el panel de al lado), se mira la página entera.
-  const incluir = emergentes.length ? ['[data-chq]'] : partes.length ? ['[data-chq]', camino] : null;
-  return { abierto, incluir };
+  const elegidos = emergentes.length ? emergentes : nuevos.filter(n => !nuevos.includes(n.parentElement));
+  elegidos.forEach(x => { x.dataset.chq = ''; });
+  if (tipo === 'details') caminos.forEach(c => { const d = document.querySelector(c); if (d) d.dataset.chq = ''; });
+  return { abierto, incluir: document.querySelector('[data-chq]') ? ['[data-chq]'] : null };
 }
 
-/** Recorre los estados de la página ya cargada; recarga antes de cada uno. */
-export async function recorrerEstados(p, hacer) {
-  const { lista, vistos, dialogos } = await p.page.evaluate(buscarDisparadores);
-  if (dialogos.length) {
-    lista.push(...await p.page.evaluate(probarBotones, vistos));
-  }
-  const abiertos = [], sinAbrir = [], dialogosAbiertos = [];
-  for (const d of lista) {
-    await p.cargar();
-    const r = await p.page.evaluate(abrirEstado, d);
-    if (!r.abierto) { sinAbrir.push(d.nombre); continue; }
-    await p.quieta();
-    abiertos.push(d);
-    dialogosAbiertos.push(...await p.page.evaluate(() => [...document.querySelectorAll('dialog')].flatMap((x, i) => x.open ? [i] : [])));
-    await hacer(d, r.incluir);
-  }
-  return { abiertos, sinAbrir, dialogos, dialogosAbiertos };
+const sinAncla = url => url.split('#')[0];
+
+/**
+ * Recorre cada trabajo ({ base, ruta, ancho }) y sus estados. Llama a:
+ *   alEstado(p, trabajo, { pasos, incluir })   pasos vacío = recién cargada
+ *   alFallo(trabajo, 'no-abre' | 'url' | 'roto', texto)
+ *   alCerrar(trabajo, pestaña)
+ */
+export async function explorar(navegador, trabajos, { alEstado, alFallo, alCerrar, dialogos, noEnsucia }) {
+  const libres = [];      // pestañas para reusar: nunca hay más abiertas que trabajos a la vez (4)
+  await enParalelo(trabajos.map(t => ({ t, pasos: [] })), async ({ t, pasos, antes }, sumar) => {
+    let p = libres.pop();
+    if (p) await p.limpiar(t.base, t.ancho);
+    else {
+      p = await abrirPagina(navegador, t.base, t.ancho);
+      await p.page.context().addInitScript(ayudas);
+    }
+    const rotulo = () => pasos.map(d => d.nombre).join(' → ') || 'al cargar';
+    const enSuLugar = cuando => {
+      const esperada = `${t.base}/${t.ruta}`;
+      if (sinAncla(p.page.url()) === esperada) return true;
+      alFallo(t, 'url', `${cuando} la dirección pasó a ${p.page.url().replace(t.base, '')}`);
+      return false;
+    };
+    // Carga y repite los pasos. false = alguno no abrió nada.
+    const llegar = async () => {
+      await p.cargar(t.ruta);
+      if (!enSuLugar('al cargar')) return null;
+      let r = { abierto: true, incluir: null };
+      for (const paso of pasos) {
+        r = await p.page.evaluate(apretar, paso);
+        await p.siPide();
+        if (!enSuLugar(`al apretar ${paso.nombre}`)) return null;
+        if (!r.abierto) break;
+      }
+      return r;
+    };
+    try {
+      const r = await llegar();
+      if (!r) return;
+      const ultimo = pasos.at(-1);
+      if (!r.abierto) {
+        // Un botón común que al repetirlo no muestra nada no prometía nada.
+        if (ultimo.tipo !== 'boton') alFallo(t, 'no-abre', ultimo.nombre);
+        return;
+      }
+      const hallados = await p.page.evaluate(buscarDisparadores);
+      dialogos?.(t, hallados.dialogos, await p.page.evaluate(() => [...document.querySelectorAll('dialog[open]')].map(d => window.chq.camino(d))));
+      await alEstado(p, t, { pasos, incluir: r.incluir });
+      if (pasos.length >= 2) return;
+
+      // En el segundo nivel, solo lo que antes de abrir no se veía.
+      const nuevo = d => !antes || !antes.has(d.camino);
+      const vistos = new Set([...hallados.lista, ...hallados.botones].map(d => d.camino));
+      if (antes) antes.forEach(c => vistos.add(c));
+      const hijo = d => sumar({ t, pasos: [...pasos, d], antes: vistos });
+      hallados.lista.filter(nuevo).forEach(hijo);
+
+      // Si mirar el estado no lo cambió, se prueba el primer botón sin recargar.
+      let limpia = !!noEnsucia;
+      for (const boton of hallados.botones.filter(nuevo)) {
+        if (!limpia) { if (!await llegar()) return; limpia = true; }
+        const efecto = await p.page.evaluate(apretar, boton).catch(() => ({ abierto: false, navego: true }));
+        await p.siPide();
+        if (!enSuLugar(`al apretar ${boton.nombre}`) || efecto.navego) limpia = false;
+        else if (efecto.abierto) { hijo(boton); limpia = false; }
+      }
+    } catch (e) {
+      alFallo(t, 'roto', `${rotulo()}: ${e.message}`);
+    } finally {
+      alCerrar?.(t, p);
+      // Una pestaña reusada sin límite junta cientos de MB: cada tanto se cambia por una nueva.
+      p.usos = (p.usos ?? 0) + 1;
+      if (p.usos >= USOS) await p.cerrar(); else libres.push(p);
+    }
+  });
+  await Promise.all(libres.map(p => p.cerrar()));
 }
 
 /** Las muestras, más las variantes que ellas mismas enlazan con "?algo" (el editor de planos). */

@@ -7,7 +7,10 @@
 // Tema: se cambia con prefers-color-scheme y no con data-tema. Los dos definen los mismos tokens
 // y el primero llega también a las páginas que no miran data-tema (portal-wifi.html).
 import { createRequire } from 'node:module';
-import { ANCHOS, TEMAS, abrirPagina, conNavegador, enParalelo, recorrerEstados, rutasDe } from './navegador.mjs';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ANCHOS, TEMAS, conNavegador, explorar, rutasDe } from './navegador.mjs';
 
 const axe = createRequire(import.meta.url)('axe-core');
 const OPCIONES = {
@@ -20,21 +23,43 @@ const TEMA = { light: 'claro', dark: 'oscuro' };
 export async function revisar({ raiz, excepciones = [] }) {
   const fallas = new Map();      // clave → { texto, donde }
   const dudas = new Map();       // "regla, página" → selectores
-  const errores = [], avisos = [], abiertos = new Map(), externos = new Set(), dialogos = new Map();
+  const sueltas = new Map();     // clave → texto (disparadores que no abren, diálogos sin abrir)
+  const errores = new Set(), avisos = [], externos = new Set(), dialogos = new Map(), cuenta = new Map();
   let rutas = [];
+  let esperados = {};
+  try { esperados = JSON.parse(readFileSync(join(raiz, 'herramientas/chequeos/estados.json'), 'utf8')); }
+  catch (e) { errores.add(`No se pudo leer herramientas/chequeos/estados.json: ${e.message}`); }
+  const vistas = new Set();      // pantallas ya pasadas por axe: un DOM igual da lo mismo
+  const nombreDe = t => t.ruta.replace('muestras/', '');
 
   await conNavegador([raiz], async (navegador, [base]) => {
     rutas = await rutasDe(navegador, base, raiz);
-    const trabajos = rutas.flatMap(ruta => ANCHOS.map(ancho => ({ ruta, ancho })));
-    await enParalelo(trabajos, async ({ ruta, ancho }) => {
-      const pagina = ruta.replace('muestras/', '');
-      const p = await abrirPagina(navegador, base, ruta, ancho);
-      const revisarTemas = async (estado, incluir) => {
+    const trabajos = rutas.flatMap(ruta => ANCHOS.map(ancho => ({ base, ruta, ancho })));
+    await explorar(navegador, trabajos, {
+      alEstado: async (p, t, { pasos, incluir }) => {
+        const { base } = t;
+        const pagina = nombreDe(t);
+        const estado = pasos.length ? `con ${pasos.map(d => d.nombre).join(' → ')} abierto` : 'al cargar';
+        if (!pasos.length) {
+          if (await p.page.evaluate(() => !document.body?.innerText.trim())) errores.add(`${pagina} (${t.ancho}px): la página quedó en blanco`);
+          const hay = await p.page.evaluate(() => document.querySelectorAll('dialog, details:not([open])').length);
+          const k = `${pagina}|${t.ancho}`;
+          cuenta.set(k, { n: cuenta.get(k)?.n ?? 0, hay });
+        } else {
+          const k = `${pagina}|${t.ancho}`;
+          cuenta.get(k).n += pasos.at(-1).cuantos ?? 1;
+        }
+        const dom = await p.page.evaluate(() => document.documentElement.outerHTML.replace(/ data-chq=""/g, '')
+          + [...document.querySelectorAll(':popover-open')].map(window.chq.camino));
+        const igual = `${pagina}|${t.ancho}|${createHash('sha1').update(dom).digest('base64')}`;
+        if (vistas.has(igual)) return;
+        vistas.add(igual);
+        // Por dirección y no pegado: así Chrome lo compila una sola vez.
+        await p.page.addScriptTag({ url: `${base}/__axe.js` });
         for (const tema of TEMAS) {
           await p.page.emulateMedia({ colorScheme: tema });
-          if (!await p.page.evaluate(() => !!window.axe)) await p.page.addScriptTag({ content: axe.source });
           const r = await p.page.evaluate(([incluir, o]) => window.axe.run(incluir ? { include: incluir } : document, o), [incluir, OPCIONES]);
-          const donde = `${TEMA[tema]} ${ancho}px ${estado}`;
+          const donde = `${TEMA[tema]} ${t.ancho}px ${estado}`;
           for (const v of r.violations) for (const n of v.nodes) {
             const selector = n.target.join(' ');
             const clave = `${v.id}|${pagina}|${selector}`;
@@ -47,43 +72,50 @@ export async function revisar({ raiz, excepciones = [] }) {
             for (const n of v.nodes) dudas.get(k).add(n.target.join(' '));
           }
         }
-      };
-      try {
-        await p.cargar();
-        const vacia = await p.page.evaluate(() => !document.body?.innerText.trim());
-        if (vacia) errores.push(`${pagina} (${ancho}px): la página quedó en blanco`);
-        await revisarTemas('al cargar', null);
-        const hay = await p.page.evaluate(() => document.querySelectorAll('dialog, details:not([open])').length);
-        const r = await recorrerEstados(p, (d, incluir) => revisarTemas(`con ${d.nombre} abierto`, incluir));
-        const cuantos = r.abiertos.reduce((n, d) => n + (d.cuantos ?? 1), 0);
-        abiertos.set(pagina, Math.max(abiertos.get(pagina) ?? 0, cuantos));
-        if (hay && !cuantos) errores.push(`${pagina} (${ancho}px): tiene <dialog> o <details> y no se abrió ningún estado`);
-        if (r.sinAbrir.length) avisos.push(`${pagina} (${ancho}px): no abren nada: ${r.sinAbrir.join(', ')}`);
-        // Un diálogo puede tener botón en un solo ancho: se juzga al final, juntando los dos.
-        const de = dialogos.get(pagina) ?? { todos: r.dialogos, abiertos: new Set() };
-        r.dialogosAbiertos.forEach(i => de.abiertos.add(i));
-        dialogos.set(pagina, de);
-      } catch (e) {
-        errores.push(`${pagina} (${ancho}px): no se pudo revisar: ${e.message}`);
-      } finally {
-        for (const e of p.errores) errores.push(`${pagina} (${ancho}px): ${e}`);
-        p.externos.forEach(u => externos.add(`${pagina}: ${u}`));
-        await p.cerrar();
-      }
+        await p.page.emulateMedia({ colorScheme: 'light' });
+      },
+      noEnsucia: true,
+      // Un diálogo puede tener botón en un solo ancho: se juzga al final, juntando todo.
+      dialogos: (t, todos, abiertos) => {
+        const d = dialogos.get(nombreDe(t)) ?? { todos: new Set(), abiertos: new Set() };
+        todos.forEach(x => d.todos.add(x));
+        abiertos.forEach(x => d.abiertos.add(x));
+        dialogos.set(nombreDe(t), d);
+      },
+      alFallo: (t, tipo, texto) => {
+        const pagina = nombreDe(t);
+        if (tipo === 'no-abre') sueltas.set(`no-abre|${pagina}|${texto}`, `${pagina}: ${texto} no abre nada`);
+        else errores.add(`${pagina} (${t.ancho}px): ${tipo === 'roto' ? 'no se pudo revisar ' : ''}${texto}`);
+      },
+      alCerrar: (t, p) => {
+        for (const e of p.errores) errores.add(`${nombreDe(t)} (${t.ancho}px): ${e}`);
+        p.externos.forEach(u => externos.add(`${nombreDe(t)}: ${u}`));
+      },
     });
-  });
+  }, { '/__axe.js': axe.source });
+
+  for (const [k, { n, hay }] of [...cuenta].sort()) {
+    const [pagina, ancho] = k.split('|');
+    if (hay && !n) errores.add(`${pagina} (${ancho}px): tiene <dialog> o <details> y no se abrió ningún estado`);
+    const esperado = esperados[pagina]?.[ancho];
+    if (esperado === undefined) avisos.push(`estados.json no dice cuántos estados esperar en ${pagina} a ${ancho}px (hoy: ${n})`);
+    else if (n < esperado) errores.add(`${pagina} (${ancho}px): se abrieron ${n} estados y se esperaban ${esperado}`);
+    else if (n > esperado) avisos.push(`estados.json está viejo: ${pagina} a ${ancho}px abre ${n} estados y dice ${esperado}`);
+  }
+  for (const pagina of Object.keys(esperados)) if (!cuenta.has(`${pagina}|${ANCHOS[0]}`)) errores.add(`estados.json nombra ${pagina}, que no se revisó`);
+  for (const [pagina, d] of dialogos) for (const id of d.todos) {
+    if (!d.abiertos.has(id)) sueltas.set(`dialogo-sin-abrir|${pagina}|${id}`, `${pagina}: el diálogo ${id} no se abrió nunca, quedó sin revisar`);
+  }
 
   const usadas = new Set();
   const sumar = (clave, texto) => {
     if (excepciones.some(e => e.clave === clave)) usadas.add(clave);
-    else errores.push(`${texto} [clave: ${clave}]`);
+    else errores.add(`${texto} [clave: ${clave}]`);
   };
-  for (const [pagina, d] of dialogos) d.todos.forEach((id, i) => {
-    if (!d.abiertos.has(i)) sumar(`dialogo-sin-abrir|${pagina}|${id}`, `${pagina}: el diálogo ${id} no se abrió nunca, quedó sin revisar`);
-  });
-  for (const [clave, f] of [...fallas].sort()) sumar(clave, `${f.texto} — ${[...f.donde].join(' · ')}`);
+  for (const [clave, texto] of [...sueltas].sort()) sumar(clave, texto);
+  for (const [clave, f] of [...fallas].sort()) sumar(clave, `${f.texto} — ${[...f.donde].sort().join(' · ')}`);
   for (const [k, nodos] of [...dudas].sort()) avisos.push(`axe no pudo decidir (incomplete): ${k}: ${nodos.size} elemento(s)`);
   for (const u of [...externos].sort()) avisos.push(`pedido externo bloqueado: ${u}`);
-  const estados = [...abiertos].sort().filter(([, n]) => n).map(([p, n]) => `${p} ${n}`).join(', ');
-  return { errores, avisos: avisos.sort(), usadas: [...usadas], resumen: `${rutas.length} páginas × 2 temas × 2 anchos; estados abiertos: ${estados || 'ninguno'}` };
+  const estados = [...cuenta].sort().filter(([, c]) => c.n).map(([k, c]) => `${k.replace('|', ' ')}px ${c.n}`).join(', ');
+  return { errores: [...errores], avisos: avisos.sort(), usadas: [...usadas], resumen: `${rutas.length} páginas × 2 temas × 2 anchos; estados abiertos: ${estados || 'ninguno'}`, estados: Object.fromEntries([...cuenta].map(([k, c]) => [k, c.n])) };
 }

@@ -20,6 +20,12 @@
     {"clave": "sistema/unpsjb-documentos.css | .verificacion | font", "tipo": "decisión de Agustín", "motivo": "Letra de la hoja de papel: 9 pt es la medida de impresión y la pantalla es la vista previa de la hoja. Sin decisión escrita: la tiene que confirmar Agustín. (El pie de verificación además está en espera y no se usa.)", "medido": "12px"},
     {"clave": "sistema/unpsjb-planos.css | .plano-rotulo--chico | font-size", "tipo": "decisión de Agustín", "motivo": "Último escalón del rótulo de un plano (aula muy chica, 20px de alto): solo el nombre breve, que entero sigue en aria-label y title. Sin decisión escrita: la tiene que confirmar Agustín o subirse a 13px.", "medido": "12px"}
   ],
-  "accesibilidad": [],
+  "accesibilidad": [
+    {"clave": "no-abre|muestra.html|button.pestanas__item \"Pasados\"", "tipo": "exclusión", "motivo": "Pestaña de adorno de la muestra: se ve el estilo, no tiene panel propio."},
+    {"clave": "no-abre|muestra.html|button.pestanas__item \"Borradores\"", "tipo": "exclusión", "motivo": "Pestaña de adorno de la muestra: se ve el estilo, no tiene panel propio."},
+    {"clave": "target-size|muestra-planos.html|button[title=\"Escalera\"]", "tipo": "decisión de Agustín", "motivo": "Marca del plano tapada en parte por los controles flotantes en ese estado. Se llega moviendo el plano, y WCAG 2.5.8 exceptúa las marcas de un mapa por ser su lugar esencial; falta que Agustín acepte ese criterio o pida correr las marcas.", "medido": "24 × 15 px a la vista a 390px (mínimo 24 × 24)"},
+    {"clave": "target-size|muestra-planos.html?editar|button[title=\"Escalera\"][data-id=\"pb-lugar-02\"][data-x=\"200\"]", "tipo": "decisión de Agustín", "motivo": "Marca del plano tapada en parte por los controles flotantes en ese estado. Se llega moviendo el plano, y WCAG 2.5.8 exceptúa las marcas de un mapa por ser su lugar esencial; falta que Agustín acepte ese criterio o pida correr las marcas.", "medido": "0,9 × 24 px a la vista a 1280px (mínimo 24 × 24)"},
+    {"clave": "target-size|muestra-planos.html?editar|button[data-x=\"200.5\"]", "tipo": "decisión de Agustín", "motivo": "Marca del plano tapada en parte por los controles flotantes en ese estado. Se llega moviendo el plano, y WCAG 2.5.8 exceptúa las marcas de un mapa por ser su lugar esencial; falta que Agustín acepte ese criterio o pida correr las marcas.", "medido": "1,9 × 26 px a la vista a 1280px (mínimo 24 × 24)"}
+  ],
   "skill": []
 }
