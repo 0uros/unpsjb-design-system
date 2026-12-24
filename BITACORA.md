@@ -1269,10 +1269,14 @@ Sin número de sesión y sin número de versión: lo decide Agustín. Sale del a
 - **Lo que costó:** la primera versión de cada parte dejaba pasar errores. Cada compañero revisó la de otro y lo que se coló quedó como prueba. Una corrida de capturas de prueba abrió demasiadas pestañas y dejó a jarvis sin memoria la madrugada del 24: ahora hay 4 pestañas como máximo, se cambian cada 12 trabajos y las imágenes van a disco (`/tmp` es memoria).
 - **Tarda unos 90 segundos,** más que el minuto buscado: abre 559 estados y el límite es el procesador.
 
-Pendientes (decide Agustín):
-- [ ] Letra de 12px en `.firma__dato`, `.verificacion` y `.plano-rotulo--chico`: aceptarla o subirla a 13px.
-- [ ] Tres marcas del plano que quedan en parte debajo de los controles flotantes (WCAG 2.5.8): aceptarlo como marcas de un mapa o correrlas.
-- [ ] La insignia de error usa 10% en el CSS y 12% en `DESIGN.md`.
-- [ ] `DESIGN.md` da `#e2e8f0` como borde de las tarjetas; hoy es `linea`, `#d6dfea`.
-- [ ] Al imprimir en tema oscuro, el ícono del aviso de información sale oscuro sobre azul. Ya pasaba.
-- [ ] Volver a subir la skill a claude.ai.
+**Decidido por Agustín el mismo día:**
+- Se acepta la letra de 12px en `.firma__dato`, `.verificacion` (9 pt, medida de papel) y `.plano-rotulo--chico`.
+- Se aceptan las tres marcas del plano tapadas en parte por los controles flotantes (WCAG 2.5.8 exceptúa los lugares de un mapa).
+- Al imprimir desde el tema oscuro, el ícono del aviso de información sale blanco: 8,9:1 en vez de 1,8:1.
+- `DESIGN.md` da el borde de las tarjetas como es hoy (`linea`, `#d6dfea`, 1.35:1).
+
+La insignia de error quedó sin elegir: el CSS sigue en 10% y `DESIGN.md`, que decía 12%, ahora dice lo mismo. No cambia nada a la vista.
+
+Pendientes:
+- [ ] Número de versión.
+- [ ] Volver a subir la skill a claude.ai, después de unir la rama.
