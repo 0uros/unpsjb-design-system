@@ -129,7 +129,7 @@
 }
 .plano__plantas input { position: absolute; opacity: 0; pointer-events: none; }
 .plano__plantas label:hover { color: var(--color-tinta); background: var(--color-tinte); }
-.plano__plantas label:has(input:checked) { color: #ffffff; background: var(--color-primario-relleno); }
+.plano__plantas label:has(input:checked) { color: var(--color-sobre-relleno); background: var(--color-primario-relleno); }
 .plano__plantas label:has(input:focus-visible) { box-shadow: var(--anillo-foco); }
 /* Acercar y alejar, uno sobre otro; debajo, "Ver todo" */
 .plano__zoom { right: var(--espacio-3); bottom: var(--espacio-3); display: flex; flex-direction: column; align-items: flex-end; gap: var(--espacio-2); }
@@ -253,7 +253,7 @@
 .plano-rotulo__estado { font-weight: 400; }
 .plano-rotulo__estado::before { content: "· "; }
 .plano-rotulo--fija { font-weight: 400; color: var(--color-tinta-2); }
-.plano-rotulo--libre { font-weight: 700; color: #ffffff; background: var(--color-exito); border-color: var(--color-exito); }   /* blanco sobre exito: 5.5:1 en los dos temas */
+.plano-rotulo--libre { font-weight: 700; color: var(--color-sobre-relleno); background: var(--color-exito); border-color: var(--color-exito); }   /* blanco sobre exito: 5.5:1 en los dos temas */
 .plano-rotulo--ocupada { background: var(--color-panel); border-color: var(--color-linea-control); }
 .plano-rotulo--ocupada .icono, .plano-rotulo--ocupada .plano-rotulo__estado { color: var(--color-tinta-2); }
 /* Cuando el aula se ve chica, el rótulo se acorta para no salirse de ella:
@@ -387,7 +387,7 @@
 .plano__muestra--cat-3 { --cat: var(--color-cat-3); }
 .plano__muestra--cat-4 { --cat: var(--color-cat-4); }
 .plano__muestra[class*="plano__muestra--cat-"] { border-color: color-mix(in srgb, var(--cat) 55%, var(--plano-borde)); background: color-mix(in srgb, var(--cat) 14%, var(--plano-local)); }
-.plano__muestra--libre { color: #ffffff; border-color: var(--color-exito); background: var(--color-exito); }
+.plano__muestra--libre { color: var(--color-sobre-relleno); border-color: var(--color-exito); background: var(--color-exito); }
 .plano__muestra--ocupada { color: var(--color-tinta-2); border-color: var(--color-tinta-2); background: color-mix(in srgb, var(--color-tinta-2) 14%, var(--plano-local)); }
 
 /* El panel: arriba, buscar y qué se muestra; después la lista de la planta, o la ficha de

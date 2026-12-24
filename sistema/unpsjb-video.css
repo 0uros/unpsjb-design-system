@@ -37,6 +37,7 @@
 :root {
   --color-video-fondo: #000000;
   --color-video-texto: #ffffff;
+  --color-video-texto-hover: #e6eef8;
   --color-video-tinta-invertida: #0f2438;
   --color-video-barra: rgb(0 0 0 / 0.75);
   --color-video-exito: #34d399;
@@ -340,7 +341,7 @@ button.camara__nombre:focus-visible { box-shadow: inset var(--anillo-foco); }
 }
 .camara--sonando .camara__barra .boton.camara__silenciar:hover {
   color: var(--color-video-tinta-invertida);
-  background: #e6eef8;
+  background: var(--color-video-texto-hover);
 }
 .camara--sonando .camara__sonando { display: inline; }
 
@@ -468,7 +469,7 @@ button.camara__nombre:focus-visible { box-shadow: inset var(--anillo-foco); }
     position: absolute;
     top: 100%;
     right: 0;
-    z-index: 2;
+    z-index: var(--capa-resalte);
     width: 44px;
     height: 44px;
     min-height: 44px;
@@ -483,7 +484,7 @@ button.camara__nombre:focus-visible { box-shadow: inset var(--anillo-foco); }
     top: 100%;
     left: 0;
     right: 0;
-    z-index: 1;
+    z-index: var(--capa-contenido);
     height: 44px;
     background: var(--color-video-barra);
   }
@@ -492,7 +493,7 @@ button.camara__nombre:focus-visible { box-shadow: inset var(--anillo-foco); }
     top: 100%;
     left: var(--espacio-2);
     right: calc(44px + var(--espacio-2));
-    z-index: 2;
+    z-index: var(--capa-resalte);
     width: auto;
     min-width: 0;
     height: 44px;

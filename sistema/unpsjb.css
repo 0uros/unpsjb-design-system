@@ -188,9 +188,18 @@
   --color-oscuro: #0f2438;
   --color-borde-oscuro: transparent;   /* en oscuro, un borde separa la franja del fondo */
   /* Capa sobre la foto de apertura, igual en claro y en oscuro: con 55% de negro,
-     el texto blanco da 4.7:1 aun sobre la parte más blanca de la foto (con 40%, 2.9:1) */
+     el texto blanco da 4.8:1 aun sobre la parte más blanca de la foto (con 40%, 2.8:1) */
   --color-velo-foto: rgb(0 0 0 / 0.55);
-  --marca-agua-opacidad: 0.06;   /* tope: 0.08. Con 0.08, tinta-2 sobre capa da 4.98:1 */
+  --color-foto-fondo: #000000;   /* detrás de la foto de apertura, mientras carga o si no carga */
+
+  /* Lo que se escribe encima de un relleno de color. No cambia en oscuro */
+  --color-sobre-relleno: #ffffff;
+  --color-sobre-info: #ffffff;   /* ícono sobre --color-info (avisos y cartelera): en oscuro pasa a tinta */
+
+  /* Texto seleccionado en modo oscuro (en claro: tinte y tinta) */
+  --color-seleccion: #1f4a7a;
+  --color-sobre-seleccion: #ffffff;
+  --marca-agua-opacidad: 0.06;   /* tope: 0.08. Con 0.08, tinta-2 sobre capa da 4.97:1 (sobre tinte, 4.96) */
 
   /* Tipografía */
   /* "Twemoji UNPSJB" va después de las fuentes de texto: solo dibuja emojis */
@@ -284,6 +293,7 @@
     --color-advertencia-texto: #fbbf24;
     --color-error-texto: #fb7185;
     --color-info: #7ab3f0;
+    --color-sobre-info: #0f2438;
     --color-cat-1: #a78bfa;
     --color-cat-2: #22d3ee;
     --color-cat-3: #e879f9;
@@ -324,6 +334,7 @@
   --color-advertencia-texto: #fbbf24;
   --color-error-texto: #fb7185;
   --color-info: #7ab3f0;
+  --color-sobre-info: #0f2438;
   --color-cat-1: #a78bfa;
   --color-cat-2: #22d3ee;
   --color-cat-3: #e879f9;
@@ -420,9 +431,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 ::selection { background: var(--color-tinte); color: var(--color-tinta); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-tema="claro"]) ::selection { background: #1f4a7a; color: #ffffff; }
+  :root:not([data-tema="claro"]) ::selection { background: var(--color-seleccion); color: var(--color-sobre-seleccion); }
 }
-:root[data-tema="oscuro"] ::selection { background: #1f4a7a; color: #ffffff; }
+:root[data-tema="oscuro"] ::selection { background: var(--color-seleccion); color: var(--color-sobre-seleccion); }
 
 img, svg { max-width: 100%; }
 
@@ -825,7 +836,7 @@ img, svg { max-width: 100%; }
   text-decoration: none;
   transition: background-color var(--duracion-rapida) var(--curva), color var(--duracion-rapida) var(--curva);
 }
-.boton--primario { background: var(--color-primario-relleno); color: #fff; }
+.boton--primario { background: var(--color-primario-relleno); color: var(--color-sobre-relleno); }
 .boton--primario:hover { background: var(--color-primario-relleno-hover); }
 
 .boton--secundario { background: var(--color-panel); color: var(--color-primario-texto); border-color: var(--color-primario-texto); }
@@ -834,7 +845,7 @@ img, svg { max-width: 100%; }
 .boton--tranquilo { background: transparent; color: var(--color-primario-texto); }
 .boton--tranquilo:hover { background: var(--color-tinte); }
 
-.boton--destructivo { background: var(--color-error); color: #fff; }
+.boton--destructivo { background: var(--color-error); color: var(--color-sobre-relleno); }
 .boton--destructivo:hover { background: var(--color-error-hover); }
 
 .boton--icono { padding: 0; width: var(--alto-control); color: var(--color-tinta-2); background: transparent; }
@@ -1718,9 +1729,9 @@ a.accesos__nombre:focus-visible { box-shadow: none; }
 .entradas a:hover { background: var(--color-tinte); }
 .entradas__titulo { font: var(--texto-titulo-2); letter-spacing: -0.01em; color: var(--color-tinta); }
 .entradas a:hover .entradas__titulo { text-decoration: underline; }
-.entradas a.entradas__principal { color: #ffffff; background: var(--color-primario-relleno); }
+.entradas a.entradas__principal { color: var(--color-sobre-relleno); background: var(--color-primario-relleno); }
 .entradas a.entradas__principal:hover { background: var(--color-primario-relleno-hover); }
-.entradas__principal .entradas__titulo { color: #ffffff; }
+.entradas__principal .entradas__titulo { color: var(--color-sobre-relleno); }
 @media (max-width: 639px) { .entradas a { min-height: 96px; padding: var(--espacio-4); } }
 @media (forced-colors: active) { .entradas a { border: 1px solid LinkText; } }
 
@@ -1752,8 +1763,8 @@ a.accesos__nombre:focus-visible { box-shadow: none; }
   align-items: flex-end;
   min-height: clamp(280px, 50vh, 480px);   /* nunca toda la ventana: lo que sigue se ve sin bajar */
   overflow: hidden;
-  color: #ffffff;
-  background: #000000;                     /* mientras carga la foto, o si no carga */
+  color: var(--color-sobre-relleno);
+  background: var(--color-foto-fondo);     /* mientras carga la foto, o si no carga */
 }
 .apertura__foto {
   position: absolute;
@@ -1795,7 +1806,7 @@ a.accesos__nombre:focus-visible { box-shadow: none; }
 .apertura__accion { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espacio-3) var(--espacio-4); }
 .apertura p.apertura__plazo { margin: 0; font: var(--texto-base); font-weight: 700; }
 .apertura__plazo .icono { margin-right: var(--espacio-2); vertical-align: -0.2em; }
-.apertura h1 { max-width: 22ch; margin-bottom: var(--espacio-4); font: var(--texto-apertura); letter-spacing: -0.02em; color: #ffffff; }
+.apertura h1 { max-width: 22ch; margin-bottom: var(--espacio-4); font: var(--texto-apertura); letter-spacing: -0.02em; color: var(--color-sobre-relleno); }
 .apertura p { max-width: 60ch; margin: 0 0 var(--espacio-6); font: var(--texto-grande); }
 .apertura > .contenedor > :last-child { margin-bottom: 0; }
 @media (max-width: 639px) { .apertura h1 { font-size: 2rem; } .apertura__texto { padding-block: var(--espacio-8); } }
@@ -1812,7 +1823,7 @@ a.accesos__nombre:focus-visible { box-shadow: none; }
 
 /* Franja oscura y pie oscuro: adentro valen los tokens del modo oscuro, así los
    botones, los enlaces, el foco y el selector de tema se ven bien sin reglas
-   aparte. Sobre --color-oscuro dan: tinta 14:1, tinta-2 7.5:1 (5.9:1 con la
+   aparte. Sobre --color-oscuro dan: tinta 14:1, tinta-2 7.5:1 (6.4:1 con la
    marca de agua al 8%), primario-texto 7.2:1. */
 .franja--oscura,
 .pie--oscuro {
@@ -2024,7 +2035,7 @@ a.accesos__nombre:focus-visible { box-shadow: none; }
 /* Aviso = placa de estado: bloque de color con el ícono + mensaje */
 .aviso {
   --aviso-color: var(--color-info);
-  --aviso-icono: #ffffff;
+  --aviso-icono: var(--color-sobre-relleno);
   display: grid;
   grid-template-columns: 44px 1fr;
   background: var(--color-panel);
@@ -2049,10 +2060,7 @@ a.accesos__nombre:focus-visible { box-shadow: none; }
 .aviso--advertencia { --aviso-color: var(--color-advertencia); }   /* 0.3: ámbar con ícono blanco (5.0:1) */
 .aviso--error { --aviso-color: var(--color-error); }
 /* En oscuro, la placa azul institucional se lee poco sobre el fondo: se aclara */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="claro"]) .aviso:not(.aviso--exito, .aviso--advertencia, .aviso--error) { --aviso-icono: #0f2438; }
-}
-:root[data-tema="oscuro"] .aviso:not(.aviso--exito, .aviso--advertencia, .aviso--error) { --aviso-icono: #0f2438; }
+.aviso:not(.aviso--exito, .aviso--advertencia, .aviso--error) { --aviso-icono: var(--color-sobre-info); }
 
 /* Toasts: confirmaciones breves. 5 s, se pausan con mouse o foco (JS).
    El contenedor .toasts lleva role="status". */
@@ -2333,6 +2341,7 @@ a.accesos__nombre:focus-visible { box-shadow: none; }
     --color-advertencia-texto: #a64c08;
     --color-error-texto: #be123c;
     --color-info: #004992;
+    --color-sobre-info: #ffffff;
     --color-cat-1: #7c3aed;
     --color-cat-2: #0e7490;
     --color-cat-3: #a21caf;

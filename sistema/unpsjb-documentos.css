@@ -108,7 +108,7 @@
    (assets/logo-unpsjb-trelew-una-tinta.svg, la gaviota plana), y todo lo que
    era azul o de color pasa a negro. */
 .hoja--una-tinta {
-  --hoja-regla: #000000;
+  --hoja-regla: var(--color-tinta);
   --color-tinta-2: #000000;
   --color-linea: #000000;
   --color-linea-control: #000000;

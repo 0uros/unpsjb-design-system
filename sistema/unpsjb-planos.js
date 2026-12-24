@@ -437,8 +437,8 @@
         const corto = breve(a);
         const b = crear('button', 'plano-rotulo plano-rotulo--' + (e.clave || 'sin-dato') + (coincideAula(a) ? '' : ' plano--tenue'),
           (conEstado ? icono(e.icono) : '') + `<span class="plano-rotulo__nombre">${limpio(a.nombre)}</span>` +
-          `<span class="plano-rotulo__breve">${limpio(corto)}</span>` +
-          (conEstado ? `<span class="plano-rotulo__estado">${limpio(e.texto)}</span>` : ''));
+          ` <span class="plano-rotulo__breve">${limpio(corto)}</span>` +
+          (conEstado ? ` <span class="plano-rotulo__estado">${limpio(e.texto)}</span>` : ''));
         if (corto !== a.nombre) b.title = a.nombre;
         b.type = 'button';
         b.dataset.tipo = 'aula'; b.dataset.id = a.id;

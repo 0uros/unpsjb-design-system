@@ -1,0 +1,13 @@
+{
+  "name": "chequeos-unpsjb",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "chequear": "node chequear.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1"
+  }
+}

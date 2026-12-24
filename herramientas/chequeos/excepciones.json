@@ -1,0 +1,31 @@
+{
+  "contrastes": [
+    {"clave": "DESIGN.md: (decorativos: no necesitan 3:1).", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: incluidos los bordes de los controles (3:1)", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: WCAG 1.4.11 pide 3:1 para", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: saturación dentro de un rango, y 3:1 contra el fondo", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores. Criterio con que se validó la paleta de series."},
+    {"clave": "DESIGN.md: todos pasan 4.5:1, así que", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: el naranja no llega a 3:1 (", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: que no llega a 3:1 sobre el panel", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: **Contraste de texto:** mínimo 4.5:1 (3:1 para texto", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: marcadores de estado, mínimo 3:1 (WCAG", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: se miden (4.5:1 texto, 3:1 controles)", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: | Borde `linea-control` (3:1) en los inputs.", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores."},
+    {"clave": "DESIGN.md: Proporción 2,11:1 (101×48px)", "tipo": "exclusión", "motivo": "Proporción del logo, no un contraste."},
+    {"clave": "diseno/21-planos.md: **El borde de un local da 3:1 contra el piso", "tipo": "exclusión", "motivo": "Es el umbral de WCAG, no una medición de un par de colores. Los valores medidos están en el mismo renglón."}
+  ],
+  "tokens": [],
+  "valores": [
+    {"clave": "sistema/unpsjb-documentos.css | .firma__dato | font-size", "tipo": "exclusión", "motivo": "Letra de la hoja de papel: 9 pt es la medida de impresión y la pantalla es la vista previa de la hoja. Aceptado por Agustín el 24/12/2026.", "medido": "12px"},
+    {"clave": "sistema/unpsjb-documentos.css | .verificacion | font", "tipo": "exclusión", "motivo": "Letra de la hoja de papel: 9 pt es la medida de impresión y la pantalla es la vista previa de la hoja. Aceptado por Agustín el 24/12/2026. (El pie de verificación además está en espera y no se usa.)", "medido": "12px"},
+    {"clave": "sistema/unpsjb-planos.css | .plano-rotulo--chico | font-size", "tipo": "exclusión", "motivo": "Último escalón del rótulo de un plano (aula muy chica, 20px de alto): solo el nombre breve, que entero sigue en aria-label y title. Aceptado por Agustín el 24/12/2026.", "medido": "12px"}
+  ],
+  "accesibilidad": [
+    {"clave": "no-abre|muestra.html|button.pestanas__item \"Pasados\"", "tipo": "exclusión", "motivo": "Pestaña de adorno de la muestra: se ve el estilo, no tiene panel propio."},
+    {"clave": "no-abre|muestra.html|button.pestanas__item \"Borradores\"", "tipo": "exclusión", "motivo": "Pestaña de adorno de la muestra: se ve el estilo, no tiene panel propio."},
+    {"clave": "target-size|muestra-planos.html|button[title=\"Escalera\"]", "tipo": "exclusión", "motivo": "Marca del plano tapada en parte por los controles flotantes en ese estado. Se llega moviendo el plano, y WCAG 2.5.8 exceptúa las marcas de un mapa por ser su lugar esencial. Aceptado por Agustín el 24/12/2026.", "medido": "24 × 15 px a la vista a 390px (mínimo 24 × 24)"},
+    {"clave": "target-size|muestra-planos.html?editar|button[title=\"Escalera\"][data-id=\"pb-lugar-02\"][data-x=\"200\"]", "tipo": "exclusión", "motivo": "Marca del plano tapada en parte por los controles flotantes en ese estado. Se llega moviendo el plano, y WCAG 2.5.8 exceptúa las marcas de un mapa por ser su lugar esencial. Aceptado por Agustín el 24/12/2026.", "medido": "0,9 × 24 px a la vista a 1280px (mínimo 24 × 24)"},
+    {"clave": "target-size|muestra-planos.html?editar|button[data-x=\"200.5\"]", "tipo": "exclusión", "motivo": "Marca del plano tapada en parte por los controles flotantes en ese estado. Se llega moviendo el plano, y WCAG 2.5.8 exceptúa las marcas de un mapa por ser su lugar esencial. Aceptado por Agustín el 24/12/2026.", "medido": "1,9 × 26 px a la vista a 1280px (mínimo 24 × 24)"}
+  ],
+  "skill": []
+}

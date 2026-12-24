@@ -25,3 +25,6 @@ archivo/
 
 # Informes de revisión de diseño (se regeneran)
 .impeccable/critique/
+
+# Dependencias de los chequeos (npm ci en herramientas/chequeos)
+node_modules/

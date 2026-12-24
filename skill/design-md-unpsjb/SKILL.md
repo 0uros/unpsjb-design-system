@@ -22,6 +22,11 @@ colors:
   linea-control: "#7b8ca1"
   texto-sobre-banda: "#ffffff"
   texto-sobre-banda-2: "#c7d7ea"
+  # Texto sobre rellenos de color y texto seleccionado
+  texto-sobre-relleno: "#ffffff"
+  texto-sobre-info: "#ffffff"
+  seleccion: "#1f4a7a"
+  texto-sobre-seleccion: "#ffffff"
   # Semáforo
   exito: "#047857"
   advertencia: "#b45309"
@@ -46,6 +51,7 @@ colors:
   oscuro-primario-texto: "#7ab3f0"
   oscuro-primario-relleno: "#3874cb"
   oscuro-primario-relleno-hover: "#316bbf"
+  oscuro-texto-sobre-info: "#0f2438"
   oscuro-exito-texto: "#34d399"
   oscuro-advertencia-texto: "#fbbf24"
   oscuro-error-texto: "#fb7185"
@@ -307,7 +313,7 @@ Los grises dejan de ser la paleta genérica `slate` y pasan a derivarse del azul
 | `linea` | `#d6dfea` | Divisores y bordes de paneles (decorativos: no necesitan 3:1). | — |
 | `linea-control` | `#7b8ca1` | **Borde de inputs, selects y casillas.** Tiene que verse para saber dónde escribir. | 3.4:1 sobre `panel` |
 
-> WCAG 1.4.11 pide 3:1 para que un control se identifique, y el borde de las tarjetas (`#e2e8f0`) da 1.2:1. Por eso hay dos bordes: `linea` para separar y `linea-control` para controles.
+> WCAG 1.4.11 pide 3:1 para que un control se identifique, y el borde de las tarjetas (`linea`, `#d6dfea`) da 1.35:1. Por eso hay dos bordes: `linea` para separar y `linea-control` para controles.
 
 ### D. Sobre la banda azul
 
@@ -327,6 +333,19 @@ Los grises dejan de ser la paleta genérica `slate` y pasan a derivarse del azul
 | Información | `#004992` | `#004992` (8.9:1) | `#7ab3f0` |
 
 Los estados **nunca** se comunican solo con color: siempre llevan ícono y texto.
+
+**Texto sobre rellenos de color y texto seleccionado.** Lo que va encima de un relleno tiene su propio token:
+
+| Dónde | Claro | Oscuro |
+|---|---|---|
+| Botón primario, destructivo y éxito | 8.9:1, 4.7:1 y 5.5:1 | 4.6:1 sobre el primario |
+| Relleno de información | 8.9:1 | 7.2:1 |
+| Texto seleccionado (`::selection`) | 13.5:1 (`tinta` sobre `tinte`) | 9.1:1 |
+
+- `texto-sobre-relleno` (`#ffffff`, `--color-sobre-relleno`): texto e íconos sobre el botón primario, el destructivo y el relleno de éxito. No cambia en oscuro.
+- `texto-sobre-info` (`#ffffff`; en oscuro `#0f2438`, `--color-sobre-info`): sobre `--color-info`, que en oscuro se aclara.
+- `seleccion` (`#1f4a7a`) y `texto-sobre-seleccion` (`#ffffff`): `--color-seleccion` y `--color-sobre-seleccion`, para `::selection` **en oscuro**. En claro la selección es `tinte` con texto `tinta`.
+- Tres colores propios de una pieza, solo en el CSS: `--color-foto-fondo` (`#000000`, detrás de la foto de apertura), `--color-video-texto-hover` (`#e6eef8`, visor de cámaras) y `--color-qr-fondo` (`#ffffff`, el fondo del QR en la cartelera).
 
 > **La advertencia es ámbar y no naranja.** Si `#ff9900` significara también "hay un problema" (además de ubicación y foco), quien recorre la pantalla no sabría si lo naranja es "estás acá" o una advertencia. La marca de advertencia es ámbar `#b45309`, el mismo tono que su texto: el ícono blanco da 5.0:1 y la placa se distingue del fondo tanto en claro (5.0:1) como en oscuro (3.2:1 sobre `oscuro-panel`). Además, una placa naranja de 44px contradiría la regla "el naranja nunca como relleno".
 
@@ -368,8 +387,8 @@ Las herramientas usan solo fondos sólidos de esta paleta: sin imágenes de fond
 
 **Dos excepciones en las páginas públicas.** Se midieron en el sitio de la SIDE (`notas/REFERENCIAS-SIDE.md`) y quedan permitidas, con condiciones, solo en páginas públicas (17.E):
 
-- **La foto de apertura,** con una capa negra del 55% debajo del texto. Con esa capa el texto blanco da 4,7:1 aun sobre una foto toda blanca.
-- **La marca de agua:** el escudo de un solo color, al 8% de opacidad como máximo, solo en una franja con poco texto o en el pie oscuro. Al 8%, `tinta-2` sigue dando 4,9:1 o más en cualquier fondo de la paleta (el peor caso es `capa`, en claro).
+- **La foto de apertura,** con una capa negra del 55% debajo del texto. Con esa capa el texto blanco da 4,8:1 aun sobre una foto toda blanca.
+- **La marca de agua:** el escudo de un solo color, al 8% de opacidad como máximo, solo en una franja con poco texto o en el pie oscuro. Al 8%, `tinta-2` sigue dando 4,9:1 o más en cualquier fondo de la paleta (el peor caso es `tinte`, en claro).
 
 Siguen prohibidos los degradados y los patrones, y la marca de agua detrás de formularios, tablas, herramientas o documentos (sección 18).
 
@@ -726,7 +745,7 @@ Son la pieza más usada en gestión, así que se cuidan especialmente.
 
 ### E. Insignias de estado
 
-Texto `detalle` en peso 700, ícono de 14px, fondo con el color del estado al 12% (6% en advertencia, para que el texto ámbar mantenga 4.6:1) y texto en el color de texto del estado. Radio 4px. Siempre ícono + palabra: Confirmado (`circle-check`), Sin aula (`triangle-alert`), Suspendido (`circle-x`).
+Texto `detalle` en peso 700, ícono de 14px, fondo con el color del estado al 12% (10% en error; 6% en advertencia, para que el texto ámbar mantenga 5.3:1) y texto en el color de texto del estado. Radio 4px. Siempre ícono + palabra: Confirmado (`circle-check`), Sin aula (`triangle-alert`), Suspendido (`circle-x`).
 
 ### F. Pestañas dentro de la página
 

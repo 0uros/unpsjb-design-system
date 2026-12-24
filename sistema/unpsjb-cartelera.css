@@ -225,16 +225,13 @@ html:has(.cartelera) { overflow: hidden; scroll-padding: 0; }
 }
 .cartelera-aviso--advertencia { --aviso-color: var(--color-advertencia); }
 .cartelera-aviso--error { --aviso-color: var(--color-error); }
-.cartelera-aviso__placa { display: flex; justify-content: center; padding-top: calc(22 * var(--u)); color: #ffffff; background: var(--aviso-color); }
+.cartelera-aviso__placa { display: flex; justify-content: center; padding-top: calc(22 * var(--u)); color: var(--color-sobre-relleno); background: var(--aviso-color); }
 .cartelera-aviso__placa .icono { width: calc(32 * var(--u)); height: calc(32 * var(--u)); }
 .cartelera-aviso > div:last-child { padding: calc(16 * var(--u)) calc(22 * var(--u)) calc(20 * var(--u)); }
 .cartelera-aviso__titulo { margin: 0 0 calc(4 * var(--u)); font: 700 calc(30 * var(--u)) / 1.25 var(--fuente-texto); letter-spacing: 0; color: var(--color-tinta); }
 .cartelera-aviso p { font-size: calc(26 * var(--u)); line-height: 1.35; color: var(--color-tinta); }
 /* En oscuro, la placa azul se aclara y el ícono pasa a tinta (como .aviso) */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-tema="claro"]) .cartelera-aviso:not(.cartelera-aviso--advertencia, .cartelera-aviso--error) .cartelera-aviso__placa { color: #0f2438; }
-}
-:root[data-tema="oscuro"] .cartelera-aviso:not(.cartelera-aviso--advertencia, .cartelera-aviso--error) .cartelera-aviso__placa { color: #0f2438; }
+.cartelera-aviso:not(.cartelera-aviso--advertencia, .cartelera-aviso--error) .cartelera-aviso__placa { color: var(--color-sobre-info); }
 
 /* QR: lleva a la vista de solo lectura para el celular. Siempre negro sobre
    blanco y con su margen, también en modo oscuro: es lo que leen las cámaras.
@@ -244,13 +241,14 @@ html:has(.cartelera) { overflow: hidden; scroll-padding: 0; }
      <p><b>Mirá las actividades en tu celular</b> agenda.tw.unp.edu.ar/hoy</p></section>
    El QR se genera con qr/generar.sh. */
 .cartelera-qr {
+  --color-qr-fondo: #ffffff;
   display: grid;
   grid-template-columns: 1fr;     /* el texto, debajo del QR */
   align-items: center;
   gap: calc(18 * var(--u)) calc(24 * var(--u));
   margin-top: auto;               /* se va al fondo de la columna */
 }
-.cartelera-qr img { display: block; width: calc(300 * var(--u)); height: calc(300 * var(--u)); background: #ffffff; border-radius: calc(4 * var(--u)); }
+.cartelera-qr img { display: block; width: calc(300 * var(--u)); height: calc(300 * var(--u)); background: var(--color-qr-fondo); border-radius: calc(4 * var(--u)); }
 .cartelera-qr p { font-size: calc(26 * var(--u)); line-height: 1.3; color: var(--color-tinta-2); overflow-wrap: anywhere; }
 .cartelera-qr b { display: block; margin-bottom: calc(6 * var(--u)); font-size: calc(30 * var(--u)); line-height: 1.25; color: var(--color-tinta); overflow-wrap: normal; }
 
