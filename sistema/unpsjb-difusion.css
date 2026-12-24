@@ -29,7 +29,6 @@
   --dif-noche-texto: #c7d7ea;
   --dif-vivo: #ffffff;
   --dif-suave: #f3f6fa;
-  --dif-ventana-fondo: #347ebb;
   --dif-blanco: #ffffff;
   --dif-negro: #000000;
   --dif-tinta-oscura: #f4f1ee;
@@ -252,7 +251,7 @@
   aspect-ratio: 82.75 / 103.33;
   overflow: hidden;
   border-radius: 50% / 40.05%;
-  background: var(--dif-ventana-fondo);
+  background: var(--dif-noche);
 }
 .dif-ventana__foto img {
   display: block;
@@ -502,7 +501,7 @@
   .dif-etapas time { color: var(--dif-negro); }
   .dif-esencial p { width: auto; }
   .dif-escalera { display: block; }
-  .dif-escalera > li {
+  .dif-escalera > li:nth-child(n) { /* nth-child(n) para ganarle al color de cada escalón */
     min-height: 0;
     margin-top: var(--espacio-3);
     padding: var(--espacio-3);
