@@ -188,7 +188,7 @@
   --color-oscuro: #0f2438;
   --color-borde-oscuro: transparent;   /* en oscuro, un borde separa la franja del fondo */
   /* Capa sobre la foto de apertura, igual en claro y en oscuro: con 55% de negro,
-     el texto blanco da 4.7:1 aun sobre la parte más blanca de la foto (con 40%, 2.9:1) */
+     el texto blanco da 4.8:1 aun sobre la parte más blanca de la foto (con 40%, 2.8:1) */
   --color-velo-foto: rgb(0 0 0 / 0.55);
   --color-foto-fondo: #000000;   /* detrás de la foto de apertura, mientras carga o si no carga */
 
@@ -199,7 +199,7 @@
   /* Texto seleccionado en modo oscuro (en claro: tinte y tinta) */
   --color-seleccion: #1f4a7a;
   --color-sobre-seleccion: #ffffff;
-  --marca-agua-opacidad: 0.06;   /* tope: 0.08. Con 0.08, tinta-2 sobre capa da 4.98:1 */
+  --marca-agua-opacidad: 0.06;   /* tope: 0.08. Con 0.08, tinta-2 sobre capa da 4.97:1 (sobre tinte, 4.96) */
 
   /* Tipografía */
   /* "Twemoji UNPSJB" va después de las fuentes de texto: solo dibuja emojis */
@@ -1823,7 +1823,7 @@ a.accesos__nombre:focus-visible { box-shadow: none; }
 
 /* Franja oscura y pie oscuro: adentro valen los tokens del modo oscuro, así los
    botones, los enlaces, el foco y el selector de tema se ven bien sin reglas
-   aparte. Sobre --color-oscuro dan: tinta 14:1, tinta-2 7.5:1 (5.9:1 con la
+   aparte. Sobre --color-oscuro dan: tinta 14:1, tinta-2 7.5:1 (6.4:1 con la
    marca de agua al 8%), primario-texto 7.2:1. */
 .franja--oscura,
 .pie--oscuro {
