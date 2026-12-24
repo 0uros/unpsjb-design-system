@@ -161,8 +161,9 @@
       const cant = n.anteriores.size;
       if (cant === 0 && n.pide.length) return `${n.nombre} pide materias que no figuran en este plan.`;
       if (cant === 0) return `${n.nombre} no pide ninguna materia antes.`;
-      if (cant === 1) return `${n.nombre} se apoya en otra materia.`;
-      return `${n.nombre} se apoya en otras ${cant} materias.`;
+      const falta = n.pide.some(c => !porId.has(c)) ? ' También pide alguna que no figura en este plan.' : '';
+      if (cant === 1) return `${n.nombre} se apoya en otra materia.${falta}`;
+      return `${n.nombre} se apoya en otras ${cant} materias.${falta}`;
     };
 
     const dibujarLineas = () => {

@@ -206,4 +206,4 @@ El plan de estudios de una carrera en una columna por año. Al tocar una materia
 - **De 2 a 5 años, sin cambiar nada.** Lo que no tiene año fijo va debajo (`.plan-red__anio--sin`). Con muchas correlativas, las líneas que no llegan directo a la materia elegida se afinan.
 - **No depende del color:** las materias del camino van en negrita y el lector de pantalla dice "va antes".
 - **Los colores salen de variables** (`--plan-red-*`). En una página de difusión los pone la paleta. Un color por año es opcional (`--plan-red-anio-1` a `--plan-red-anio-5`).
-- **No se completa lo que falta.** Si la facultad no publicó las correlativas, va la escalera (17.F).
+- **No se completa lo que falta.** Si una materia pide otra que no está en el plan publicado, la frase lo dice. Si la facultad no publicó las correlativas, va la escalera (17.F).
